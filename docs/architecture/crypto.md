@@ -1,0 +1,61 @@
+# Cryptography & Key Management
+
+> Status: **Draft** — requires agreement of both maintainers and, before 1.0, external review. **No custom cryptography.**
+
+## Requirements
+
+- Encryption at rest for all user data and metadata.
+- Keys generated on the owner's devices; never sent to the project.
+- Owner can recover after losing one device.
+- Sharing with a friend without revealing the owner's master key.
+- Key rotation without re-encrypting everything at once.
+
+## Proposed key hierarchy
+
+```
+Owner Root Key (ORK)          never leaves keyd; sealed by unlock secret (+ optional TPM/hardware key)
+├── Volume Keys (VK)          per encrypted volume (storage layer)
+├── Data Encryption Keys      per collection (album, folder), wrapped by ORK
+│   └── shared by re-wrapping for a friend's public key
+├── Node Identity Key         Ed25519 — signs node statements, pairing
+├── WireGuard Key             X25519 — transport to friends
+└── Recovery                  ORK split / backed up per recovery model
+```
+
+## Primitive choices (proposal)
+
+| Purpose | Choice | Crate |
+|---|---|---|
+| File/blob encryption, sharing | age (X25519 + ChaCha20-Poly1305) | `age` (rage) |
+| Signatures | Ed25519 | `ed25519-dalek` |
+| Password → key | Argon2id | `argon2` |
+| TLS (API, updates) | TLS 1.3 | `rustls` |
+| Transport between nodes | WireGuard | kernel WG or `boringtun` |
+| Secret sharing for recovery | Shamir (audited implementation only) | to be evaluated |
+| Memory hygiene | zeroize secrets | `zeroize`, `secrecy` |
+
+## Storage encryption — decision pending (ADR)
+
+| Option | Pro | Contra |
+|---|---|---|
+| LUKS2 full volume | Mature, fast, kernel-level | Single key per volume; coarse sharing |
+| ZFS native encryption | Snapshots/replication of encrypted data | Metadata partly unencrypted; ZFS licensing/kernel module |
+| Application-level (age per blob) | Fine-grained sharing, backups stay encrypted end-to-end | Performance, indexing complexity |
+| **Hybrid** (LUKS for volume + age per collection for sharing/backup) | Defense in depth, fine-grained sharing | More complexity |
+
+Current leaning: **hybrid**. To be decided in an ADR.
+
+## Recovery — decision pending (ADR)
+
+Candidates (combinable):
+
+1. Printed recovery key (offline).
+2. Shamir shares distributed to k-of-n trusted friends' nodes.
+3. Hardware security key (FIDO2/YubiKey) as additional unlock factor.
+
+## Rules
+
+- Secrets are wrapped in `secrecy::Secret` and zeroized on drop.
+- No secret in logs, panics, error messages or debug output.
+- Constant-time comparisons for all secret material.
+- Every crypto-relevant change: review by both maintainers + test vectors.

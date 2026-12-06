@@ -1,0 +1,60 @@
+# Threat Model
+
+> Status: **Draft** — the single most important Phase 0 document. Every security-relevant design decision must reference it.
+
+## Assets
+
+| Asset | Why it matters |
+|---|---|
+| Photos and documents (content) | Core private data |
+| Metadata (filenames, faces, locations, who shares with whom) | Often as revealing as content |
+| Owner's keys and recovery material | Compromise = total loss of confidentiality |
+| Friend relationships and keys | Enable impersonation and data exfiltration |
+| Audit log | Needed to detect misuse; must not be forgeable |
+| Compute lent to friends | Abuse, cost, liability |
+
+## Adversaries
+
+| Adversary | Capabilities | In scope? |
+|---|---|---|
+| Thief with physical access to a powered-off device | Reads disks | **Yes** — must learn nothing |
+| Network attacker (ISP, Wi-Fi, relay operator) | Observes/modifies traffic | **Yes** — sees only ciphertext and traffic metadata |
+| Malicious or compromised app | Runs inside HomeOS container | **Yes** — limited to its granted scope |
+| Malicious or manipulated AI agent (incl. prompt injection via documents) | Calls tools with a valid token | **Yes** — limited to scope; destructive/outbound actions need confirmation |
+| External AI provider | Receives data the user chose to send | **Partly** — we limit and show what is sent; we cannot control what happens afterwards |
+| Curious or compromised friend node | Holds our encrypted backups; runs our jobs | **Partly** — backups: yes (ciphertext only); compute: no (plaintext visible during processing) |
+| HomeOS project / maintainers | Ship updates | **Yes** — signed, reproducible builds; no backdoor capability; no key escrow |
+| Attacker with root on a running, unlocked node | Full control | **No** — out of scope; we aim to limit blast radius and detect |
+| State-level targeted attacker | Hardware implants, 0-days | **No** |
+
+## Trust boundaries
+
+1. Disk ↔ running system (encryption at rest)
+2. Service ↔ service (local IPC, separate users, `policyd` checks)
+3. Node ↔ app / agent (sandbox + capability tokens)
+4. Node ↔ friend node (WireGuard, explicit pairing)
+5. Node ↔ internet (relays, external AI, update server)
+6. Device ↔ user (unlock, confirmation prompts)
+
+## Security goals
+
+- G1: Data at rest is unreadable without the owner's key.
+- G2: No component other than `keyd` handles long-term keys.
+- G3: Every access by an app, agent or peer is authorized by `policyd` and logged.
+- G4: Agents cannot perform destructive or outbound actions without confirmation unless explicitly pre-authorized for a bounded task.
+- G5: Relays and backup hosts learn nothing beyond traffic metadata and ciphertext size.
+- G6: Updates are signed; a compromised update server alone cannot push code.
+- G7: Loss of a single device does not lose data if recovery was set up.
+
+## Known residual risks
+
+- Key loss without recovery = permanent data loss (by design).
+- Data processed on a friend's hardware is visible to that hardware.
+- Prompt injection can make an agent misuse the access it legitimately has.
+- Traffic metadata (who talks to whom, when, how much) is visible to network observers and relays.
+
+## To do
+
+- [ ] STRIDE pass per component
+- [ ] Abuse cases for agents (prompt injection through documents and photos' EXIF/OCR text)
+- [ ] Decide on secure boot / TPM usage and its limits

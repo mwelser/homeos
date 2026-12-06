@@ -12,6 +12,7 @@ Today your photos, documents and private life live on servers owned by others. T
 
 - **Encrypted at rest.** All storage is encrypted with your key. A stolen drive or device reveals nothing.
 - **Your keys, only yours.** Keys are generated and held on your devices. We never see them and cannot recover them.
+- **Your key in your hand.** Unlock HomeOS with a hardware security key plus PIN. Any standard FIDO2 key works; enroll a second one as backup.
 - **End-to-end encrypted sync.** Photos and documents are encrypted on your phone or laptop before they leave it.
 - **No AI access by default.** No AI assistant, agent, indexing service or third-party app can read your data until you grant access. Every grant is scoped, revocable and logged (see [Agents](#agents-on-your-terms)).
 - **Isolated apps.** Every app runs in its own sandbox with only the permissions you approve.
@@ -41,6 +42,8 @@ HomeOS servers connect directly to each other. You and the people you trust form
 
 - **Direct sharing.** Share an album, a folder or a single document with a friend's HomeOS. Transfers are peer-to-peer and end-to-end encrypted.
 - **Explicit trust.** You connect only with people you choose, by exchanging keys. No public directory, no discovery, no strangers.
+- **Key-in at a friend's place.** Plug your hardware key into a friend's HomeOS and choose on your phone what to connect: pair your nodes, show an album, set up a backup partnership. Your vault never unlocks on their device.
+- **Paranoid mode.** Optionally require every new friend to be paired in person with a hardware key. No remote invitations accepted.
 - **Pooled computing power.** Friends can lend you spare CPU, GPU or storage, and you can lend yours. Heavy jobs like transcoding, AI inference or large backups can run across your network.
 - **Mutual backup.** Host a friend's encrypted backup while they host yours. Neither side can read the other's data.
 - **Workload policies.** Every job, dataset and agent is tagged `home only`, `trusted friends` or `my network`. Nothing runs or travels beyond what you allow.
@@ -55,4 +58,31 @@ HomeOS servers connect directly to each other. You and the people you trust form
 
 ## Honest limits
 
-- Connections between homes are direct
+- Connections between homes are direct whenever possible. When networks block that, traffic goes through a relay that you or a friend operate. The relay only sees encrypted data.
+- Data processed on a friend's hardware is visible to that hardware while it is being processed. Use `home only` for anything you would not hand to that person.
+- When you plug your hardware key into a friend's HomeOS, it only identifies you; your vault stays locked. But what you choose to show there is visible to that device.
+- An agent can only be as trustworthy as the model and code behind it. Data an agent can read, it can misuse. Grant narrowly and review the audit log.
+- Data you send to an external AI service is subject to that provider's terms. HomeOS can show and limit what is sent, but not what happens afterwards.
+- If you lose all your hardware keys and your recovery key, your data is gone. That is the price of nobody else being able to read it.
+
+## What it is not
+
+HomeOS is not a SaaS product and does not phone home. If our servers disappeared tomorrow, your HomeOS would keep running, and your data would stay readable only by you.
+
+## Status
+
+Early concept. Architecture and roadmap: see [`/docs`](./docs).
+
+## Contributing
+
+Contributions are welcome. Before your first pull request is merged, you will be asked to sign our [Contributor License Agreement](./CLA.md). See [`CONTRIBUTING.md`](./CONTRIBUTING.md) for details.
+
+## License
+
+HomeOS is licensed under the [GNU Affero General Public License v3.0](./LICENSE).
+
+If you run a modified version of HomeOS as a network service, you must make your source code available to its users under the same license.
+
+Commercial licenses are available for vendors who want to ship or embed HomeOS without the obligations of the AGPL. Contact: `<your-email>`
+
+"HomeOS" is a working title. The final name and logo will be trademarks and are not covered by the code license.

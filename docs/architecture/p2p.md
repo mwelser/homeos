@@ -13,6 +13,24 @@ Friend-to-friend, not open peer-to-peer. A node only ever talks to nodes its own
 3. Owner B accepts → nodes perform an authenticated handshake using the one-time secret, then pin each other's identity keys.
 4. Both owners confirm a short verification code (safety number) to rule out a man-in-the-middle.
 
+### In-person pairing with a hardware key — "Paranoid mode" (optional)
+
+Plugging the owner's hardware key into the friend's node starts pairing directly; both owners compare a safety code on their phones. See "Key-in" below and ADR 0005.
+
+- Default: remote pairing via invitation (above) is allowed.
+- **Paranoid mode** (opt-in setting): every new friend must be paired in person with a hardware key; remote invitations are rejected.
+- Can also be required per trust level only, e.g. in-person for `backup-partner` and `compute-partner`, remote allowed for `friend`.
+
+## Key-in at a friend's node
+
+An owner can plug their hardware key into a friend's node and choose what to connect. Design (ADR 0005):
+
+- The token only **identifies** the owner (FIDO2 assertion). It is never used to unlock the owner's vault on foreign hardware.
+- The request goes over the mesh to the owner's **home node**, which decides via `policyd`.
+- The owner **selects and approves on their own phone**: pairing, specific albums/folders, duration, or a sharing/backup/compute agreement.
+- The result is a **scoped guest session**: read-only by default, time-limited, no caching on the foreign node, ends when the token is unplugged.
+- The foreign node shows a persistent "foreign device" marker.
+
 ## Connectivity
 
 - **Direct** WireGuard tunnel where possible (IPv6, UPnP/NAT-PMP, hole punching).

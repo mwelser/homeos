@@ -16,3 +16,5 @@ Every significant decision — architecture, security, crypto, protocols, public
 | 0001 | [Rust as core language](./0001-rust-as-core-language.md) | Proposed |
 | 0002 | [Immutable Linux base instead of own kernel](./0002-immutable-linux-base.md) | Proposed |
 | 0003 | [AGPL-3.0 plus CLA](./0003-agpl-plus-cla.md) | Proposed |
+| 0004 | [Hardware key unlock via FIDO2 hmac-secret](./0004-fido2-hardware-key-unlock.md) | Proposed |
+| 0005 | [Key-in at a friend's node](./0005-key-in-at-friends-node.md) | Proposed |

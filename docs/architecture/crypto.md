@@ -45,13 +45,18 @@ Owner Root Key (ORK)          never leaves keyd; sealed by unlock secret (+ opti
 
 Current leaning: **hybrid**. To be decided in an ADR.
 
-## Recovery — decision pending (ADR)
+## Unlock — hardware key (ADR 0004)
 
-Candidates (combinable):
+- Primary unlock: FIDO2 token with `hmac-secret` / WebAuthn PRF, plus PIN and touch. The token output unwraps the ORK in `keyd`; the ORK is never stored on the token.
+- At least two tokens per owner (primary + backup). Any compatible FIDO2 token works.
+- Separate FIDO2 credentials for **vault unlock** and for **identification at foreign nodes** (ADR 0005). Foreign nodes never request the unlock `hmac-secret`.
+- Phone passkeys with PRF only as an additional factor.
 
-1. Printed recovery key (offline).
-2. Shamir shares distributed to k-of-n trusted friends' nodes.
-3. Hardware security key (FIDO2/YubiKey) as additional unlock factor.
+## Recovery
+
+1. Printed recovery key, generated at setup (decided, ADR 0004).
+2. Backup hardware token (decided, ADR 0004).
+3. Shamir shares distributed to k-of-n trusted friends' nodes — pending, separate ADR.
 
 ## Rules
 

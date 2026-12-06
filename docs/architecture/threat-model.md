@@ -24,6 +24,7 @@
 | External AI provider | Receives data the user chose to send | **Partly** — we limit and show what is sent; we cannot control what happens afterwards |
 | Curious or compromised friend node | Holds our encrypted backups; runs our jobs | **Partly** — backups: yes (ciphertext only); compute: no (plaintext visible during processing) |
 | HomeOS project / maintainers | Ship updates | **Yes** — signed, reproducible builds; no backdoor capability; no key escrow |
+| Compromised friend's node during key-in | Talks to the owner's plugged-in token; may observe a PIN typed on it; sees displayed content | **Yes** — must not obtain the vault unlock secret or data beyond the approved guest scope (ADR 0005) |
 | Attacker with root on a running, unlocked node | Full control | **No** — out of scope; we aim to limit blast radius and detect |
 | State-level targeted attacker | Hardware implants, 0-days | **No** |
 
@@ -45,6 +46,7 @@
 - G5: Relays and backup hosts learn nothing beyond traffic metadata and ciphertext size.
 - G6: Updates are signed; a compromised update server alone cannot push code.
 - G7: Loss of a single device does not lose data if recovery was set up.
+- G8: Plugging the owner's token into a foreign node never exposes the vault unlock secret; the foreign node only gets a scoped, time-limited session approved on the owner's phone.
 
 ## Known residual risks
 
@@ -52,6 +54,8 @@
 - Data processed on a friend's hardware is visible to that hardware.
 - Prompt injection can make an agent misuse the access it legitimately has.
 - Traffic metadata (who talks to whom, when, how much) is visible to network observers and relays.
+- Content shown in a guest session on a friend's node is visible to that node.
+- A PIN typed on a foreign device can be observed by it (mitigated by biometric tokens or phone approval).
 
 ## To do
 

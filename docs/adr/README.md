@@ -20,3 +20,4 @@ Every significant decision — architecture, security, crypto, protocols, public
 | 0005 | [Key-in at a friend's node](./0005-key-in-at-friends-node.md) | Proposed |
 | 0006 | [Hybrid post-quantum cryptography by default](./0006-hybrid-post-quantum-by-default.md) | Proposed |
 | 0007 | [Encrypted share links for people without HomeOS](./0007-encrypted-share-links.md) | Proposed |
+| 0008 | [Read-only photo library with automatic Apple Photos import](./0008-read-only-photo-library-apple-import.md) | Proposed |

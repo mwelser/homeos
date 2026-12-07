@@ -23,6 +23,8 @@ Legend: **Must** = required for public beta (Phase 7) · **Should** = after core
 | Files | Files app with previews (photos, video, PDF, sheets) | 2 |
 | Files | Shared folders as network drive (SMB), scoped per user | 2 |
 | Photos | Photo library: people, albums, map, Live Photos/panoramas — ML local only | 2 (packaged app first, integrated later) |
+| Photos | Automatic, configurable import from Apple Photos (iOS/macOS via PhotoKit, E2E) into a per-user Camera Roll; no iCloud credentials on the box (ADR 0008, proposed) | 2 |
+| Photos | Originals read-only: no editing in HomeOS; sort, search, categorise, albums, tags, trash = metadata only (ADR 0008, proposed) | 2 |
 | Search | Search incl. text in photos and documents (local OCR, encrypted index) | 2 |
 | Backups | Hourly encrypted backups to USB/NAS, retention hourly/daily/weekly/monthly | 2 |
 | Backups | Full restore on a new machine during setup | 2 |
@@ -66,3 +68,4 @@ VMs (Windows/Linux/Android) · Bitcoin node apps as product feature · markdown 
 - 2026-12-07 — Added encrypted share links and file requests as Must (ADR 0007).
 - 2026-12-07 — Hardware key optional in normal mode, required in Paranoid mode (ADR 0004 revised).
 - 2026-12-07 — TPM auto-unlock after reboot on by default in normal mode (ADR 0004).
+- 2026-12-07 — Proposed: automatic Apple Photos import + read-only photo library (ADR 0008).

@@ -42,6 +42,7 @@ If code and docs disagree, stop and ask. Do not silently follow either.
 - Transport between nodes: kernel WireGuard via `wgctrl` + Rosenpass (separate process) for PQ (ADR 0006)
 - Containers: containerd
 - Web UI: TypeScript
+- Terminal UI / SSH console (candidate, ADR 0011): Charm libraries — Wish (SSH server), Bubble Tea (TUI), Lip Gloss (styling), Bubbles/Huh (components, forms)
 - Base: upstream Linux LTS kernel, immutable root, A/B updates
 
 ## Hard rules

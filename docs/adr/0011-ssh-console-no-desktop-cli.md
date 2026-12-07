@@ -25,7 +25,9 @@ An earlier draft (`architecture/overview.md`) planned a `homeos` CLI running on 
 
 **Optional for experts: SSH console.**
 
-- The SSH server is part of HomeOS (Go, `golang.org/x/crypto/ssh`) and starts **only** the HomeOS CLI — no `bash`, no file system access, no port forwarding, no SFTP.
+- The SSH server is part of HomeOS (Go) and starts **only** the HomeOS CLI — no `bash`, no file system access, no port forwarding, no SFTP.
+- **Modern terminal UI:** the console is built with the Charm libraries (MIT, Go): **Wish** for the SSH server (built on `gliderlabs/ssh`, which uses `golang.org/x/crypto/ssh`), **Bubble Tea** for the interactive TUI, **Lip Gloss** for styling, **Bubbles/Huh** for components and forms. Candidate — to be confirmed in a short spike (security review of Wish middlewares, disabling port forwarding/SFTP, auth hooks for FIDO2 keys).
+- The TUI is for interactive use; every command also works non-interactively with plain/`--json` output for scripts.
 - The CLI binary runs on the box; it calls the same internal API as the web UI: same permissions, confirmations and audit log. No hidden admin back door.
 - Interactive (`ssh homeos.local`) and non-interactive for scripts (`ssh homeos.local homeos backup run --json`); stable exit codes.
 - **Keys only**, no passwords. FIDO2-backed SSH keys (`ed25519-sk`) supported; **required in Paranoid mode**.

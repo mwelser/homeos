@@ -42,6 +42,7 @@ Legend: **Must** = required for public beta (Phase 7) · **Should** = after core
 | System | Public source, reproducible builds | 5 |
 | Mobile | iOS + Android app: E2E photo backup in background, file access | 7 |
 | Base | Local by default, no company account, no phone-home | all |
+| CLI | `homeos` command-line tool with feature parity to the web UI (grows with every phase), JSON output for scripts, same API, permissions, confirmations and audit log | all |
 
 Ideas not yet decided: `docs/feature-ideas.md`.
 
@@ -74,5 +75,6 @@ VMs (Windows/Linux/Android) · Bitcoin node apps as product feature · markdown 
 - 2026-12-07 — Hardware key optional in normal mode, required in Paranoid mode (ADR 0004 revised).
 - 2026-12-07 — TPM auto-unlock after reboot on by default in normal mode (ADR 0004).
 - 2026-12-07 — Groups/circles added as Should, Phase 3b (ADR 0010, approved by Markus).
+- 2026-12-07 — CLI `homeos` added as Must across all phases (Markus).
 - 2026-12-07 — Proposed: automatic Apple Photos import + read-only photo library (ADR 0008).
 - 2026-12-07 — Proposed: document archive (ADR 0009); build vs. Paperless-ngx to be re-evaluated.

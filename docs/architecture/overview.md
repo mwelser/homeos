@@ -46,6 +46,31 @@
 - **Local IPC** between services over Unix sockets with peer credential checks; schema-first (protobuf or Cap'n Proto — see open ADR).
 - **Everything auditable.** Access decisions are logged append-only and are visible in the UI.
 
+## CLI (`homeos`)
+
+The device has no shell (ADR 0002). The `homeos` CLI runs on the owner's laptop/desktop and is the expert interface to a box — locally or remotely via the friend mesh.
+
+- **Same API, same rules:** talks to `api` like the web UI; same authentication, permissions, confirmations and audit log. No hidden admin back door.
+- **Feature parity:** everything the web UI can do, the CLI can do; it grows with every phase.
+- **Scriptable:** human-readable output by default, `--json` for scripts; stable exit codes.
+- **Confirmations:** critical actions (unlock, pairing, agent grants, share links, deletions) require the same confirmation as in the UI (e.g. on the owner's phone or hardware key).
+
+Planned commands:
+
+```
+homeos status                     box health, storage, updates
+homeos unlock | lock              vault (passphrase, TPM+PIN, hardware key)
+homeos apps     list|install|remove|logs
+homeos backup   run|list|restore
+homeos friends  pair|list|remove
+homeos groups   list|create|invite|leave
+homeos share    create|list|revoke
+homeos agents   list|grant|revoke|log
+homeos audit    log | report      audit log, privacy report
+homeos update   check|apply|rollback
+homeos version | help
+```
+
 ## Key data flows
 
 ### Unlock at boot

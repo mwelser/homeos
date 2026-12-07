@@ -17,6 +17,8 @@ See `README.md` and `docs/vision.md`.
 |---|---|
 | What we build and why | `docs/vision.md` |
 | Phases and milestones | `docs/roadmap.md` |
+| USP, target groups, messaging | `docs/positioning.md` |
+| Competitors | `docs/market/` |
 | Components and data flows | `docs/architecture/overview.md` |
 | Threats and trust boundaries | `docs/architecture/threat-model.md` |
 | Keys and cryptography | `docs/architecture/crypto.md` |

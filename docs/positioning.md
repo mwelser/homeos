@@ -1,0 +1,61 @@
+# Positioning & USP
+
+> Status: **Draft for decision.** Based on `docs/market/competitor-umbrelos.md`.
+
+## The gap
+
+Home server platforms (umbrelOS, ZimaOS, Synology, HexOS) solve **"run apps at home easily"**. They do not solve:
+
+1. **Trust without a third party.** Remote access and node-to-node backup typically depend on an external account (e.g. Tailscale).
+2. **Protection of the running system's data at rest**, tied to something the owner physically holds.
+3. **Connecting different owners.** They are single-household systems. Sharing with friends means links, cloud relays or shared accounts.
+4. **Verifiable AI governance.** Agents are being added everywhere; scoped, expiring, audited access is not the norm.
+
+## USP (one sentence)
+
+> **HomeOS is the home cloud you unlock with a key in your hand and connect with people you trust — no company, no account, no AI in between unless you allow it.**
+
+## Three pillars
+
+| Pillar | What it means | Proof points |
+|---|---|---|
+| **1. Your key in your hand** | Everything encrypted at rest; unlock with hardware key + PIN; backup key and recovery | ADR 0004; no unlock without possession |
+| **2. A cloud made of friends** | Pair nodes of different owners directly; share, back up each other, pool compute; key-in at a friend's place; Paranoid mode | `p2p.md`, ADR 0005 |
+| **3. AI on your terms** | Agents get capability tokens: scope, expiry, confirmation for anything destructive or outbound, full audit log, "leaves your home" marking | `agents.md` |
+
+Foundation (expected, not differentiating): photos, documents, backups, apps, multi-user, reproducible open source.
+
+## What we deliberately don't do
+
+- Compete on app count, VMs, media-server features or UI breadth.
+- Offer a hosted cloud.
+- Lock users to our hardware or keys.
+
+## Target groups — decision needed
+
+| Option | Fit | Note |
+|---|---|---|
+| **A. Privacy-aware households & families** (iCloud/Google Photos replacement) | High | Biggest market, needs very good mobile apps |
+| **B. Circles of friends/family with one technical person** | Very high for pillar 2 | Natural growth: every user brings friends (network effect) |
+| **C. Small professionals with confidential data** (doctors, lawyers, tax advisors) in the EU | High for pillars 1+3 | Willing to pay; Umbrel's noncommercial license excludes commercial use, AGPL + commercial license doesn't |
+
+Proposal: **B as entry (with A as the broad message), C as the first paying segment.**
+
+## Messaging (draft)
+
+- Headline: *Your cloud. Your key. Your people.*
+- Sub: *Photos and documents stay encrypted at home. Unlock with a key you hold. Share and back up directly with friends — without any company in between.*
+- Proof line: *Open source (AGPL). Reproducible builds. No account. No phone-home.*
+
+## Risks to the USP
+
+- Competitors can add encryption at rest and native remote access (Umbrel announced built-in remote access). Pillar 1 alone is not durable — **pillar 2 (friend network) is the hardest to copy** because it requires a different architecture, not a feature.
+- The friend network only has value if friends also run HomeOS → onboarding of the *second* node must be trivial (key-in, QR) and cheap hardware must work.
+- Hardware keys add friction. Setup must make it feel like a feature, not a hurdle.
+
+## Open decisions
+
+- [ ] Confirm the three pillars
+- [ ] Choose primary target group (A/B/C)
+- [ ] Confirm feature scope per `competitor-umbrelos.md` (Must/Should/Later/No)
+- [ ] Verify the encryption-at-rest gap at Umbrel before using it publicly

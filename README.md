@@ -4,11 +4,11 @@
 
 A private, distributed home cloud: your data, your key, your people. You are in control.
 
-HomeOS turns a small computer at home into your personal cloud for what matters most: your photos and your documents. Your data stays inside your four walls, encrypted with keys only you hold. You connect directly with friends to share, back up and pool computing power. You can bring in AI agents to work for you, on your terms. No company sits in between.
+HomeOS brings the cloud services you rely on back into your own four walls. A small computer at home becomes your personal cloud for what matters most: your photos and your documents. Your data stays at home, encrypted with keys only you hold. You connect directly with family, friends and the groups you belong to — to share, back up and pool computing power. You can bring in AI agents to work for you, on your terms. No company sits in between.
 
 ## Why HomeOS
 
-Today your photos, documents and private life live on servers owned by others. They are scanned, indexed, used to train AI and tied to accounts you can lose. HomeOS reverses that: your data stays at home, and you decide every access, whether by a person, an app or an agent.
+Today your photos, documents and private life live on servers owned by others. They are scanned, indexed, used to train AI and tied to accounts you can lose — and your digital identity is an account at a platform. HomeOS reverses that: your data stays at home, your identity belongs to you, and you decide every access, whether by a person, a group, an app or an agent.
 
 ## Security & privacy first
 
@@ -53,7 +53,6 @@ Family, friends, neighbours, clubs, interest groups and colleagues — people yo
 - **Many circles, one HomeOS.** Be connected to individual friends and, at the same time, be a member of as many groups as you like: your family, your circle of friends, the photo club, the hiking group, your owners' association. Each circle is separate — one group never sees another group's data or members.
 - **Shared spaces per group.** A family album, the club archive with minutes and photos, the owners' association documents — stored across the members' boxes, not in a free cloud.
 - **Roles and clean exits.** Admins invite and manage members. When someone leaves, the group's keys are renewed, so they cannot read anything new.
-
 - **Direct sharing.** Share an album, a folder or a single document with a friend's HomeOS or with a whole group. Transfers are peer-to-peer and end-to-end encrypted.
 - **Explicit trust.** You connect only with people you choose, by exchanging keys. No public directory, no discovery, no strangers.
 - **Key-in at a friend's place.** If you have a hardware key, plug it into a friend's HomeOS and choose on your phone what to connect: pair your nodes, show an album, set up a backup partnership. Your vault never unlocks on their device.
@@ -66,6 +65,7 @@ Family, friends, neighbours, clubs, interest groups and colleagues — people yo
 
 ## You are in control
 
+- **Your identity is yours.** No platform account stands between you and your data. Your family, friends and groups know you by your own keys — not by an Apple, Google or HomeOS account. This is about ownership, not anonymity.
 - **No account, no subscription, no lock-in.** HomeOS works without registration. Apps are standard containers you can inspect, export and move.
 - **Opt-in for everything.** Remote access, cloud backups, external AI services, telemetry and updates are visible and reversible.
 - **Simple on the surface, open underneath.** A clean UI for everyday use, plus full Docker Compose access for those who want it.

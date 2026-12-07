@@ -1,6 +1,8 @@
 # HomeOS
 
-**A private, distributed home cloud. Secure and private — your data, your key, your people. You are in control.**
+**Bring your cloud back home. Privacy & security first — my data, my identity.**
+
+A private, distributed home cloud: your data, your key, your people. You are in control.
 
 HomeOS turns a small computer at home into your personal cloud for what matters most: your photos and your documents. Your data stays inside your four walls, encrypted with keys only you hold. You connect directly with friends to share, back up and pool computing power. You can bring in AI agents to work for you, on your terms. No company sits in between.
 

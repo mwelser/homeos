@@ -23,7 +23,8 @@ Every service uses the common frame in `internal/service` (flags, `slog`, SIGINT
 
 ## Go
 
-- Go version pinned in `go.mod` (`go` + `toolchain` directives). Latest stable release.
+- **Always the latest stable Go release.** `go.mod` pins it with the `toolchain` directive (currently `go1.27.4`); with the default `GOTOOLCHAIN=auto` the `go` command downloads exactly this version on every developer machine. The `go` directive is the minimum language version.
+- When a new Go release appears, bump `toolchain` (and `go` for a new minor version) in a dedicated PR. CI always builds with the latest stable release and warns if `go.mod` is behind.
 - `gofmt`, `go vet`, `staticcheck` and `golangci-lint` (config in `.golangci.yml`, incl. `errcheck`, `gosec`, `govet`, `ineffassign`, `unused`) must pass.
 - **No `unsafe` package, no cgo** (`CGO_ENABLED=0`). Exceptions need an ADR or must run as a separate helper process.
 - **Errors:** every error is checked. Wrap with context: `fmt.Errorf("unseal volume %s: %w", id, err)`. Sentinel/typed errors for callers that branch on them (`errors.Is/As`). No `panic` outside `main` startup and truly impossible states.

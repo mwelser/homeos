@@ -27,6 +27,14 @@ jobs:
           go-version: stable
           check-latest: true
       - if: steps.mod.outputs.present == 'true'
+        name: toolchain up to date
+        run: |
+          want=$(go env GOVERSION)
+          have=$(awk '/^toolchain/ {print $2}' go.mod)
+          if [ "$have" != "$want" ]; then
+            echo "::warning file=go.mod::toolchain is $have, latest stable is $want — please bump"
+          fi
+      - if: steps.mod.outputs.present == 'true'
         name: gofmt
         run: test -z "$(gofmt -l .)"
       - if: steps.mod.outputs.present == 'true'

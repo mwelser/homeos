@@ -57,6 +57,36 @@ Group key agreement and rotation use an established, standardised protocol with 
 
 **Note on terminology:** MLS speaks of "messages". In HomeOS these are **machine-to-machine control data between members' nodes** (member added/removed, key updates, "new content in a group space" notifications) — **not** a chat feature. HomeOS has no messenger (see `feature-ideas.md` §D). MLS assumes a delivery service that distributes these control messages reliably and in order; in HomeOS this role is taken by the members' nodes themselves (design follow-up).
 
+### Ordering of group changes: anchors and sequencer
+
+MLS requires that all commits of a group (member added/removed, key updates) are applied in **one total order** per epoch; concurrent commits would fork the group's keys. Something must order them.
+
+**Design (proposal):**
+
+1. **Anchor nodes:** each group designates 2–5 anchor nodes, typically the admins' boxes that are usually online.
+2. **Sequencer:** one anchor orders and distributes the group's control messages (commits). It is elected among the anchors only, using an established consensus library (`hashicorp/raft` or `etcd-io/raft`) — no custom consensus.
+3. **Failover:** if the sequencer goes offline, the remaining anchors elect a new one by majority of anchors (with 3 anchors, 2 suffice). Epoch numbers fence off a former sequencer that comes back (no split brain).
+4. **Members** are ordinary nodes: they pull pending control messages when they come online and verify them.
+
+**The sequencer is not privileged:**
+- It cannot decrypt anything beyond what it may read as a member.
+- It cannot add members: membership changes require an admin signature, verified by every node.
+- A malicious sequencer can at most delay or withhold control messages; members detect stalls and anchors elect a new sequencer.
+
+**Degradation:** if no anchor is reachable, the group keeps working for content — keys are held locally, photos and documents sync directly between members' nodes. Only membership changes and key rotations wait until an anchor is back.
+
+**Control plane vs. data plane:** the sequencer only handles control data (membership, keys, sync notifications). Content never flows through it; it moves directly between members' nodes (multi-source transfers).
+
+#### Options considered for ordering
+
+| Option | Assessment |
+|---|---|
+| **Raft (or similar consensus) across all members** | **Rejected.** Raft needs a majority of all participants to elect a leader and commit. Home boxes are often offline (power off, holidays, slow links); in a club of 30 a majority is frequently unreachable and the whole group would stall. Heartbeats to all members also add load that grows with group size. Raft is a good fit for a small, mostly-online set — hence it is used **only among the 2–5 anchors**. |
+| **Leaderless (CRDT / gossip only)** | Rejected for key management: MLS needs a total order of commits; concurrent commits fork the group key and are hard to merge safely. CRDTs remain a candidate for *content metadata* in shared spaces (e.g. album membership), not for keys. |
+| **Fixed single master (one box forever)** | Rejected: single point of failure; the group stalls permanently if that owner leaves or the box dies. |
+| **Central HomeOS server as delivery service** | Rejected: contradicts "no company in between" and no phone-home. |
+| **Anchors + sequencer elected among anchors** | **Chosen** — consensus where it works (small, mostly-online set), graceful degradation everywhere else. |
+
 ### Backup and compute pools
 
 - A group can opt in to a **mutual backup pool**: members' encrypted, erasure-coded backups are spread across members' nodes (feature idea #3, #15).
@@ -71,4 +101,4 @@ Target: groups from 2 to ~200 members (families to clubs). Larger organisations 
 - Positive: matches how people actually organise; strong network effect (one club brings dozens of users); enables club archives, family archives, owners' association documents, photographer collectives.
 - Negative: significantly more complex than pairwise trust (membership consensus, key rotation, conflict handling for shared spaces); MLS library maturity in Go must be evaluated; UX for many groups must stay simple.
 - Threat model additions: malicious or compromised group member; compromised group admin (can add members → future content exposed); metadata within a group (members see who else is a member).
-- Follow-up: MLS library evaluation; data model for shared spaces and conflict handling; UX concept ("circles" overview); update `p2p.md`, `threat-model.md`; place in roadmap (proposal: Phase 3b after pairwise friends).
+- Follow-up: MLS library evaluation; anchor/sequencer design incl. consensus library choice (`hashicorp/raft` vs. `etcd-io/raft`) and anchor selection UX; data model for shared spaces and conflict handling; UX concept ("circles" overview); update `p2p.md`, `threat-model.md`; place in roadmap (proposal: Phase 3b after pairwise friends).

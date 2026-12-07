@@ -19,7 +19,7 @@ Home server platforms (umbrelOS, ZimaOS, Synology, HexOS) solve **"run apps at h
 
 | Pillar | What it means | Proof points |
 |---|---|---|
-| **1. Your key in your hand** | Everything encrypted at rest; unlock with hardware key + PIN; backup key and recovery | ADR 0004; no unlock without possession |
+| **1. Your key in your hand** | Everything encrypted at rest, always; unlock with passphrase by default, or switch to Paranoid mode where only your hardware key + PIN opens it | ADR 0004; in Paranoid mode no unlock without possession |
 | **2. A cloud made of friends** | Pair nodes of different owners directly; share, back up each other, pool compute; key-in at a friend's place; Paranoid mode; encrypted share links for anyone without HomeOS | `p2p.md`, ADR 0005, ADR 0007 |
 | **3. AI on your terms** | Agents get capability tokens: scope, expiry, confirmation for anything destructive or outbound, full audit log, "leaves your home" marking | `agents.md` |
 

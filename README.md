@@ -12,7 +12,8 @@ Today your photos, documents and private life live on servers owned by others. T
 
 - **Encrypted at rest.** All storage is encrypted with your key. A stolen drive or device reveals nothing.
 - **Your keys, only yours.** Keys are generated and held on your devices. We never see them and cannot recover them.
-- **Your key in your hand.** Unlock HomeOS with a hardware security key plus PIN. Any standard FIDO2 key works; enroll a second one as backup.
+- **Your key in your hand, if you want.** Unlock with a passphrase by default, or add a hardware security key. Any standard FIDO2 key works.
+- **Paranoid mode.** Make your hardware key mandatory: no unlock without the key plus PIN, two keys enrolled, no automatic unlock after reboot, new friends only paired in person.
 - **End-to-end encrypted sync.** Photos and documents are encrypted on your phone or laptop before they leave it.
 - **No AI access by default.** No AI assistant, agent, indexing service or third-party app can read your data until you grant access. Every grant is scoped, revocable and logged (see [Agents](#agents-on-your-terms)).
 - **Isolated apps.** Every app runs in its own sandbox with only the permissions you approve.
@@ -42,9 +43,8 @@ HomeOS servers connect directly to each other. You and the people you trust form
 
 - **Direct sharing.** Share an album, a folder or a single document with a friend's HomeOS. Transfers are peer-to-peer and end-to-end encrypted.
 - **Explicit trust.** You connect only with people you choose, by exchanging keys. No public directory, no discovery, no strangers.
-- **Key-in at a friend's place.** Plug your hardware key into a friend's HomeOS and choose on your phone what to connect: pair your nodes, show an album, set up a backup partnership. Your vault never unlocks on their device.
+- **Key-in at a friend's place.** If you have a hardware key, plug it into a friend's HomeOS and choose on your phone what to connect: pair your nodes, show an album, set up a backup partnership. Your vault never unlocks on their device.
 - **Share with anyone, securely.** Send a file to someone without HomeOS via an end-to-end encrypted link with expiry, download limit and optional password, or let them upload files to you the same way.
-- **Paranoid mode.** Optionally require every new friend to be paired in person with a hardware key. No remote invitations accepted.
 - **Pooled computing power.** Friends can lend you spare CPU, GPU or storage, and you can lend yours. Heavy jobs like transcoding, AI inference or large backups can run across your network.
 - **Mutual backup.** Host a friend's encrypted backup while they host yours. Neither side can read the other's data.
 - **Workload policies.** Every job, dataset and agent is tagged `home only`, `trusted friends` or `my network`. Nothing runs or travels beyond what you allow.

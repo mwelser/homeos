@@ -49,11 +49,13 @@
 - G5: Relays and backup hosts learn nothing beyond traffic metadata and ciphertext size.
 - G6: Updates are signed; a compromised update server alone cannot push code.
 - G7: Loss of a single device does not lose data if recovery was set up.
+- G7a: In Paranoid mode, a stolen powered-off box plus a known passphrase is not enough to unlock; possession of an enrolled hardware key is required.
 - G8: Plugging the owner's token into a foreign node never exposes the vault unlock secret; the foreign node only gets a scoped, time-limited session approved on the owner's phone.
 
 ## Known residual risks
 
 - Key loss without recovery = permanent data loss (by design).
+- Normal mode: protection against theft depends on passphrase strength or TPM + PIN. If the owner enables TPM-only auto-unlock, a stolen box unlocks itself (opt-in, warned).
 - Data processed on a friend's hardware is visible to that hardware.
 - Prompt injection can make an agent misuse the access it legitimately has.
 - Traffic metadata (who talks to whom, when, how much) is visible to network observers and relays.

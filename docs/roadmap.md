@@ -5,7 +5,7 @@ Phases are sequential; each ends with a demo and a short retro. Dates are set wh
 | Phase | Goal | Exit criteria |
 |---|---|---|
 | **0 — Foundation** | Shared understanding, no production code | Vision, threat model, architecture, crypto design, first ADRs accepted; guidelines and CI in place |
-| **1 — Vault** | One node stores data encrypted with the owner's key | `keyd` + encrypted storage; hardware key + PIN unlock, backup key, recovery; drive redundancy; snapshots/restore; tests + fuzzing |
+| **1 — Vault** | One node stores data encrypted with the owner's key | `keyd` + encrypted storage; passphrase / TPM+PIN unlock, optional hardware key, Paranoid mode, recovery; drive redundancy; snapshots/restore; tests + fuzzing |
 | **2 — Apps & daily use** | Usable as a home cloud on one node | `appd` on containerd; curated store with permission manifests; multi-user + 2FA; Files app + SMB shares; photo library (packaged app first); local search incl. OCR; hourly encrypted backups to USB/NAS; full restore |
 | **3 — Friends** | Two nodes of different owners connect directly | `netd`: key-based pairing, WireGuard mesh, relay fallback, remote access without third-party account; E2E sharing; mutual encrypted backup; key-in + guest sessions; Paranoid mode |
 | **4 — Agents** | Agents work with scoped, audited access | `agentd`: MCP server, external agents connectable, capability tokens with expiry, confirmation flow, audit log, "leaves your home" marking |

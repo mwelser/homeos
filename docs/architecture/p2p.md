@@ -17,8 +17,8 @@ Friend-to-friend, not open peer-to-peer. A node only ever talks to nodes its own
 
 Plugging the owner's hardware key into the friend's node starts pairing directly; both owners compare a safety code on their phones. See "Key-in" below and ADR 0005.
 
-- Default: remote pairing via invitation (above) is allowed.
-- **Paranoid mode** (opt-in setting): every new friend must be paired in person with a hardware key; remote invitations are rejected.
+- Normal mode: remote pairing via invitation (above) is allowed; key-in pairing is available if the owner has a hardware key.
+- **Paranoid mode** (ADR 0004, hardware key required): every new friend must be paired in person with a hardware key; remote invitations are rejected.
 - Can also be required per trust level only, e.g. in-person for `backup-partner` and `compute-partner`, remote allowed for `friend`.
 
 ## Key-in at a friend's node

@@ -16,7 +16,7 @@ Every significant decision — architecture, security, crypto, protocols, public
 | 0001 | [Go as core language](./0001-go-as-core-language.md) | Accepted |
 | 0002 | [Immutable Linux base instead of own kernel](./0002-immutable-linux-base.md) | Proposed |
 | 0003 | [AGPL-3.0 plus CLA](./0003-agpl-plus-cla.md) | Proposed |
-| 0004 | [Hardware key unlock via FIDO2 hmac-secret](./0004-fido2-hardware-key-unlock.md) | Proposed |
+| 0004 | [Unlock methods: passphrase by default, hardware key optional, required in Paranoid mode](./0004-fido2-hardware-key-unlock.md) | Proposed |
 | 0005 | [Key-in at a friend's node](./0005-key-in-at-friends-node.md) | Proposed |
 | 0006 | [Hybrid post-quantum cryptography by default](./0006-hybrid-post-quantum-by-default.md) | Proposed |
 | 0007 | [Encrypted share links for people without HomeOS](./0007-encrypted-share-links.md) | Proposed |

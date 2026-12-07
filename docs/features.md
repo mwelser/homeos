@@ -10,7 +10,8 @@ Legend: **Must** = required for public beta (Phase 7) · **Should** = after core
 | Area | Feature | Phase |
 |---|---|---|
 | Security | Encryption at rest of the live system (**USP**) | 1 |
-| Security | Hardware key + PIN unlock, backup key, paper recovery (**USP**, ADR 0004) | 1 |
+| Security | Unlock in normal mode via passphrase or TPM + PIN; optional hardware key; paper recovery (ADR 0004) | 1 |
+| Security | **Paranoid mode**: hardware key + PIN required (≥ 2 keys), no TPM auto-unlock, in-person pairing only (**USP**, ADR 0004/0005) | 1 (unlock), 3 (pairing) |
 | Security | Hybrid post-quantum crypto by default for transport, sharing, backups, signing (ADR 0006) | 3 (transport/sharing), 5 (signing) |
 | Storage | Redundancy across drives (SSD/HDD), replace failed drive while running | 1 |
 | Storage | Snapshots, "view folder at a past date" and restore | 1 |
@@ -63,3 +64,4 @@ VMs (Windows/Linux/Android) · Bitcoin node apps as product feature · markdown 
 - 2026-12-07 — Initial scope accepted, based on umbrelOS analysis.
 - 2026-12-07 — Added hybrid post-quantum crypto as Must (ADR 0006).
 - 2026-12-07 — Added encrypted share links and file requests as Must (ADR 0007).
+- 2026-12-07 — Hardware key optional in normal mode, required in Paranoid mode (ADR 0004 revised).

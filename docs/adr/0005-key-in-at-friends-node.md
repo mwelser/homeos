@@ -6,7 +6,7 @@
 
 ## Context
 
-Owners want to walk up to a friend's HomeOS box, plug in their own hardware key and choose what to connect: pair the two nodes, show selected content (e.g. an album on the friend's TV), or set up sharing/backup/compute agreements.
+Owners who have a hardware key (optional in normal mode, required in Paranoid mode — ADR 0004) want to walk up to a friend's HomeOS box, plug in their own hardware key and choose what to connect: pair the two nodes, show selected content (e.g. an album on the friend's TV), or set up sharing/backup/compute agreements.
 
 The friend's box is **foreign hardware**. It controls all communication with the plugged-in token: it can observe a PIN typed on it, ask the token for arbitrary `hmac-secret` outputs while the user touches it, and it sees everything it displays in plaintext. A compromised friend's box must not be able to compromise the owner's vault.
 
@@ -24,7 +24,7 @@ Option 2.
 2. **Home node decides.** The foreign node forwards the request over the mesh to the owner's home node. The owner's home node evaluates it via `policyd`.
 3. **Selection and approval on the owner's phone**, not on the foreign device's screen or keyboard. The owner picks what to connect (pairing, specific albums/folders, duration, sharing/backup/compute agreement) and approves.
 4. **Scoped guest session.** Read-only by default, limited to the selected resources, time-limited, nothing cached to disk on the foreign node, ended immediately when the token is unplugged or the time expires, revocable from the phone.
-5. **In-person pairing ("Paranoid mode", optional).** If the nodes are not yet paired, key-in starts the pairing flow: both owners compare a safety code shown on their phones. Remote pairing via invitation link/QR remains the default. Owners can switch on **Paranoid mode** in their settings, which makes in-person key-in pairing mandatory for every new friend (no remote invitations accepted) and can be required per trust level (e.g. only for `backup-partner` and `compute-partner`).
+5. **In-person pairing ("Paranoid mode", optional).** If the nodes are not yet paired, key-in starts the pairing flow: both owners compare a safety code shown on their phones. Remote pairing via invitation link/QR remains the default. In **Paranoid mode** (ADR 0004: hardware key required for unlock) in-person key-in pairing is mandatory for every new friend; remote invitations are rejected. In normal mode, owners can still require in-person pairing per trust level (e.g. only for `backup-partner` and `compute-partner`).
 6. **Clear UI marker.** The foreign node shows "Foreign device: content shown here is visible to this device" for the whole session.
 7. **PIN exposure.** Where the token requires a PIN, prefer a flow that avoids entering it on foreign hardware (biometric token, or phone-based approval). If a PIN is entered on foreign hardware, the UI warns.
 

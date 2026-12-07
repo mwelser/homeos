@@ -45,17 +45,22 @@ Owner Root Key (ORK)          never leaves keyd; sealed by unlock secret (+ opti
 
 Current leaning: **hybrid**. To be decided in an ADR.
 
-## Unlock — hardware key (ADR 0004)
+## Unlock (ADR 0004)
 
-- Primary unlock: FIDO2 token with `hmac-secret` / WebAuthn PRF, plus PIN and touch. The token output unwraps the ORK in `keyd`; the ORK is never stored on the token.
-- At least two tokens per owner (primary + backup). Any compatible FIDO2 token works.
+| | Normal mode (default) | Paranoid mode (opt-in) |
+|---|---|---|
+| Primary unlock | Passphrase (Argon2id) or TPM 2.0 + PIN | FIDO2 key + PIN + touch (required, ≥ 2 keys) |
+| Hardware key | Optional | Required |
+| TPM-only auto-unlock | Optional, off by default, with warning | Not available |
+
+- Hardware key: FIDO2 `hmac-secret` / WebAuthn PRF; the token output unwraps the ORK in `keyd`; the ORK is never stored on the token. Any compatible FIDO2 token works.
 - Separate FIDO2 credentials for **vault unlock** and for **identification at foreign nodes** (ADR 0005). Foreign nodes never request the unlock `hmac-secret`.
-- Phone passkeys with PRF only as an additional factor.
+- Phone passkeys with PRF only as an additional method.
 
 ## Recovery
 
-1. Printed recovery key, generated at setup (decided, ADR 0004).
-2. Backup hardware token (decided, ADR 0004).
+1. Printed recovery key, generated at setup — both modes (ADR 0004).
+2. Backup hardware token — required in Paranoid mode (ADR 0004).
 3. Shamir shares distributed to k-of-n trusted friends' nodes — pending, separate ADR.
 
 ## Post-quantum (ADR 0006)

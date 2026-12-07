@@ -19,7 +19,7 @@ image/             # OS image build
 docs/
 ```
 
-`cmd/<service>/main.go` stays thin; all logic lives in `internal/` and is unit-testable. No `pkg/` until an external API is deliberately published.
+Every service uses the common frame in `internal/service` (flags, `slog`, SIGINT/SIGTERM, exit codes) and only implements a `RunFunc`. `cmd/<service>/main.go` stays thin; all logic lives in `internal/` and is unit-testable. No `pkg/` until an external API is deliberately published.
 
 ## Go
 
@@ -33,6 +33,10 @@ docs/
 - **HTTP:** `net/http` from the standard library; TLS via `crypto/tls` with `X25519MLKEM768` preferred.
 - **Dependencies:** standard library first. Justify every new module in the PR; prefer well-maintained, audited modules. `go.sum` committed; `govulncheck` in CI.
 - Exported identifiers documented with doc comments.
+
+## Make targets
+
+`make build` · `make test` · `make lint` · `make vuln` · `make fuzz` · `make repro` (two builds must be byte-identical).
 
 ## Tests
 

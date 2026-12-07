@@ -22,17 +22,25 @@ jobs:
       - if: steps.mod.outputs.present == 'true'
         uses: actions/setup-go@v5
         with:
-          go-version-file: go.mod
+          # Latest stable release (go.mod sets the minimum), so govulncheck
+          # checks against a patched standard library.
+          go-version: stable
+          check-latest: true
       - if: steps.mod.outputs.present == 'true'
         name: gofmt
         run: test -z "$(gofmt -l .)"
       - if: steps.mod.outputs.present == 'true'
         run: go vet ./...
       - if: steps.mod.outputs.present == 'true'
-        uses: golangci/golangci-lint-action@v6
+        uses: golangci/golangci-lint-action@v8
+        with:
+          version: latest
       - if: steps.mod.outputs.present == 'true'
         name: test (race detector needs cgo)
         run: CGO_ENABLED=1 go test -race ./...
+      - if: steps.mod.outputs.present == 'true'
+        name: reproducible build
+        run: make repro
       - if: steps.mod.outputs.present == 'true'
         run: go run golang.org/x/vuln/cmd/govulncheck@latest ./...
 

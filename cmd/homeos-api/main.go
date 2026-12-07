@@ -1,0 +1,19 @@
+// Command homeos-api is the HomeOS api service: API entry point for web UI, mobile apps and CLI.
+//
+// Placeholder: the service starts, logs and waits for SIGTERM. Functionality
+// follows the roadmap in docs/roadmap.md.
+package main
+
+import (
+	"os"
+
+	"github.com/mwelser/homeos/internal/service"
+)
+
+func main() {
+	os.Exit(service.Main(service.Options{
+		Name:        "homeos-api",
+		Description: "API entry point for web UI, mobile apps and CLI",
+		Run:         service.Idle,
+	}))
+}

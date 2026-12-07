@@ -1,0 +1,15 @@
+version: "2"
+
+linters:
+  # Default set (errcheck, govet, ineffassign, staticcheck, unused) plus:
+  enable:
+    - gosec        # security issues
+    - errorlint    # correct error wrapping and comparison
+    - contextcheck # context propagation
+    - noctx        # HTTP requests without context
+    - bodyclose    # unclosed HTTP response bodies
+    - misspell
+
+formatters:
+  enable:
+    - gofmt

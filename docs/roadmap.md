@@ -22,7 +22,7 @@ Phases are sequential; each ends with a demo and a short retro. Dates are set wh
 - [x] ADR-0001 (Go) accepted 2026-12-07
 - [ ] ADR-0002 (immutable Linux base), ADR-0003 (AGPL + CLA) accepted
 - [ ] CLA legally reviewed
-- [ ] Go module skeleton + CI (gofmt, vet, golangci-lint, race tests, govulncheck)
+- [x] Go module skeleton + CI (gofmt, vet, golangci-lint, race tests, govulncheck, reproducible build)
 - [ ] Final project name chosen; domain and GitHub org secured
 - [ ] GitHub Project board with Phase 1 issues
 

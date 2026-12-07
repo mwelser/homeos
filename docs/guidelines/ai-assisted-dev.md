@@ -7,6 +7,7 @@ Two maintainers develop HomeOS with Claude as a team member that drafts, impleme
 Claude has no memory shared between the maintainers' sessions. Everything Claude must know is written down here:
 
 - `CLAUDE.md` — rules Claude follows in this repo
+- `docs/project-context.md` — project memory: people, agreements, status, decision log, open items
 - `docs/` — vision, architecture, ADRs, guidelines
 
 If a decision is made in a chat, it is not made until it is in the repo (usually as an ADR).

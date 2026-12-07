@@ -3,6 +3,8 @@
 Instructions for Claude (and other AI assistants) working in this repository.
 Read this file and `docs/` before proposing or writing anything.
 
+**Start every session with `docs/project-context.md`** — people, working agreements, status, decision log, open items. Update its decision log and open items whenever something is decided.
+
 ## Project in one paragraph
 
 HomeOS (working title) is a privacy-first, distributed home cloud: an immutable
@@ -15,6 +17,7 @@ See `README.md` and `docs/vision.md`.
 
 | Topic | File |
 |---|---|
+| Project memory: status, decisions, open items | `docs/project-context.md` |
 | What we build and why | `docs/vision.md` |
 | Phases and milestones | `docs/roadmap.md` |
 | Feature scope (Must/Should/Later/No) | `docs/features.md` |

@@ -1,0 +1,60 @@
+# Feature Scope
+
+> Status: **Accepted** 2026-12-07 (maintainers adopted the proposal in `docs/market/competitor-umbrelos.md`).
+> Changes to this list are decided by both maintainers and noted in the changelog at the bottom.
+
+Legend: **Must** = required for public beta (Phase 7) · **Should** = after core · **Later** = nice to have · **No** = out of scope · **USP** = differentiator (see `positioning.md`)
+
+## Must
+
+| Area | Feature | Phase |
+|---|---|---|
+| Security | Encryption at rest of the live system (**USP**) | 1 |
+| Security | Hardware key + PIN unlock, backup key, paper recovery (**USP**, ADR 0004) | 1 |
+| Storage | Redundancy across drives (SSD/HDD), replace failed drive while running | 1 |
+| Storage | Snapshots, "view folder at a past date" and restore | 1 |
+| Apps | Curated app store, one-click install, every app with permission manifest | 2 |
+| Apps | App isolation; cross-app file access only with permission | 2 |
+| Apps | Apps reviewed, source available; "update all" | 2 |
+| Users | Multiple users, private folders, selective app/storage access | 2 |
+| Users | 2FA, list of signed-in devices | 2 |
+| Files | Files app with previews (photos, video, PDF, sheets) | 2 |
+| Files | Shared folders as network drive (SMB), scoped per user | 2 |
+| Photos | Photo library: people, albums, map, Live Photos/panoramas — ML local only | 2 (packaged app first, integrated later) |
+| Search | Search incl. text in photos and documents (local OCR, encrypted index) | 2 |
+| Backups | Hourly encrypted backups to USB/NAS, retention hourly/daily/weekly/monthly | 2 |
+| Backups | Full restore on a new machine during setup | 2 |
+| Friends | Native friend network: pairing by key exchange, no third-party account (**USP**) | 3 |
+| Friends | Remote access via own WireGuard mesh, no external account (**USP**) | 3 |
+| Friends | Direct E2E sharing of albums/folders/documents (**USP**) | 3 |
+| Friends | Mutual encrypted backup between different owners (**USP**) | 3 |
+| Friends | Key-in at a friend's node, guest sessions, Paranoid mode (**USP**, ADR 0005) | 3 |
+| Agents | MCP server for agents; connect external agents (Claude Code, Codex …) | 4 |
+| Agents | Capability tokens with scope + expiry, confirmation for destructive/outbound actions, audit log, "leaves your home" marking (**USP**) | 4 |
+| System | Immutable root, signed A/B system updates (ADR 0002) | 5 |
+| System | Public source, reproducible builds | 5 |
+| Mobile | iOS + Android app: E2E photo backup in background, file access | 7 |
+| Base | Local by default, no company account, no phone-home | all |
+
+## Should
+
+| Area | Feature |
+|---|---|
+| Compute | Pooled compute across friends with workload policies (**USP**, Phase 6) |
+| Apps | Third-party developers can submit apps |
+| Backups | Mac Time Machine target |
+| AI | Local models one-click (Ollama), GPU-first |
+| AI | Built-in agents that act on the system, steps shown as cards |
+| System | Live usage per app (CPU, RAM, storage, GPU) |
+
+## Later
+
+Edit Word docs / sign PDFs in Files · voice memo transcripts (local model) · mount external NAS folders · move apps to external storage · more UI languages (DE + EN first)
+
+## No
+
+VMs (Windows/Linux/Android) · Bitcoin node apps as product feature · markdown notes / music player as built-ins (leave to apps) · competing on app count
+
+## Changelog
+
+- 2026-12-07 — Initial scope accepted, based on umbrelOS analysis.

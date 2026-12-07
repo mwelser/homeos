@@ -1,7 +1,7 @@
 # Competitor analysis: umbrelOS
 
 > Status: **Draft for decision** — as of 2026-12-07 (umbrelOS 2.1). Internal document. Sources at the bottom.
-> Decision column is a **proposal**; both maintainers decide.
+> Decision column **accepted** by the maintainers on 2026-12-07. The binding scope lives in `docs/features.md`.
 
 ## Snapshot
 

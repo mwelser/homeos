@@ -57,5 +57,5 @@ Proposal: **B as entry (with A as the broad message), C as the first paying segm
 
 - [ ] Confirm the three pillars
 - [ ] Choose primary target group (A/B/C)
-- [ ] Confirm feature scope per `competitor-umbrelos.md` (Must/Should/Later/No)
+- [x] Confirm feature scope — accepted 2026-12-07, see `docs/features.md`
 - [ ] Verify the encryption-at-rest gap at Umbrel before using it publicly

@@ -2,7 +2,7 @@
 
 > Status: **Proposed, not decided.** Ideas beyond the accepted scope in `docs/features.md`.
 > Maintainers fill in the **Decision** column (Must / Should / Later / No). Decided items move to `features.md` (with changelog entry) and to the decision log in `project-context.md`.
-> Pillars (see `positioning.md`): 1 = Your key in your hand · 2 = A cloud made of friends · 3 = AI on your terms · Base = needed to switch at all.
+> Pillars (see `positioning.md`): 1 = Your key in your hand · 2 = A cloud made of your people · 3 = AI on your terms · Base = needed to switch at all.
 
 ## A. Strongest differentiators
 

@@ -1,4 +1,4 @@
-// Command homeos-init is the HomeOS init service: PID 1: boot sequence, unlock flow and service supervision.
+// Command keyd is the HomeOS keyd service: key management: generate, seal, unseal and use keys; never exports them.
 //
 // Placeholder: the service starts, logs and waits for SIGTERM. Functionality
 // follows the roadmap in docs/roadmap.md.
@@ -12,8 +12,8 @@ import (
 
 func main() {
 	os.Exit(service.Main(service.Options{
-		Name:        "homeos-init",
-		Description: "PID 1: boot sequence, unlock flow and service supervision",
+		Name:        "keyd",
+		Description: "key management: generate, seal, unseal and use keys; never exports them",
 		Run:         service.Idle,
 	}))
 }

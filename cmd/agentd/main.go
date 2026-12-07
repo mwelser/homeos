@@ -1,4 +1,4 @@
-// Command homeos-api is the HomeOS api service: API entry point for web UI, mobile apps and CLI.
+// Command agentd is the HomeOS agentd service: MCP server for agents with capability tokens and confirmations.
 //
 // Placeholder: the service starts, logs and waits for SIGTERM. Functionality
 // follows the roadmap in docs/roadmap.md.
@@ -12,8 +12,8 @@ import (
 
 func main() {
 	os.Exit(service.Main(service.Options{
-		Name:        "homeos-api",
-		Description: "API entry point for web UI, mobile apps and CLI",
+		Name:        "agentd",
+		Description: "MCP server for agents with capability tokens and confirmations",
 		Run:         service.Idle,
 	}))
 }

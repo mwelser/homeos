@@ -58,6 +58,7 @@ Discussions happen in German; everything in the repo is English.
 | 2026-12-07 | **TPM auto-unlock after reboot ON by default** in normal mode | Availability after power outages. Trade-off: a box stolen as a whole boots and unlocks (removed drives stay unreadable). Professionals should be steered to Paranoid mode | ADR 0004 |
 | 2026-12-07 | Userland = **only Go** on a Linux kernel (gokrazy as reference); bare-metal Go (TamaGo) rejected | Drivers, filesystems, dm-crypt, WireGuard, containers would all have to be written in-house | ADR 0002 |
 | 2026-12-07 | Always latest stable Go; `toolchain` pinned in `go.mod`, CI warns when behind | Maintainer preference | `guidelines/coding.md` |
+| 2026-12-07 | Short service names without project prefix (`cmd/keyd`, binary `keyd`); only the CLI is `homeos` | Shorter, readable logs; a project rename touches only CLI and module path | `guidelines/coding.md` |
 
 ## 6. Rejected options (don't re-discuss without new facts)
 

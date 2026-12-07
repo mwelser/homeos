@@ -1,4 +1,4 @@
-// Command homeos-policyd is the HomeOS policyd service: single authority for access decisions and the audit log.
+// Command netd is the HomeOS netd service: friend network: pairing, WireGuard mesh, relays and sharing.
 //
 // Placeholder: the service starts, logs and waits for SIGTERM. Functionality
 // follows the roadmap in docs/roadmap.md.
@@ -12,8 +12,8 @@ import (
 
 func main() {
 	os.Exit(service.Main(service.Options{
-		Name:        "homeos-policyd",
-		Description: "single authority for access decisions and the audit log",
+		Name:        "netd",
+		Description: "friend network: pairing, WireGuard mesh, relays and sharing",
 		Run:         service.Idle,
 	}))
 }

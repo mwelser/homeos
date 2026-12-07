@@ -9,16 +9,16 @@
 │  Clients: Web UI (TypeScript) · iOS/Android (Swift/Kotlin     │
 │           + shared Go core via gomobile) · CLI                 │
 ├──────────────────────────────────────────────────────────────┤
-│  homeos-api      HTTP/gRPC API, authn, session handling       │
+│  api             HTTP/gRPC API, authn, session handling       │
 ├──────────────────────────────────────────────────────────────┤
-│  homeos-policyd  single authority for "who may do what"       │
-│  homeos-keyd     keys, sealing/unsealing, never exports keys  │
-│  homeos-appd     app lifecycle on containerd, sandboxing      │
-│  homeos-netd     friend mesh (WireGuard), pairing, relays     │
-│  homeos-agentd   MCP server for agents, capability tokens     │
-│  homeos-storaged encrypted volumes, snapshots, backups        │
+│  policyd         single authority for "who may do what"       │
+│  keyd            keys, sealing/unsealing, never exports keys  │
+│  appd            app lifecycle on containerd, sandboxing      │
+│  netd            friend mesh (WireGuard), pairing, relays     │
+│  agentd          MCP server for agents, capability tokens     │
+│  storaged        encrypted volumes, snapshots, backups        │
 ├──────────────────────────────────────────────────────────────┤
-│  homeos-init     PID 1: boot, unlock flow, service supervision│
+│  init            PID 1: boot, unlock flow, service supervision│
 ├──────────────────────────────────────────────────────────────┤
 │  Immutable root (dm-verity), A/B partitions                   │
 │  Upstream Linux LTS kernel                                    │

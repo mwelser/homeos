@@ -14,7 +14,7 @@ import (
 func opts(args []string, run RunFunc) (Options, *bytes.Buffer, *bytes.Buffer) {
 	var stdout, stderr bytes.Buffer
 	return Options{
-		Name:        "homeos-test",
+		Name:        "testd",
 		Description: "test service",
 		Run:         run,
 		Args:        args,
@@ -28,7 +28,7 @@ func TestVersion(t *testing.T) {
 	if code := Run(context.Background(), o); code != ExitOK {
 		t.Fatalf("exit code = %d, want %d", code, ExitOK)
 	}
-	if !strings.HasPrefix(stdout.String(), "homeos-test ") {
+	if !strings.HasPrefix(stdout.String(), "testd ") {
 		t.Fatalf("stdout = %q, want version line", stdout.String())
 	}
 }
@@ -86,7 +86,7 @@ func TestCleanShutdownOnCancel(t *testing.T) {
 	case <-time.After(5 * time.Second):
 		t.Fatal("service did not stop after cancel")
 	}
-	for _, want := range []string{"msg=started", "msg=stopped", "service=homeos-test"} {
+	for _, want := range []string{"msg=started", "msg=stopped", "service=testd"} {
 		if !strings.Contains(stderr.String(), want) {
 			t.Errorf("log missing %q: %s", want, stderr.String())
 		}

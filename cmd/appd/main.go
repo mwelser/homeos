@@ -1,4 +1,4 @@
-// Command homeos-keyd is the HomeOS keyd service: key management: generate, seal, unseal and use keys; never exports them.
+// Command appd is the HomeOS appd service: app lifecycle on containerd with sandboxing and permissions.
 //
 // Placeholder: the service starts, logs and waits for SIGTERM. Functionality
 // follows the roadmap in docs/roadmap.md.
@@ -12,8 +12,8 @@ import (
 
 func main() {
 	os.Exit(service.Main(service.Options{
-		Name:        "homeos-keyd",
-		Description: "key management: generate, seal, unseal and use keys; never exports them",
+		Name:        "appd",
+		Description: "app lifecycle on containerd with sandboxing and permissions",
 		Run:         service.Idle,
 	}))
 }

@@ -1,6 +1,6 @@
 # 0010 — Groups ("circles") and membership in many groups
 
-- **Status:** Proposed (requested by @mwelser, pending @mwelser and @<brother>)
+- **Status:** Proposed (approved by @mwelser 2026-12-07, pending @<brother>)
 - **Date:** 2026-12-07
 - **Deciders:** @mwelser, @<brother>
 

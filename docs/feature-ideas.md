@@ -29,7 +29,7 @@
 
 | # | Feature | Value | Pillar | Effort | Claude's recommendation | Decision |
 |---|---|---|---|---|---|---|
-| 18 | **Groups ("circles")** — be a member of any number of groups (family, friends, clubs, interest groups, neighbours/owners' association, colleagues) in parallel to individual friendships; shared spaces, roles, mutual backup pool, clean leave with key rotation (ADR 0010) | Matches how people organise; strongest network effect (one club = dozens of users); club and family archives | 2 | High | Should — Phase 3b after pairwise friends; requested by Markus | |
+| 18 | **Groups ("circles")** — be a member of any number of groups (family, friends, clubs, interest groups, neighbours/owners' association, colleagues) in parallel to individual friendships; shared spaces, roles, mutual backup pool, clean leave with key rotation (ADR 0010) | Matches how people organise; strongest network effect (one club = dozens of users); club and family archives | 2 | High | Should — Phase 3b after pairwise friends; requested by Markus | **Should, Phase 3b** (Markus, 2026-12-07) → moved to `features.md` |
 
 ## B2. Performance through peer-to-peer
 

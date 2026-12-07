@@ -49,6 +49,7 @@ Ideas not yet decided: `docs/feature-ideas.md`.
 
 | Area | Feature |
 |---|---|
+| Friends | **Groups ("circles")**: membership in any number of groups in parallel to individual friendships; isolated groups, shared spaces, roles, group backup pool, key rotation on leave (**USP**, ADR 0010, Phase 3b) |
 | Compute | Pooled compute across friends with workload policies (**USP**, Phase 6) |
 | Apps | Third-party developers can submit apps |
 | Backups | Mac Time Machine target |
@@ -72,5 +73,6 @@ VMs (Windows/Linux/Android) · Bitcoin node apps as product feature · markdown 
 - 2026-12-07 — Added encrypted share links and file requests as Must (ADR 0007).
 - 2026-12-07 — Hardware key optional in normal mode, required in Paranoid mode (ADR 0004 revised).
 - 2026-12-07 — TPM auto-unlock after reboot on by default in normal mode (ADR 0004).
+- 2026-12-07 — Groups/circles added as Should, Phase 3b (ADR 0010, approved by Markus).
 - 2026-12-07 — Proposed: automatic Apple Photos import + read-only photo library (ADR 0008).
 - 2026-12-07 — Proposed: document archive (ADR 0009); build vs. Paperless-ngx to be re-evaluated.

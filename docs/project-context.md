@@ -58,7 +58,7 @@ Discussions happen in German; everything in the repo is English.
 | 2026-12-07 | **TPM auto-unlock after reboot ON by default** in normal mode | Availability after power outages. Trade-off: a box stolen as a whole boots and unlocks (removed drives stay unreadable). Professionals should be steered to Paranoid mode | ADR 0004 |
 | 2026-12-07 | Userland = **only Go** on a Linux kernel (gokrazy as reference); bare-metal Go (TamaGo) rejected | Drivers, filesystems, dm-crypt, WireGuard, containers would all have to be written in-house | ADR 0002 |
 | 2026-12-07 | Always latest stable Go; `toolchain` pinned in `go.mod`, CI warns when behind | Maintainer preference | `guidelines/coding.md` |
-| 2026-12-07 | Friend network extended to **groups**: owners can be members of many groups (family, clubs, interest groups, neighbours, colleagues) and keep individual friendships in parallel; groups isolated from each other (proposed) | Markus' requirement; matches real life, strong network effect | ADR 0010 |
+| 2026-12-07 | Friend network extended to **groups**: owners can be members of many groups (family, clubs, interest groups, neighbours, colleagues) and keep individual friendships in parallel; groups isolated from each other — **approved by Markus**, Should, Phase 3b | Markus' requirement; matches real life, strong network effect | ADR 0010 |
 | 2026-12-07 | Short service names without project prefix (`cmd/keyd`, binary `keyd`); only the CLI is `homeos` | Shorter, readable logs; a project rename touches only CLI and module path | `guidelines/coding.md` |
 
 ## 6. Rejected options (don't re-discuss without new facts)
@@ -93,7 +93,7 @@ Discussions happen in German; everything in the repo is English.
 6. Phase 1 ADRs: storage encryption layer (LUKS vs. hybrid), TPM sealing / PCR policy, handling of C dependencies (libfido2, cryptsetup) under the no-cgo rule, image builder (gokrazy-based vs. mkosi vs. own).
 7. Verify Umbrel's lack of encryption at rest before using it in public messaging.
 8. Review `docs/market/competitors.md` (14+ solutions; no one has a friend network; Ente has legacy, BeeStation has iCloud import).
-10. Review ADR 0010 (groups) — incl. MLS library evaluation and roadmap placement (proposal Phase 3b).
+10. ADR 0010 (groups): brother to confirm; evaluate MLS (RFC 9420) libraries for Go incl. PQ ciphersuites before Phase 3b (issue).
 9. Discuss and decide `docs/feature-ideas.md` (17 ideas; Claude recommends migration import, privacy report and direct local path as Must).
 8. Decide ADR 0008 (Apple Photos import, read-only library): confirm defaults (deletions on device ignored, Apple edits imported as second rendition), acceptance of Swift clients outside the Go core, Phase 2 packaged-app check (editing must be off).
 9. Re-evaluate ADR 0009 before Phase 2 planning: documents — own build (preferred by @mwelser) vs. Paperless-ngx; needs effort estimate for an own MVP. Photos: Immich as packaged app long-term (proposal).

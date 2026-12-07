@@ -7,7 +7,7 @@
 ```
 ┌──────────────────────────────────────────────────────────────┐
 │  Clients: Web UI (TypeScript) · iOS/Android (Swift/Kotlin     │
-│           + shared Rust core via UniFFI) · CLI                │
+│           + shared Go core via gomobile) · CLI                 │
 ├──────────────────────────────────────────────────────────────┤
 │  homeos-api      HTTP/gRPC API, authn, session handling       │
 ├──────────────────────────────────────────────────────────────┤

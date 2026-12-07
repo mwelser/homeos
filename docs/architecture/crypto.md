@@ -24,15 +24,15 @@ Owner Root Key (ORK)          never leaves keyd; sealed by unlock secret (+ opti
 
 ## Primitive choices (proposal)
 
-| Purpose | Choice | Crate |
+| Purpose | Choice | Go implementation |
 |---|---|---|
-| File/blob encryption, sharing | age with **hybrid `mlkem768x25519`** recipients (ADR 0006) | official `age` crate once PQ supported — no forks |
-| Signatures | Ed25519; **hybrid Ed25519 + ML-DSA** for release/update signing (ADR 0006) | `ed25519-dalek`; ML-DSA crate tbd |
-| Password → key | Argon2id | `argon2` |
-| TLS (API, updates) | TLS 1.3, **X25519MLKEM768** preferred | `rustls` (`prefer-post-quantum`) |
-| Transport between nodes | WireGuard + **Rosenpass** PQ PSK (ADR 0006) | kernel WG or `boringtun`; `rosenpass` |
+| File/blob encryption, sharing | age with **hybrid `mlkem768x25519`** recipients (ADR 0006) | `filippo.io/age` ≥ v1.3 (reference implementation) |
+| Signatures | Ed25519; **hybrid Ed25519 + ML-DSA** for release/update signing (ADR 0006) | `crypto/ed25519`, `crypto/mldsa` |
+| Password → key | Argon2id | `golang.org/x/crypto/argon2` |
+| TLS (API, updates) | TLS 1.3, **X25519MLKEM768** preferred | `crypto/tls` (hybrid PQ default since Go 1.24) |
+| Transport between nodes | WireGuard + **Rosenpass** PQ PSK (ADR 0006) | kernel WireGuard via `wgctrl`; Rosenpass as separate process |
 | Secret sharing for recovery | Shamir (audited implementation only) | to be evaluated |
-| Memory hygiene | zeroize secrets | `zeroize`, `secrecy` |
+| Memory hygiene | explicit clearing, `mlock`, short lifetime (see limits) | `golang.org/x/sys/unix`; evaluate `memguard` |
 
 ## Storage encryption — decision pending (ADR)
 
@@ -65,7 +65,8 @@ Current leaning: **hybrid**. To be decided in an ADR.
 
 ## Rules
 
-- Secrets are wrapped in `secrecy::Secret` and zeroized on drop.
+- Secrets live in `[]byte`, never `string`; cleared explicitly after use; confined to `keyd`.
+- **Known limit (Go):** the garbage collector may copy memory, so complete zeroization cannot be guaranteed. Mitigation: secrets only in `keyd`, minimal lifetime, `mlock`ed buffers for long-lived keys; threat model treats a compromised running `keyd` as out of scope.
 - No secret in logs, panics, error messages or debug output.
 - Constant-time comparisons for all secret material.
 - Every crypto-relevant change: review by both maintainers + test vectors.

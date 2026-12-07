@@ -14,7 +14,7 @@ Thanks for your interest. HomeOS is in an early concept phase; the workflow belo
 2. **Plan.** Write (or let Claude draft) a short implementation plan in the issue. A maintainer approves it.
 3. **ADR if needed.** If the change affects architecture, security, crypto, protocols or public interfaces, write an ADR in `docs/adr/` first. No code until the ADR is accepted.
 4. **Branch.** `<type>/<short-description>`, e.g. `feat/keyd-sealed-storage`, `fix/netd-handshake-timeout`, `docs/threat-model`.
-5. **Implement** with tests. Run `cargo fmt`, `cargo clippy -- -D warnings`, `cargo test`.
+5. **Implement** with tests. Run `gofmt`, `go vet ./...`, `golangci-lint run`, `go test -race ./...`.
 6. **Pull request.** Fill in the template. Link the issue.
 7. **Review.** At least one human maintainer approves. AI review (`@claude`) is welcome but never sufficient on its own.
 8. **Merge.** Squash merge into `main`. CI must be green.

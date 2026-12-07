@@ -19,9 +19,10 @@ Phases are sequential; each ends with a demo and a short retro. Dates are set wh
 - [ ] `docs/architecture/threat-model.md` — assets, adversaries, trust boundaries agreed
 - [ ] `docs/architecture/crypto.md` — key hierarchy and recovery agreed
 - [ ] `docs/architecture/overview.md` — component boundaries and APIs agreed
-- [ ] ADR-0001 (Rust), ADR-0002 (immutable Linux base), ADR-0003 (AGPL + CLA) accepted
+- [x] ADR-0001 (Go) accepted 2026-12-07
+- [ ] ADR-0002 (immutable Linux base), ADR-0003 (AGPL + CLA) accepted
 - [ ] CLA legally reviewed
-- [ ] Cargo workspace skeleton + CI (fmt, clippy, test, audit)
+- [ ] Go module skeleton + CI (gofmt, vet, golangci-lint, race tests, govulncheck)
 - [ ] Final project name chosen; domain and GitHub org secured
 - [ ] GitHub Project board with Phase 1 issues
 

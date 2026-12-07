@@ -9,14 +9,14 @@ Closes #
 ## Checklist
 
 - [ ] Tests added/updated (incl. negative cases for security-relevant code)
-- [ ] `cargo fmt`, `cargo clippy -- -D warnings`, `cargo test` pass
+- [ ] `gofmt`, `go vet`, `golangci-lint`, `go test -race ./...` pass
 - [ ] Docs / ADR updated if behaviour or architecture changed
 - [ ] No secrets, real personal data or keys committed
 
 ## Disclose explicitly
 
 - New dependencies: none / list + reason
-- `unsafe` code: none / where + justification
+- `unsafe` / cgo: none / where + justification (needs ADR)
 - New network calls or external services: none / list
 - Crypto changes: none / describe
 

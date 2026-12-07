@@ -32,22 +32,22 @@ If code and docs disagree, stop and ask. Do not silently follow either.
 
 ## Stack (see ADRs for status)
 
-- Core services: **Rust** (stable toolchain, edition 2021+), one crate per service under `crates/`
-- Async runtime: `tokio`; HTTP API: `axum`; serialization: `serde`
-- Crypto: `age`/`rage`, `rustls`, `ring` or RustCrypto crates — audited only
-- Transport between nodes: WireGuard (`boringtun` or kernel WireGuard)
+- Core services: **Go** (latest stable, pinned in `go.mod`), one binary per service under `cmd/`, logic in `internal/` (ADR 0001)
+- HTTP: `net/http`; logging: `log/slog`; no cgo, no `unsafe` (`CGO_ENABLED=0`)
+- Crypto: Go standard library (`crypto/mlkem`, `crypto/mldsa`, `crypto/ed25519`, `crypto/tls`, …), `filippo.io/age` (hybrid PQ recipients), `golang.org/x/crypto` — audited only
+- Transport between nodes: kernel WireGuard via `wgctrl` + Rosenpass (separate process) for PQ (ADR 0006)
 - Containers: containerd
 - Web UI: TypeScript
 - Base: upstream Linux LTS kernel, immutable root, A/B updates
 
 ## Hard rules
 
-1. **No custom cryptography.** Never implement primitives, protocols or key derivation yourself. Use audited crates and document the choice in `docs/architecture/crypto.md`.
-2. **No `unsafe`** without a `// SAFETY:` comment, an ADR or issue reference, and explicit human review.
+1. **No custom cryptography.** Never implement primitives, protocols or key derivation yourself. Use the Go standard library or audited modules and document the choice in `docs/architecture/crypto.md`.
+2. **No `unsafe` package and no cgo.** Exceptions need an ADR or must run as a separate helper process.
 3. **Secrets never leave `keyd`.** No other component may hold raw key material in memory longer than a single operation, log it, or write it to disk.
 4. **Default deny.** Every new capability (app, agent, peer, API endpoint) starts with no access.
 5. **No telemetry, no phone-home,** no network call to a third party unless the user opted in.
-6. **Errors:** no `unwrap()`/`expect()` outside tests; use `thiserror` in libraries, `anyhow` only in binaries.
+6. **Errors:** check every error, wrap with context (`%w`); no `panic` outside `main` startup; every blocking function takes `context.Context`.
 7. **Every change has tests.** Parsers of keys, tokens or network input also get a fuzz target.
 8. **Architecture changes need an ADR first.** Propose the ADR, wait for approval, then write code.
 
@@ -55,7 +55,7 @@ If code and docs disagree, stop and ask. Do not silently follow either.
 
 - Before coding: restate the goal, list affected components, propose a plan. Wait for approval on anything touching `keyd`, `policyd`, `agentd`, `netd` or crypto.
 - Keep PRs small and focused on one issue.
-- Run `cargo fmt`, `cargo clippy -- -D warnings`, `cargo test` before proposing a commit.
+- Run `gofmt`, `go vet ./...`, `golangci-lint run`, `go test -race ./...` before proposing a commit.
 - Update the relevant `docs/` file in the same PR when behaviour changes.
 - Write commit messages in English, imperative mood: `keyd: add sealed key storage`.
 - Never commit secrets, real keys, personal photos or documents. Test data is synthetic.

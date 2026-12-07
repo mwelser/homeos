@@ -9,28 +9,32 @@ permissions:
   contents: read
 
 jobs:
-  rust:
-    name: Rust (fmt, clippy, test, audit)
+  go:
+    name: Go (fmt, vet, lint, test, vuln)
     runs-on: ubuntu-latest
+    env:
+      CGO_ENABLED: "0"
     steps:
       - uses: actions/checkout@v4
-      # Rust steps are skipped until the Cargo workspace exists.
-      - id: cargo
-        run: echo "present=$([ -f Cargo.toml ] && echo true || echo false)" >> "$GITHUB_OUTPUT"
-      - if: steps.cargo.outputs.present == 'true'
-        uses: dtolnay/rust-toolchain@stable
+      # Go steps are skipped until the Go module exists.
+      - id: mod
+        run: echo "present=$([ -f go.mod ] && echo true || echo false)" >> "$GITHUB_OUTPUT"
+      - if: steps.mod.outputs.present == 'true'
+        uses: actions/setup-go@v5
         with:
-          components: rustfmt, clippy
-      - if: steps.cargo.outputs.present == 'true'
-        uses: Swatinem/rust-cache@v2
-      - if: steps.cargo.outputs.present == 'true'
-        run: cargo fmt --all -- --check
-      - if: steps.cargo.outputs.present == 'true'
-        run: cargo clippy --workspace --all-targets -- -D warnings
-      - if: steps.cargo.outputs.present == 'true'
-        run: cargo test --workspace
-      - if: steps.cargo.outputs.present == 'true'
-        uses: EmbarkStudios/cargo-deny-action@v2
+          go-version-file: go.mod
+      - if: steps.mod.outputs.present == 'true'
+        name: gofmt
+        run: test -z "$(gofmt -l .)"
+      - if: steps.mod.outputs.present == 'true'
+        run: go vet ./...
+      - if: steps.mod.outputs.present == 'true'
+        uses: golangci/golangci-lint-action@v6
+      - if: steps.mod.outputs.present == 'true'
+        name: test (race detector needs cgo)
+        run: CGO_ENABLED=1 go test -race ./...
+      - if: steps.mod.outputs.present == 'true'
+        run: go run golang.org/x/vuln/cmd/govulncheck@latest ./...
 
   docs:
     name: Docs (markdown links)

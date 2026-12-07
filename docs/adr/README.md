@@ -13,7 +13,7 @@ Every significant decision — architecture, security, crypto, protocols, public
 
 | # | Title | Status |
 |---|---|---|
-| 0001 | [Rust as core language](./0001-rust-as-core-language.md) | Proposed |
+| 0001 | [Go as core language](./0001-go-as-core-language.md) | Accepted |
 | 0002 | [Immutable Linux base instead of own kernel](./0002-immutable-linux-base.md) | Proposed |
 | 0003 | [AGPL-3.0 plus CLA](./0003-agpl-plus-cla.md) | Proposed |
 | 0004 | [Hardware key unlock via FIDO2 hmac-secret](./0004-fido2-hardware-key-unlock.md) | Proposed |

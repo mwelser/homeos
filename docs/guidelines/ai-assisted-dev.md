@@ -33,7 +33,7 @@ If a decision is made in a chat, it is not made until it is in the repo (usually
 
 - The maintainer who merges AI-generated code must understand it. "Claude wrote it" is not a review.
 - Security-critical code (see `security.md`) gets line-by-line human review.
-- Claude must not add dependencies, `unsafe`, network calls or crypto choices without saying so explicitly in the PR description.
+- Claude must not add dependencies, `unsafe`/cgo, network calls or crypto choices without saying so explicitly in the PR description.
 - Prompts that produced significant designs are summarized in the PR or ADR, not lost in chat history.
 
 ## Weekly rhythm

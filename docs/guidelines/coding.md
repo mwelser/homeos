@@ -2,40 +2,48 @@
 
 ## Repository layout
 
+One Go module: `github.com/mwelser/homeos` (rename with the project).
+
 ```
-crates/
-  homeos-init/      homeos-keyd/     homeos-policyd/
-  homeos-storaged/  homeos-appd/     homeos-netd/
-  homeos-agentd/    homeos-api/
-  homeos-proto/     # shared IPC types / schemas
-  homeos-core/      # shared client core (UniFFI) — later
-ui/                 # web UI (TypeScript)
-image/              # OS image build
+cmd/
+  homeos-init/     homeos-keyd/     homeos-policyd/
+  homeos-storaged/ homeos-appd/     homeos-netd/
+  homeos-agentd/   homeos-api/      homeos/          # CLI
+internal/
+  keyd/  policy/  storage/  apps/  net/  agents/  api/
+  proto/           # shared IPC types / schemas
+  crypto/          # thin wrappers around stdlib/age — no own primitives
+mobile/            # gomobile bindings — later
+ui/                # web UI (TypeScript)
+image/             # OS image build
 docs/
 ```
 
-One Cargo workspace. Each service is a binary crate with a thin `main.rs` and a library crate for testable logic.
+`cmd/<service>/main.go` stays thin; all logic lives in `internal/` and is unit-testable. No `pkg/` until an external API is deliberately published.
 
-## Rust
+## Go
 
-- Stable toolchain, pinned in `rust-toolchain.toml`.
-- `cargo fmt` and `cargo clippy -- -D warnings` must pass.
-- `#![forbid(unsafe_code)]` by default in every crate; exceptions need an ADR or issue reference.
-- Errors: `thiserror` in libraries, `anyhow` only in binaries. No `unwrap()`/`expect()` outside tests.
-- Async: `tokio`. No blocking calls in async context.
-- Logging: `tracing`. Never log secrets, file contents or personal data; log identifiers only.
-- Dependencies: justify every new crate in the PR; prefer well-maintained, audited crates. `cargo-deny` checks licenses and advisories.
-- Public APIs documented with `///` doc comments.
+- Go version pinned in `go.mod` (`go` + `toolchain` directives). Latest stable release.
+- `gofmt`, `go vet`, `staticcheck` and `golangci-lint` (config in `.golangci.yml`, incl. `errcheck`, `gosec`, `govet`, `ineffassign`, `unused`) must pass.
+- **No `unsafe` package, no cgo** (`CGO_ENABLED=0`). Exceptions need an ADR or must run as a separate helper process.
+- **Errors:** every error is checked. Wrap with context: `fmt.Errorf("unseal volume %s: %w", id, err)`. Sentinel/typed errors for callers that branch on them (`errors.Is/As`). No `panic` outside `main` startup and truly impossible states.
+- **Context:** every blocking or I/O function takes `context.Context` as first parameter and respects cancellation and deadlines.
+- **Concurrency:** prefer clear ownership over shared state; guard shared state with `sync.Mutex`; no goroutine without a way to stop it.
+- **Logging:** `log/slog`, structured. Never log secrets, tokens, file contents or personal data; log identifiers only.
+- **HTTP:** `net/http` from the standard library; TLS via `crypto/tls` with `X25519MLKEM768` preferred.
+- **Dependencies:** standard library first. Justify every new module in the PR; prefer well-maintained, audited modules. `go.sum` committed; `govulncheck` in CI.
+- Exported identifiers documented with doc comments.
 
 ## Tests
 
-- Unit tests next to the code; integration tests in `tests/`.
+- Table-driven unit tests next to the code (`_test.go`); integration tests behind a build tag `integration`.
+- `go test -race ./...` must pass.
 - Security-relevant code: negative tests (wrong key, expired token, tampered ciphertext, unauthorized caller).
-- Parsers of untrusted input: `cargo-fuzz` target.
+- Parsers of untrusted input: native fuzz test (`func FuzzXxx(f *testing.F)`), run in CI for a bounded time.
 - Test data is synthetic. Never commit real photos, documents or keys.
 
 ## Naming
 
-- Crates: `homeos-<service>` (rename with the project).
+- Binaries: `homeos-<service>`; packages: short, lowercase, no underscores.
 - Branches: `feat/…`, `fix/…`, `docs/…`, `refactor/…`, `adr/…`.
 - Commits: `<component>: <imperative summary>`.

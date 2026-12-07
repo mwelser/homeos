@@ -55,6 +55,8 @@ Owner node
 
 Group key agreement and rotation use an established, standardised protocol with an audited Go implementation — candidate: **MLS (Messaging Layer Security, RFC 9420)**, with post-quantum ciphersuites as they become available (ADR 0006). No custom group crypto (hard rule 1). Library selection is a follow-up decision.
 
+**Note on terminology:** MLS speaks of "messages". In HomeOS these are **machine-to-machine control data between members' nodes** (member added/removed, key updates, "new content in a group space" notifications) — **not** a chat feature. HomeOS has no messenger (see `feature-ideas.md` §D). MLS assumes a delivery service that distributes these control messages reliably and in order; in HomeOS this role is taken by the members' nodes themselves (design follow-up).
+
 ### Backup and compute pools
 
 - A group can opt in to a **mutual backup pool**: members' encrypted, erasure-coded backups are spread across members' nodes (feature idea #3, #15).

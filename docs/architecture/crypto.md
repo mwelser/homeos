@@ -26,11 +26,11 @@ Owner Root Key (ORK)          never leaves keyd; sealed by unlock secret (+ opti
 
 | Purpose | Choice | Crate |
 |---|---|---|
-| File/blob encryption, sharing | age (X25519 + ChaCha20-Poly1305) | `age` (rage) |
-| Signatures | Ed25519 | `ed25519-dalek` |
+| File/blob encryption, sharing | age with **hybrid `mlkem768x25519`** recipients (ADR 0006) | official `age` crate once PQ supported — no forks |
+| Signatures | Ed25519; **hybrid Ed25519 + ML-DSA** for release/update signing (ADR 0006) | `ed25519-dalek`; ML-DSA crate tbd |
 | Password → key | Argon2id | `argon2` |
-| TLS (API, updates) | TLS 1.3 | `rustls` |
-| Transport between nodes | WireGuard | kernel WG or `boringtun` |
+| TLS (API, updates) | TLS 1.3, **X25519MLKEM768** preferred | `rustls` (`prefer-post-quantum`) |
+| Transport between nodes | WireGuard + **Rosenpass** PQ PSK (ADR 0006) | kernel WG or `boringtun`; `rosenpass` |
 | Secret sharing for recovery | Shamir (audited implementation only) | to be evaluated |
 | Memory hygiene | zeroize secrets | `zeroize`, `secrecy` |
 
@@ -57,6 +57,11 @@ Current leaning: **hybrid**. To be decided in an ADR.
 1. Printed recovery key, generated at setup (decided, ADR 0004).
 2. Backup hardware token (decided, ADR 0004).
 3. Shamir shares distributed to k-of-n trusted friends' nodes — pending, separate ADR.
+
+## Post-quantum (ADR 0006)
+
+- Hybrid classical + post-quantum wherever public-key crypto is used; symmetric parts (LUKS, FIDO2 HMAC) are already PQ-safe.
+- All stored and transmitted formats carry versioned algorithm identifiers (crypto-agility).
 
 ## Rules
 

@@ -23,6 +23,7 @@
 | Malicious or manipulated AI agent (incl. prompt injection via documents) | Calls tools with a valid token | **Yes** — limited to scope; destructive/outbound actions need confirmation |
 | External AI provider | Receives data the user chose to send | **Partly** — we limit and show what is sent; we cannot control what happens afterwards |
 | Curious or compromised friend node | Holds our encrypted backups; runs our jobs | **Partly** — backups: yes (ciphertext only); compute: no (plaintext visible during processing) |
+| Future quantum-capable adversary ("harvest now, decrypt later") | Records encrypted traffic/backups today, decrypts later | **Yes** — hybrid PQ for all public-key crypto (ADR 0006) |
 | HomeOS project / maintainers | Ship updates | **Yes** — signed, reproducible builds; no backdoor capability; no key escrow |
 | Compromised friend's node during key-in | Talks to the owner's plugged-in token; may observe a PIN typed on it; sees displayed content | **Yes** — must not obtain the vault unlock secret or data beyond the approved guest scope (ADR 0005) |
 | Attacker with root on a running, unlocked node | Full control | **No** — out of scope; we aim to limit blast radius and detect |

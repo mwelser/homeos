@@ -45,7 +45,7 @@ Proposal: **B as entry (with A as the broad message), C as the first paying segm
 
 - Headline: *Your cloud. Your key. Your people.*
 - Sub: *Photos and documents stay encrypted at home. Unlock with a key you hold. Share and back up directly with friends — without any company in between.*
-- Proof line: *Open source (AGPL). Reproducible builds. No account. No phone-home.*
+- Proof line: *Open source (AGPL). Reproducible builds. Post-quantum by default. No account. No phone-home.*
 
 ## Risks to the USP
 

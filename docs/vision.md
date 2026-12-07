@@ -1,5 +1,14 @@
 # Vision
 
+## Mission
+
+> **Bring cloud services back into your own four walls. Privacy & security first. My data — my identity.**
+
+- **Back home:** photos, documents, backups, sharing and AI run on hardware you own, at home — not rented from a platform.
+- **Privacy & security first:** encrypted by default, your key, no company in between, honest about limits.
+- **My data:** you decide who sees what — person, group, app or agent — and you can see what happened.
+- **My identity:** your digital identity is yours, not an account at a platform. You are known to your people by your own keys; you sign in to your apps with your HomeOS, not with "Sign in with Google/Apple". This is about ownership, not anonymity — your people know who you are.
+
 ## Problem
 
 Photos, documents and private records live on platforms owned by others. They are scanned, indexed, used to train models and tied to accounts that can be locked, priced up or shut down. Self-hosting fixes ownership but today it is either too technical (TrueNAS, Proxmox) or too closed and shallow (consumer NAS, appliance home servers).

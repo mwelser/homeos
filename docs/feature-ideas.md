@@ -31,6 +31,12 @@
 |---|---|---|---|---|---|---|
 | 18 | **Groups ("circles")** — be a member of any number of groups (family, friends, clubs, interest groups, neighbours/owners' association, colleagues) in parallel to individual friendships; shared spaces, roles, mutual backup pool, clean leave with key rotation (ADR 0010) | Matches how people organise; strongest network effect (one club = dozens of users); club and family archives | 2 | High | Should — Phase 3b after pairwise friends; requested by Markus | **Should, Phase 3b** (Markus, 2026-12-07) → moved to `features.md` |
 
+## A3. Own identity
+
+| # | Feature | Value | Pillar | Effort | Claude's recommendation | Decision |
+|---|---|---|---|---|---|---|
+| 19 | **HomeOS as your identity** — one identity per person based on own keys and passkeys; single sign-on (OIDC) for all apps on the box and in your groups; no "Sign in with Google/Apple" needed; the same identity is how friends and groups know you | Makes "my identity" concrete; removes the platform account as the key to your digital life; simpler for families (one login for all apps) | 1 + 2 | Medium | Should — SSO for apps in Phase 2, identity across groups with Phase 3/3b | |
+
 ## B2. Performance through peer-to-peer
 
 Encryption itself does not speed anything up — on modern CPUs (AES instructions, or ChaCha20 on chips without them) it costs little and is practically never the bottleneck; post-quantum key exchange only adds cost at connection setup. Speed comes from the peer-to-peer architecture. The bottleneck at home is almost always the **upload** of the internet connection.
@@ -63,5 +69,6 @@ Encryption itself does not speed anything up — on modern CPUs (AES instruction
 _Add questions, objections and decisions here (date, who)._
 
 - 2026-12-07 — List created by Claude on Markus' request for discussion with his brother.
+- 2026-12-07 — Mission "Bring cloud services back home — privacy & security first — my data, my identity" (Markus); added #19 own identity.
 - 2026-12-07 — Added #18 groups/circles incl. membership in many groups (Markus' requirement), ADR 0010.
 - 2026-12-07 — Added B2 (performance through P2P: #15–17). Stealth mode/anonymity considered and rejected by Markus: privacy and encryption yes, anonymity not a goal.

@@ -8,6 +8,8 @@ Last updated: 2026-12-07
 
 ## 1. What HomeOS is (in one paragraph)
 
+**Mission:** Bring cloud services back into your own four walls. Privacy & security first — my data, my identity.
+
 A privacy-first, distributed home cloud: a Linux-kernel appliance whose entire userland is Go, keeping photos and documents encrypted at home, connecting directly to trusted friends' nodes (sharing, mutual backup, pooled compute) without any company in between, and letting users plug in AI agents under scoped, audited permissions. "HomeOS" is a **working title**.
 
 Details: `README.md`, `docs/vision.md`, `docs/positioning.md`, `docs/features.md`.
@@ -59,6 +61,7 @@ Discussions happen in German; everything in the repo is English.
 | 2026-12-07 | Userland = **only Go** on a Linux kernel (gokrazy as reference); bare-metal Go (TamaGo) rejected | Drivers, filesystems, dm-crypt, WireGuard, containers would all have to be written in-house | ADR 0002 |
 | 2026-12-07 | Always latest stable Go; `toolchain` pinned in `go.mod`, CI warns when behind | Maintainer preference | `guidelines/coding.md` |
 | 2026-12-07 | Friend network extended to **groups**: owners can be members of many groups (family, clubs, interest groups, neighbours, colleagues) and keep individual friendships in parallel; groups isolated from each other — **approved by Markus**, Should, Phase 3b | Markus' requirement; matches real life, strong network effect | ADR 0010 |
+| 2026-12-07 | **Mission:** "Bring cloud services back into your own four walls. Privacy & security first — my data, my identity." Identity = ownership, not anonymity | Markus | `vision.md`, README |
 | 2026-12-07 | Short service names without project prefix (`cmd/keyd`, binary `keyd`); only the CLI is `homeos` | Shorter, readable logs; a project rename touches only CLI and module path | `guidelines/coding.md` |
 
 ## 6. Rejected options (don't re-discuss without new facts)

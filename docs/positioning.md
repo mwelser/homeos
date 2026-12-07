@@ -31,7 +31,7 @@ HomeOS is **not** an anonymity tool and must never look like one. No Tor/darknet
 
 | Use | Avoid |
 |---|---|
-| secure, private, encrypted, your data at home, your key | anonymous, untraceable, hidden, darknet, Tor, "invisible to authorities" |
+| secure, private, encrypted, your data at home, your key, my data — my identity (= ownership) | anonymous, untraceable, hidden, darknet, Tor, "invisible to authorities" |
 | end-to-end encrypted, post-quantum, open source, audited | "NSA-proof", "unhackable", "uncensorable" |
 | trusted friends and family, known people | strangers, anonymous peers, underground |
 | transparent: privacy report, audit log, honest limits | secrecy as a selling point |
@@ -58,6 +58,7 @@ Proposal: **B as entry (with A as the broad message), C as the first paying segm
 
 ## Messaging (draft)
 
+- Mission line: *Bring your cloud back home. Privacy & security first — my data, my identity.*
 - Headline: *Your cloud. Your key. Your people.*
 - Sub: *Photos and documents stay encrypted at home. Unlock with a key you hold. Share and back up directly with friends — without any company in between.*
 - Proof line: *Open source (AGPL). Reproducible builds. Post-quantum by default. No account. No phone-home.*

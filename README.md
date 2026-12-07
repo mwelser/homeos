@@ -1,6 +1,6 @@
 # HomeOS
 
-**A private, distributed home cloud. You are in control.**
+**A private, distributed home cloud. Secure and private — your data, your key, your people. You are in control.**
 
 HomeOS turns a small computer at home into your personal cloud for what matters most: your photos and your documents. Your data stays inside your four walls, encrypted with keys only you hold. You connect directly with friends to share, back up and pool computing power. You can bring in AI agents to work for you, on your terms. No company sits in between.
 
@@ -17,6 +17,7 @@ Today your photos, documents and private life live on servers owned by others. T
 - **End-to-end encrypted sync.** Photos and documents are encrypted on your phone or laptop before they leave it.
 - **No AI access by default.** No AI assistant, agent, indexing service or third-party app can read your data until you grant access. Every grant is scoped, revocable and logged (see [Agents](#agents-on-your-terms)).
 - **Isolated apps.** Every app runs in its own sandbox with only the permissions you approve.
+- **Fast despite strong encryption.** Modern processors encrypt faster than any home network or disk can move data — security costs you practically no speed.
 - **Post-quantum by default.** Wherever public-key cryptography is used (sharing, backups, connections between homes, update signatures), HomeOS combines classical and post-quantum algorithms (X25519 + ML-KEM, Ed25519 + ML-DSA). Your photos stay private not just today, but in 20 years.
 - **Proven cryptography only.** Go's audited standard library, age and Linux disk encryption. No custom crypto.
 
@@ -55,6 +56,7 @@ HomeOS servers connect directly to each other. You and the people you trust form
 - **Mutual backup.** Host a friend's encrypted backup while they host yours. Neither side can read the other's data.
 - **Workload policies.** Every job, dataset and agent is tagged `home only`, `trusted friends` or `my network`. Nothing runs or travels beyond what you allow.
 - **Visible and fair.** See who uses your resources and how much, and revoke access at any time.
+- **Fast because it's direct.** At home, your devices talk straight to your HomeOS at full network speed. Between homes, data goes directly from box to box, with no detour through a cloud. A backup spread across several friends comes back from all of them at once, and only changed parts of files are transferred.
 
 ## You are in control
 
@@ -65,6 +67,7 @@ HomeOS servers connect directly to each other. You and the people you trust form
 
 ## Honest limits
 
+- HomeOS encrypts the content of everything you store and share. It does not hide that your box connects to your friends' boxes — your internet provider can see that connections exist and how much data flows, but not what it is.
 - Connections between homes are direct whenever possible. When networks block that, traffic goes through a relay that you or a friend operate. The relay only sees encrypted data.
 - Data processed on a friend's hardware is visible to that hardware while it is being processed. Use `home only` for anything you would not hand to that person.
 - When you plug your hardware key into a friend's HomeOS, it only identifies you; your vault stays locked. But what you choose to show there is visible to that device.
@@ -84,7 +87,7 @@ HomeOS servers connect directly to each other. You and the people you trust form
 
 ## What it is not
 
-HomeOS is not a SaaS product and does not phone home. If our servers disappeared tomorrow, your HomeOS would keep running, and your data would stay readable only by you.
+HomeOS is not a SaaS product and does not phone home. It is also not an anonymity tool: you connect with people you know, and HomeOS protects what you share, not who you are. If our servers disappeared tomorrow, your HomeOS would keep running, and your data would stay readable only by you.
 
 ## Status
 

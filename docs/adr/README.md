@@ -19,3 +19,4 @@ Every significant decision — architecture, security, crypto, protocols, public
 | 0004 | [Hardware key unlock via FIDO2 hmac-secret](./0004-fido2-hardware-key-unlock.md) | Proposed |
 | 0005 | [Key-in at a friend's node](./0005-key-in-at-friends-node.md) | Proposed |
 | 0006 | [Hybrid post-quantum cryptography by default](./0006-hybrid-post-quantum-by-default.md) | Proposed |
+| 0007 | [Encrypted share links for people without HomeOS](./0007-encrypted-share-links.md) | Proposed |

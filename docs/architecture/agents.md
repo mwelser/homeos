@@ -38,7 +38,7 @@ data_may_leave_home: false
 ## Confirmation flow
 
 - **Read** within scope: allowed, logged.
-- **Change, delete, share, send, network**: agent proposes → user confirms in UI/mobile → executed. Pre-authorization possible for a bounded task ("file all invoices from inbox this week").
+- **Change, delete, share, send, network** (including creating share links): agent proposes → user confirms in UI/mobile → executed. Pre-authorization possible for a bounded task ("file all invoices from inbox this week").
 
 ## External models
 

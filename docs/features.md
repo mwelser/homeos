@@ -30,6 +30,8 @@ Legend: **Must** = required for public beta (Phase 7) · **Should** = after core
 | Friends | Direct E2E sharing of albums/folders/documents (**USP**) | 3 |
 | Friends | Mutual encrypted backup between different owners (**USP**) | 3 |
 | Friends | Key-in at a friend's node, guest sessions, Paranoid mode (**USP**, ADR 0005) | 3 |
+| Sharing | Encrypted share links for people without HomeOS: key in URL fragment, expiry, download limit, optional password, revocable, audit log (ADR 0007) | 3 |
+| Sharing | File request links: recipients upload files, encrypted in their browser (ADR 0007) | 3 |
 | Agents | MCP server for agents; connect external agents (Claude Code, Codex …) | 4 |
 | Agents | Capability tokens with scope + expiry, confirmation for destructive/outbound actions, audit log, "leaves your home" marking (**USP**) | 4 |
 | System | Immutable root, signed A/B system updates (ADR 0002) | 5 |
@@ -60,3 +62,4 @@ VMs (Windows/Linux/Android) · Bitcoin node apps as product feature · markdown 
 
 - 2026-12-07 — Initial scope accepted, based on umbrelOS analysis.
 - 2026-12-07 — Added hybrid post-quantum crypto as Must (ADR 0006).
+- 2026-12-07 — Added encrypted share links and file requests as Must (ADR 0007).

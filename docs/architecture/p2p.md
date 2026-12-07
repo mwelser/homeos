@@ -52,6 +52,16 @@ Grants are per friend, revocable, and enforced by `policyd` on **both** sides.
 - Content keys are re-wrapped for the friend's public key; the owner's root key is never shared.
 - Revocation stops future access; data already copied to a friend cannot be recalled (documented limit).
 
+## Share links for people without HomeOS (ADR 0007)
+
+For recipients without a HomeOS node (tax advisor, doctor, relatives):
+
+- Owner creates a link for a file or folder. Content is encrypted on the owner's node with a fresh key; the key is only in the URL fragment (`#…`), which browsers never send to servers.
+- Per link: expiry, max downloads, optional password, revocable; every access is logged.
+- Content stays on the owner's node and is served via a relay (owner's or a friend's); the relay sees ciphertext only.
+- **File requests:** inbound links let a recipient upload files into a chosen folder; files are encrypted in the browser to the owner's public key.
+- Limits: holder of the full link has the file until expiry/revocation; browser-side decryption relies on code served by the owner's node; downloaded copies cannot be recalled.
+
 ## Compute pool (Phase 6)
 
 - Jobs carry a policy: `home only`, `trusted friends`, `my network`.

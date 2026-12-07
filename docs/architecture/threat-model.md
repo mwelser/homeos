@@ -24,6 +24,8 @@
 | External AI provider | Receives data the user chose to send | **Partly** — we limit and show what is sent; we cannot control what happens afterwards |
 | Curious or compromised friend node | Holds our encrypted backups; runs our jobs | **Partly** — backups: yes (ciphertext only); compute: no (plaintext visible during processing) |
 | Future quantum-capable adversary ("harvest now, decrypt later") | Records encrypted traffic/backups today, decrypts later | **Yes** — hybrid PQ for all public-key crypto (ADR 0006) |
+| Holder of a leaked share link | Has URL incl. fragment key | **Partly** — limited by expiry, download count, optional password, revocation (ADR 0007) |
+| Anonymous web recipients / abusers of share and upload links | Unauthenticated access to relay endpoints | **Yes** — rate limiting, size limits, no access beyond the link's scope |
 | HomeOS project / maintainers | Ship updates | **Yes** — signed, reproducible builds; no backdoor capability; no key escrow |
 | Compromised friend's node during key-in | Talks to the owner's plugged-in token; may observe a PIN typed on it; sees displayed content | **Yes** — must not obtain the vault unlock secret or data beyond the approved guest scope (ADR 0005) |
 | Attacker with root on a running, unlocked node | Full control | **No** — out of scope; we aim to limit blast radius and detect |
@@ -57,6 +59,7 @@
 - Traffic metadata (who talks to whom, when, how much) is visible to network observers and relays.
 - Content shown in a guest session on a friend's node is visible to that node.
 - A PIN typed on a foreign device can be observed by it (mitigated by biometric tokens or phone approval).
+- Share links: whoever holds the full link can download until expiry/revocation; browser-side decryption trusts code served by the owner's node; downloaded copies cannot be recalled.
 
 ## To do
 

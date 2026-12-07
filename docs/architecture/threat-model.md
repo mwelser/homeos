@@ -26,6 +26,8 @@
 | Future quantum-capable adversary ("harvest now, decrypt later") | Records encrypted traffic/backups today, decrypts later | **Yes** — hybrid PQ for all public-key crypto (ADR 0006) |
 | Holder of a leaked share link | Has URL incl. fragment key | **Partly** — limited by expiry, download count, optional password, revocation (ADR 0007) |
 | Anonymous web recipients / abusers of share and upload links | Unauthenticated access to relay endpoints | **Yes** — rate limiting, size limits, no access beyond the link's scope |
+| Malicious or compromised group member | Reads group spaces they belong to; may copy content | **Partly** — limited to the group's spaces; key rotation on removal protects new content (ADR 0010) |
+| Compromised group admin | Can add members, change roles | **Partly** — new members see only future content; admin actions are signed and visible to all members; multiple admins recommended |
 | HomeOS project / maintainers | Ship updates | **Yes** — signed, reproducible builds; no backdoor capability; no key escrow |
 | Compromised friend's node during key-in | Talks to the owner's plugged-in token; may observe a PIN typed on it; sees displayed content | **Yes** — must not obtain the vault unlock secret or data beyond the approved guest scope (ADR 0005) |
 | Attacker with root on a running, unlocked node | Full control | **No** — out of scope; we aim to limit blast radius and detect |

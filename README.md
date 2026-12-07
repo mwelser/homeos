@@ -44,16 +44,20 @@ HomeOS lets you plug in one or more AI agents to organize photos, file documents
 - **Sandboxed and observable.** Every agent runs isolated. A full audit log shows what each agent accessed, when and why. One click revokes everything.
 - **Multiple agents, clear roles.** Run several agents side by side, each with its own identity, permissions and log. One agent's access never extends to another.
 
-## A cloud made of friends
+## A cloud made of your people
 
-HomeOS servers connect directly to each other. You and the people you trust form your own distributed cloud, owned by no one but yourselves.
+Family, friends, neighbours, clubs, interest groups and colleagues — people you know and trust. HomeOS servers connect directly to each other, and together you form your own distributed cloud, owned by no one but yourselves.
 
-- **Direct sharing.** Share an album, a folder or a single document with a friend's HomeOS. Transfers are peer-to-peer and end-to-end encrypted.
+- **Many circles, one HomeOS.** Be connected to individual friends and, at the same time, be a member of as many groups as you like: your family, your circle of friends, the photo club, the hiking group, your owners' association. Each circle is separate — one group never sees another group's data or members.
+- **Shared spaces per group.** A family album, the club archive with minutes and photos, the owners' association documents — stored across the members' boxes, not in a free cloud.
+- **Roles and clean exits.** Admins invite and manage members. When someone leaves, the group's keys are renewed, so they cannot read anything new.
+
+- **Direct sharing.** Share an album, a folder or a single document with a friend's HomeOS or with a whole group. Transfers are peer-to-peer and end-to-end encrypted.
 - **Explicit trust.** You connect only with people you choose, by exchanging keys. No public directory, no discovery, no strangers.
 - **Key-in at a friend's place.** If you have a hardware key, plug it into a friend's HomeOS and choose on your phone what to connect: pair your nodes, show an album, set up a backup partnership. Your vault never unlocks on their device.
 - **Share with anyone, securely.** Send a file to someone without HomeOS via an end-to-end encrypted link with expiry, download limit and optional password, or let them upload files to you the same way.
 - **Pooled computing power.** Friends can lend you spare CPU, GPU or storage, and you can lend yours. Heavy jobs like transcoding, AI inference or large backups can run across your network.
-- **Mutual backup.** Host a friend's encrypted backup while they host yours. Neither side can read the other's data.
+- **Mutual backup.** Host a friend's encrypted backup while they host yours — or let a whole group back each other up, spread across all members. Nobody can read anyone else's data.
 - **Workload policies.** Every job, dataset and agent is tagged `home only`, `trusted friends` or `my network`. Nothing runs or travels beyond what you allow.
 - **Visible and fair.** See who uses your resources and how much, and revoke access at any time.
 - **Fast because it's direct.** At home, your devices talk straight to your HomeOS at full network speed. Between homes, data goes directly from box to box, with no detour through a cloud. A backup spread across several friends comes back from all of them at once, and only changed parts of files are transferred.
@@ -70,6 +74,7 @@ HomeOS servers connect directly to each other. You and the people you trust form
 - HomeOS encrypts the content of everything you store and share. It does not hide that your box connects to your friends' boxes — your internet provider can see that connections exist and how much data flows, but not what it is.
 - Connections between homes are direct whenever possible. When networks block that, traffic goes through a relay that you or a friend operate. The relay only sees encrypted data.
 - Data processed on a friend's hardware is visible to that hardware while it is being processed. Use `home only` for anything you would not hand to that person.
+- In a group, members can see who else is a member. Content you shared with a group before someone left stays with them; only new content is protected.
 - When you plug your hardware key into a friend's HomeOS, it only identifies you; your vault stays locked. But what you choose to show there is visible to that device.
 - A share link works for whoever holds it until it expires or you revoke it. Recipients decrypt in their browser, which is weaker than sharing between two HomeOS nodes. Files they downloaded cannot be recalled.
 - An agent can only be as trustworthy as the model and code behind it. Data an agent can read, it can misuse. Grant narrowly and review the audit log.

@@ -20,7 +20,7 @@ Home server platforms (umbrelOS, ZimaOS, Synology, HexOS) solve **"run apps at h
 | Pillar | What it means | Proof points |
 |---|---|---|
 | **1. Your key in your hand** | Everything encrypted at rest, always; unlock with passphrase by default, or switch to Paranoid mode where only your hardware key + PIN opens it | ADR 0004; in Paranoid mode no unlock without possession |
-| **2. A cloud made of friends** | Pair nodes of different owners directly; share, back up each other, pool compute; key-in at a friend's place; Paranoid mode; encrypted share links for anyone without HomeOS | `p2p.md`, ADR 0005, ADR 0007 |
+| **2. A cloud made of your people** (family, friends, clubs, interest groups, colleagues; many groups at once) | Pair nodes of different owners directly; share, back up each other, pool compute; key-in at a friend's place; Paranoid mode; encrypted share links for anyone without HomeOS | `p2p.md`, ADR 0005, ADR 0007 |
 | **3. AI on your terms** | Agents get capability tokens: scope, expiry, confirmation for anything destructive or outbound, full audit log, "leaves your home" marking | `agents.md` |
 
 Foundation (expected, not differentiating): photos, documents, backups, apps, multi-user, reproducible open source.
@@ -51,6 +51,8 @@ Rationale: our target groups (families, professionals with confidential data) bu
 | **A. Privacy-aware households & families** (iCloud/Google Photos replacement) | High | Biggest market, needs very good mobile apps |
 | **B. Circles of friends/family with one technical person** | Very high for pillar 2 | Natural growth: every user brings friends (network effect) |
 | **C. Small professionals with confidential data** (doctors, lawyers, tax advisors) in the EU | High for pillars 1+3 | Willing to pay; Umbrel's noncommercial license excludes commercial use, AGPL + commercial license doesn't |
+| **D. Clubs, interest groups and communities** (sports and music clubs, photo clubs, owners' associations, parent groups) | Very high for pillar 2 (with groups, ADR 0010) | Strong multiplier: one club brings dozens of members; club archives are often in free clouds today |
+| **E. Professional photographers** | Medium — later segment | Mutual offsite backup among colleagues; demanding (RAW, performance, client galleries); validate with interviews first |
 
 Proposal: **B as entry (with A as the broad message), C as the first paying segment.**
 

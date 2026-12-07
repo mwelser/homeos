@@ -25,6 +25,12 @@
 | 10 | **Integrity attestation by friends** — the box reports its measured boot state to friends' nodes; tampering or unexpected reboots are noticed and the owner is warned | Mutual monitoring without a central service; technically unique | 1 + 2 | High | Later | |
 | 11 | **Calendar and contacts (CalDAV/CardDAV)** | Needed to fully replace iCloud/Google | Base | Low (as app) | Should | |
 
+## A2. Groups
+
+| # | Feature | Value | Pillar | Effort | Claude's recommendation | Decision |
+|---|---|---|---|---|---|---|
+| 18 | **Groups ("circles")** — be a member of any number of groups (family, friends, clubs, interest groups, neighbours/owners' association, colleagues) in parallel to individual friendships; shared spaces, roles, mutual backup pool, clean leave with key rotation (ADR 0010) | Matches how people organise; strongest network effect (one club = dozens of users); club and family archives | 2 | High | Should — Phase 3b after pairwise friends; requested by Markus | |
+
 ## B2. Performance through peer-to-peer
 
 Encryption itself does not speed anything up — on modern CPUs (AES instructions, or ChaCha20 on chips without them) it costs little and is practically never the bottleneck; post-quantum key exchange only adds cost at connection setup. Speed comes from the peer-to-peer architecture. The bottleneck at home is almost always the **upload** of the internet connection.
@@ -57,4 +63,5 @@ Encryption itself does not speed anything up — on modern CPUs (AES instruction
 _Add questions, objections and decisions here (date, who)._
 
 - 2026-12-07 — List created by Claude on Markus' request for discussion with his brother.
+- 2026-12-07 — Added #18 groups/circles incl. membership in many groups (Markus' requirement), ADR 0010.
 - 2026-12-07 — Added B2 (performance through P2P: #15–17). Stealth mode/anonymity considered and rejected by Markus: privacy and encryption yes, anonymity not a goal.

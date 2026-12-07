@@ -22,3 +22,6 @@ Every significant decision — architecture, security, crypto, protocols, public
 | 0007 | [Encrypted share links for people without HomeOS](./0007-encrypted-share-links.md) | Proposed |
 | 0008 | [Read-only photo library with automatic Apple Photos import](./0008-read-only-photo-library-apple-import.md) | Proposed |
 | 0009 | [Document archive: build vs. packaged app](./0009-document-archive.md) | Proposed |
+| 0010 | [Groups ("circles") and membership in many groups](./0010-groups-circles.md) | Proposed |
+| 0008 | [Read-only photo library with automatic Apple Photos import](./0008-read-only-photo-library-apple-import.md) | Proposed |
+| 0009 | [Document archive: build vs. packaged app](./0009-document-archive.md) | Proposed |

@@ -44,6 +44,7 @@ An owner can plug their hardware key into a friend's node and choose what to con
 | `friend` | Receive shares the owner sends |
 | `backup-partner` | Store owner's encrypted backups |
 | `compute-partner` | Run owner's jobs tagged `trusted friends` |
+| Group roles (`admin`, `member`, `guest`) | Per group, see ADR 0010 |
 
 Grants are per friend, revocable, and enforced by `policyd` on **both** sides.
 
@@ -61,6 +62,16 @@ For recipients without a HomeOS node (tax advisor, doctor, relatives):
 - Content stays on the owner's node and is served via a relay (owner's or a friend's); the relay sees ciphertext only.
 - **File requests:** inbound links let a recipient upload files into a chosen folder; files are encrypted in the browser to the owner's public key.
 - Limits: holder of the full link has the file until expiry/revocation; browser-side decryption relies on code served by the owner's node; downloaded copies cannot be recalled.
+
+## Groups / circles (ADR 0010)
+
+Besides pairwise friendships, owners can be members of **any number of groups** (family, friends, clubs, interest groups, neighbours, colleagues) at the same time.
+
+- Each group has its own identity, signed membership list, roles (admin, member, guest), shared spaces and policies; it is replicated across members' nodes — no central group server.
+- Groups are isolated from each other: a group never sees other memberships or other groups' data. The same person can be an individual friend and a co-member of groups; each relationship has its own grants.
+- Optional per-group display profile (presentation only — members know each other; no anonymity).
+- Join only by invitation plus acceptance; on leave/removal group and space keys rotate. Group key agreement via an established standard (candidate: MLS, RFC 9420), no custom crypto.
+- Groups can opt in to a mutual backup pool and to compute sharing.
 
 ## Compute pool (Phase 6)
 

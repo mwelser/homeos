@@ -8,6 +8,7 @@ Phases are sequential; each ends with a demo and a short retro. Dates are set wh
 | **1 — Vault** | One node stores data encrypted with the owner's key | `keyd` + encrypted storage; passphrase / TPM+PIN unlock, optional hardware key, Paranoid mode, recovery; drive redundancy; snapshots/restore; tests + fuzzing |
 | **2 — Apps & daily use** | Usable as a home cloud on one node | `appd` on containerd; curated store with permission manifests; multi-user + 2FA; Files app + SMB shares; photo library (packaged app first); local search incl. OCR; hourly encrypted backups to USB/NAS; full restore |
 | **3 — Friends** | Two nodes of different owners connect directly | `netd`: key-based pairing, WireGuard mesh, relay fallback, remote access without third-party account; E2E sharing; mutual encrypted backup; key-in + guest sessions; Paranoid mode |
+| **3b — Groups** | Many groups per owner, isolated from each other | ADR 0010: group identity, roles, shared spaces, key rotation on leave, group backup pool |
 | **4 — Agents** | Agents work with scoped, audited access | `agentd`: MCP server, external agents connectable, capability tokens with expiry, confirmation flow, audit log, "leaves your home" marking |
 | **5 — Bootable** | HomeOS installs and updates as an appliance | Immutable signed image, A/B updates, installer from USB on reference hardware |
 | **6 — Compute pool** | Friends lend compute under workload policies | Scheduler across trusted nodes; `home only` / `trusted friends` / `my network` enforced |

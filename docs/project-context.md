@@ -64,6 +64,7 @@ Discussions happen in German; everything in the repo is English.
 | 2026-12-07 | **Mission:** "Bring cloud services back into your own four walls. Privacy & security first — my data, my identity." Identity = ownership, not anonymity | Markus | `vision.md`, README |
 | 2026-12-07 | CLI `homeos` is a Must across all phases: feature parity with the web UI, JSON output, same API/permissions/audit log | Markus | `features.md`, `architecture/overview.md` |
 | 2026-12-07 | **Usability is top priority** for adoption. Clients = browser + phone app, **no software to install on computers**; CLI runs on the box via optional SSH console (no Linux shell, keys only incl. FIDO2); desktop CLI rejected | Markus | ADR 0011, `vision.md` |
+| 2026-12-07 | **Logic once, thin clients:** business logic only in the backend behind `api`; web UI, phone app and CLI generated from one API contract; device-side crypto as shared Go code (`gomobile`) | Markus | `architecture/overview.md`, `guidelines/coding.md` |
 | 2026-12-07 | SSH console / CLI with a modern TUI using Charm libraries (Wish, Bubble Tea, Lip Gloss, Bubbles/Huh; MIT, Go) — candidate, confirm in spike | Markus | ADR 0011, `CLAUDE.md` stack |
 | 2026-12-07 | Short service names without project prefix (`cmd/keyd`, binary `keyd`); only the CLI is `homeos` | Shorter, readable logs; a project rename touches only CLI and module path | `guidelines/coding.md` |
 
@@ -96,6 +97,7 @@ Discussions happen in German; everything in the repo is English.
 3. Final project name + domain + GitHub org + trademark check.
 4. Replace placeholders: `<security-email>` (SECURITY.md), `<your-email>` (README), date in `CONTRIBUTORS.md`.
 5. Development VM: QEMU + `swtpm` (simulated TPM) for Phase 1 work on LUKS, TPM unlock and FIDO2.
+6a. Before Phase 2: ADR for the client API contract format (OpenAPI vs. Protobuf/Connect) with code generation, aligned with the IPC format.
 6. Phase 1 ADRs: storage encryption layer (LUKS vs. hybrid), TPM sealing / PCR policy, handling of C dependencies (libfido2, cryptsetup) under the no-cgo rule, image builder (gokrazy-based vs. mkosi vs. own).
 7. Verify Umbrel's lack of encryption at rest before using it in public messaging.
 8. Review `docs/market/competitors.md` (14+ solutions; no one has a friend network; Ente has legacy, BeeStation has iCloud import).

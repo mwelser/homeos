@@ -45,6 +45,9 @@
 - **Least privilege per service.** Each service runs as its own user with its own seccomp/AppArmor/Landlock profile.
 - **Local IPC** between services over Unix sockets with peer credential checks; schema-first (protobuf or Cap'n Proto — see open ADR).
 - **Everything auditable.** Access decisions are logged append-only and are visible in the UI.
+- **Logic once, thin clients.** Business logic lives only in the services on the box, behind `api`. Web UI, phone app and CLI only present data and collect input; they never bypass `api` (the CLI talks to it over a local Unix socket). Client-side validation is for usability only — the backend decides.
+- **Exceptions that must run on the device:** end-to-end encryption before upload in the phone app (shared Go core via `gomobile`, written once), decryption of share links and WebAuthn in the browser (ADR 0007, ADR 0004), offline queue in the phone app.
+- **API contract first.** The `api` interface is described once in a machine-readable contract; client code for the web UI (TypeScript), CLI (Go) and phone apps (Swift/Kotlin) is **generated** from it. Format to be decided (see open decisions).
 
 ## Clients (ADR 0011)
 
@@ -104,6 +107,7 @@ homeos version | help
 ## Open architecture decisions
 
 - IPC format between services (protobuf/gRPC vs. Cap'n Proto vs. JSON over Unix socket)
+- **Client API contract format** for `api` (OpenAPI/JSON vs. Protobuf with gRPC-Web/Connect) incl. code generation for TypeScript, Go, Swift, Kotlin — ADR needed before Phase 2; ideally aligned with the IPC decision
 - Storage encryption layer (see `crypto.md`)
 - Image build tool (mkosi vs. Yocto vs. NixOS-based)
 - Container runtime hardening (gVisor/Kata for untrusted apps?)

@@ -21,6 +21,12 @@ docs/
 
 Every service uses the common frame in `internal/service` (flags, `slog`, SIGINT/SIGTERM, exit codes) and only implements a `RunFunc`. `cmd/<service>/main.go` stays thin; all logic lives in `internal/` and is unit-testable. No `pkg/` until an external API is deliberately published.
 
+## Architecture rules for code
+
+- **Business logic only in services** (`internal/…` behind `api`). Clients (web UI, phone app, CLI) contain presentation and input handling only.
+- **Never hand-write API client code.** Change the API contract, regenerate clients for TypeScript, Go, Swift and Kotlin.
+- Code that must run on devices (E2E encryption, share-link decryption) lives in a shared Go package and is reused via `gomobile` / WebAssembly where possible — not re-implemented per platform.
+
 ## Go
 
 - **Always the latest stable Go release.** `go.mod` pins it with the `toolchain` directive (currently `go1.27.4`); with the default `GOTOOLCHAIN=auto` the `go` command downloads exactly this version on every developer machine. The `go` directive is the minimum language version.

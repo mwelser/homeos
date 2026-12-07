@@ -25,18 +25,18 @@ func main() {
 
 func run(args []string, stdout, stderr io.Writer) int {
 	if len(args) != 1 {
-		fmt.Fprint(stderr, usage)
+		_, _ = fmt.Fprint(stderr, usage)
 		return 2
 	}
 	switch args[0] {
 	case "version", "--version":
-		fmt.Fprintf(stdout, "homeos %s\n", buildinfo.Get())
+		_, _ = fmt.Fprintf(stdout, "homeos %s\n", buildinfo.Get())
 		return 0
 	case "help", "--help", "-h":
-		fmt.Fprint(stdout, usage)
+		_, _ = fmt.Fprint(stdout, usage)
 		return 0
 	default:
-		fmt.Fprintf(stderr, "homeos: unknown command %q\n\n%s", args[0], usage)
+		_, _ = fmt.Fprintf(stderr, "homeos: unknown command %q\n\n%s", args[0], usage)
 		return 2
 	}
 }

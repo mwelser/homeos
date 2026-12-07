@@ -69,14 +69,14 @@ func Run(ctx context.Context, opts Options) int {
 		opts.Stderr = os.Stderr
 	}
 	if opts.Run == nil {
-		fmt.Fprintf(opts.Stderr, "%s: no run function configured\n", opts.Name)
+		_, _ = fmt.Fprintf(opts.Stderr, "%s: no run function configured\n", opts.Name)
 		return ExitFailure
 	}
 
 	fs := flag.NewFlagSet(opts.Name, flag.ContinueOnError)
 	fs.SetOutput(opts.Stderr)
 	fs.Usage = func() {
-		fmt.Fprintf(fs.Output(), "%s — %s\n\nUsage: %s [flags]\n\nFlags:\n", opts.Name, opts.Description, opts.Name)
+		_, _ = fmt.Fprintf(fs.Output(), "%s — %s\n\nUsage: %s [flags]\n\nFlags:\n", opts.Name, opts.Description, opts.Name)
 		fs.PrintDefaults()
 	}
 	showVersion := fs.Bool("version", false, "print version and exit")
@@ -90,17 +90,17 @@ func Run(ctx context.Context, opts Options) int {
 		return ExitUsage
 	}
 	if fs.NArg() > 0 {
-		fmt.Fprintf(opts.Stderr, "%s: unexpected arguments: %s\n", opts.Name, strings.Join(fs.Args(), " "))
+		_, _ = fmt.Fprintf(opts.Stderr, "%s: unexpected arguments: %s\n", opts.Name, strings.Join(fs.Args(), " "))
 		return ExitUsage
 	}
 	if *showVersion {
-		fmt.Fprintf(opts.Stdout, "%s %s\n", opts.Name, buildinfo.Get())
+		_, _ = fmt.Fprintf(opts.Stdout, "%s %s\n", opts.Name, buildinfo.Get())
 		return ExitOK
 	}
 
 	logger, err := newLogger(opts.Stderr, *logLevel, *logFormat)
 	if err != nil {
-		fmt.Fprintf(opts.Stderr, "%s: %v\n", opts.Name, err)
+		_, _ = fmt.Fprintf(opts.Stderr, "%s: %v\n", opts.Name, err)
 		return ExitUsage
 	}
 	logger = logger.With("service", opts.Name)

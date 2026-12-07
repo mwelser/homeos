@@ -25,6 +25,7 @@ Legend: **Must** = required for public beta (Phase 7) · **Should** = after core
 | Photos | Photo library: people, albums, map, Live Photos/panoramas — ML local only | 2 (packaged app first, integrated later) |
 | Photos | Automatic, configurable import from Apple Photos (iOS/macOS via PhotoKit, E2E) into a per-user Camera Roll; no iCloud credentials on the box (ADR 0008, proposed) | 2 |
 | Photos | Originals read-only: no editing in HomeOS; sort, search, categorise, albums, tags, trash = metadata only (ADR 0008, proposed) | 2 |
+| Documents | Document archive: inbox (scan/e-mail/SMB), local OCR + classification, categories, read-only originals, deadlines & reminders, retention periods, tax-year export (ADR 0009, proposed; build vs. packaged app open) | 2 |
 | Search | Search incl. text in photos and documents (local OCR, encrypted index) | 2 |
 | Backups | Hourly encrypted backups to USB/NAS, retention hourly/daily/weekly/monthly | 2 |
 | Backups | Full restore on a new machine during setup | 2 |
@@ -52,6 +53,7 @@ Legend: **Must** = required for public beta (Phase 7) · **Should** = after core
 | AI | Local models one-click (Ollama), GPU-first |
 | AI | Built-in agents that act on the system, steps shown as cards |
 | System | Live usage per app (CPU, RAM, storage, GPU) |
+| Documents | Vault level for ID/health/estate documents, emergency folder for trusted friends (key split), travel mode, household folders (ADR 0009, proposed) |
 
 ## Later
 
@@ -69,3 +71,4 @@ VMs (Windows/Linux/Android) · Bitcoin node apps as product feature · markdown 
 - 2026-12-07 — Hardware key optional in normal mode, required in Paranoid mode (ADR 0004 revised).
 - 2026-12-07 — TPM auto-unlock after reboot on by default in normal mode (ADR 0004).
 - 2026-12-07 — Proposed: automatic Apple Photos import + read-only photo library (ADR 0008).
+- 2026-12-07 — Proposed: document archive (ADR 0009); build vs. Paperless-ngx to be re-evaluated.

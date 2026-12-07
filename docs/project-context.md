@@ -90,6 +90,7 @@ Discussions happen in German; everything in the repo is English.
 6. Phase 1 ADRs: storage encryption layer (LUKS vs. hybrid), TPM sealing / PCR policy, handling of C dependencies (libfido2, cryptsetup) under the no-cgo rule, image builder (gokrazy-based vs. mkosi vs. own).
 7. Verify Umbrel's lack of encryption at rest before using it in public messaging.
 8. Decide ADR 0008 (Apple Photos import, read-only library): confirm defaults (deletions on device ignored, Apple edits imported as second rendition), acceptance of Swift clients outside the Go core, Phase 2 packaged-app check (editing must be off).
+9. Re-evaluate ADR 0009 before Phase 2 planning: documents — own build (preferred by @mwelser) vs. Paperless-ngx; needs effort estimate for an own MVP. Photos: Immich as packaged app long-term (proposal).
 
 ## 9. How to continue with Claude
 

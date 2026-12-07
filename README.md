@@ -8,7 +8,7 @@ HomeOS turns a small computer at home into your personal cloud for what matters 
 
 Today your photos, documents and private life live on servers owned by others. They are scanned, indexed, used to train AI and tied to accounts you can lose. HomeOS reverses that: your data stays at home, and you decide every access, whether by a person, an app or an agent.
 
-## Security first
+## Security & privacy first
 
 - **Encrypted at rest.** All storage is encrypted with your key. A stolen drive or device reveals nothing.
 - **Your keys, only yours.** Keys are generated and held on your devices. We never see them and cannot recover them.

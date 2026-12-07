@@ -25,6 +25,16 @@
 | 10 | **Integrity attestation by friends** — the box reports its measured boot state to friends' nodes; tampering or unexpected reboots are noticed and the owner is warned | Mutual monitoring without a central service; technically unique | 1 + 2 | High | Later | |
 | 11 | **Calendar and contacts (CalDAV/CardDAV)** | Needed to fully replace iCloud/Google | Base | Low (as app) | Should | |
 
+## B2. Performance through peer-to-peer
+
+Encryption itself does not speed anything up — on modern CPUs (AES instructions, or ChaCha20 on chips without them) it costs little and is practically never the bottleneck; post-quantum key exchange only adds cost at connection setup. Speed comes from the peer-to-peer architecture. The bottleneck at home is almost always the **upload** of the internet connection.
+
+| # | Feature | Value | Pillar | Effort | Claude's recommendation | Decision |
+|---|---|---|---|---|---|---|
+| 15 | **Multi-source transfers** — download chunks of the same data from several friends' nodes in parallel (BitTorrent principle), e.g. when restoring a backup distributed across three friends | Restore and sync roughly scale with the number of sources; works around slow home uploads; strengthens #3 | 2 | Medium–high (together with #3) | Should | |
+| 16 | **Direct local path** — devices and nodes in the same network talk directly (LAN discovery), never via the internet or a relay | Photo import and file access at Wi-Fi/LAN speed when at home | Base | Low | **Must** | |
+| 17 | **Transfer only changes, store duplicates once** — content-defined chunking, deduplication, delta sync | Large photo/document archives sync and back up a fraction of the data; less storage at backup partners | Base + 2 | Medium | Should | |
+
 ## C. For the paying segment (doctors, lawyers, tax advisors)
 
 | # | Feature | Value | Effort | Claude's recommendation | Decision |
@@ -40,9 +50,11 @@
 | Own messenger | Signal exists; a messenger is a huge project of its own |
 | Duress / panic PIN that wipes data | Risk of accidental data loss and liability too high |
 | Own media server, smart home, password manager | Available as apps (Jellyfin, Home Assistant, Vaultwarden) — offer via the store, don't build |
+| **Stealth mode / anonymity network** (onion routing via friends, Tor/I2P transport, cover traffic — inspired by RetroShare, Freenet, Tor, Briar) | Maintainers: anonymity is not a goal; privacy and encryption are. Tor and multi-hop routing would slow transfers considerably (unsuitable for large photo backups). Content stays end-to-end encrypted and friend-to-friend anyway. Open anonymous networks that store strangers' content are excluded (abuse and liability). Metadata (who talks to whom) remains a documented residual risk. |
 
 ## Discussion notes
 
 _Add questions, objections and decisions here (date, who)._
 
 - 2026-12-07 — List created by Claude on Markus' request for discussion with his brother.
+- 2026-12-07 — Added B2 (performance through P2P: #15–17). Stealth mode/anonymity considered and rejected by Markus: privacy and encryption yes, anonymity not a goal.

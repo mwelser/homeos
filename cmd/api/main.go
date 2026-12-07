@@ -1,4 +1,4 @@
-// Command homeos-appd is the HomeOS appd service: app lifecycle on containerd with sandboxing and permissions.
+// Command api is the HomeOS api service: API entry point for web UI, mobile apps and CLI.
 //
 // Placeholder: the service starts, logs and waits for SIGTERM. Functionality
 // follows the roadmap in docs/roadmap.md.
@@ -12,8 +12,8 @@ import (
 
 func main() {
 	os.Exit(service.Main(service.Options{
-		Name:        "homeos-appd",
-		Description: "app lifecycle on containerd with sandboxing and permissions",
+		Name:        "api",
+		Description: "API entry point for web UI, mobile apps and CLI",
 		Run:         service.Idle,
 	}))
 }

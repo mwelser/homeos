@@ -6,9 +6,9 @@ One Go module: `github.com/mwelser/homeos` (rename with the project).
 
 ```
 cmd/
-  homeos-init/     homeos-keyd/     homeos-policyd/
-  homeos-storaged/ homeos-appd/     homeos-netd/
-  homeos-agentd/   homeos-api/      homeos/          # CLI
+  init/  keyd/  policyd/  storaged/
+  appd/  netd/  agentd/   api/
+  homeos/                    # CLI — the only binary carrying the project name
 internal/
   keyd/  policy/  storage/  apps/  net/  agents/  api/
   proto/           # shared IPC types / schemas
@@ -49,6 +49,6 @@ Every service uses the common frame in `internal/service` (flags, `slog`, SIGINT
 
 ## Naming
 
-- Binaries: `homeos-<service>`; packages: short, lowercase, no underscores.
+- Services: short names without project prefix (`keyd`, `netd`, …) — directory = binary = log `service` field. Only the user-facing CLI is called `homeos`, so a project rename touches only the CLI and the module path. Packages: short, lowercase, no underscores.
 - Branches: `feat/…`, `fix/…`, `docs/…`, `refactor/…`, `adr/…`.
 - Commits: `<component>: <imperative summary>`.

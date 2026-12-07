@@ -33,7 +33,7 @@ type RunFunc func(ctx context.Context, log *slog.Logger) error
 
 // Options configure a service.
 type Options struct {
-	// Name of the binary, e.g. "homeos-keyd".
+	// Name of the binary, e.g. "keyd".
 	Name string
 	// Description is a one-line summary shown in --help.
 	Description string

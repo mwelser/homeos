@@ -1,4 +1,4 @@
-// Command homeos-agentd is the HomeOS agentd service: MCP server for agents with capability tokens and confirmations.
+// Command init is the HomeOS init service: PID 1: boot sequence, unlock flow and service supervision.
 //
 // Placeholder: the service starts, logs and waits for SIGTERM. Functionality
 // follows the roadmap in docs/roadmap.md.
@@ -12,8 +12,8 @@ import (
 
 func main() {
 	os.Exit(service.Main(service.Options{
-		Name:        "homeos-agentd",
-		Description: "MCP server for agents with capability tokens and confirmations",
+		Name:        "init",
+		Description: "PID 1: boot sequence, unlock flow and service supervision",
 		Run:         service.Idle,
 	}))
 }

@@ -1,4 +1,4 @@
-// Command homeos-netd is the HomeOS netd service: friend network: pairing, WireGuard mesh, relays and sharing.
+// Command storaged is the HomeOS storaged service: encrypted volumes, snapshots and backups.
 //
 // Placeholder: the service starts, logs and waits for SIGTERM. Functionality
 // follows the roadmap in docs/roadmap.md.
@@ -12,8 +12,8 @@ import (
 
 func main() {
 	os.Exit(service.Main(service.Options{
-		Name:        "homeos-netd",
-		Description: "friend network: pairing, WireGuard mesh, relays and sharing",
+		Name:        "storaged",
+		Description: "encrypted volumes, snapshots and backups",
 		Run:         service.Idle,
 	}))
 }

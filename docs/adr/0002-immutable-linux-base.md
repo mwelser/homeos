@@ -17,7 +17,7 @@ HomeOS should be a "native" OS: it boots on bare metal, is fully controlled by t
 
 ## Decision
 
-Option 3: **Linux kernel, and above it only Go.** The kernel starts `homeos-init` (Go) as PID 1; every userland process is a static Go binary built with `CGO_ENABLED=0`. No shell, no package manager, no C userland on the device. Exceptions (e.g. Rosenpass, container runtime components, cryptsetup if needed) run as separate, pinned binaries and are listed explicitly.
+Option 3: **Linux kernel, and above it only Go.** The kernel starts `init` (Go) as PID 1; every userland process is a static Go binary built with `CGO_ENABLED=0`. No shell, no package manager, no C userland on the device. Exceptions (e.g. Rosenpass, container runtime components, cryptsetup if needed) run as separate, pinned binaries and are listed explicitly.
 
 **gokrazy** is the reference model and a candidate base/tooling for the image (Go-only userland, Go init, A/B updates, supports x86_64 PCs and VMs); **Talos Linux** is the reference for an API-only, immutable system design. Development and early phases may run on a standard Debian VM for speed; the production image (Phase 5) is immutable.
 

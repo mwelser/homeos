@@ -1,4 +1,4 @@
-// Command homeos-storaged is the HomeOS storaged service: encrypted volumes, snapshots and backups.
+// Command policyd is the HomeOS policyd service: single authority for access decisions and the audit log.
 //
 // Placeholder: the service starts, logs and waits for SIGTERM. Functionality
 // follows the roadmap in docs/roadmap.md.
@@ -12,8 +12,8 @@ import (
 
 func main() {
 	os.Exit(service.Main(service.Options{
-		Name:        "homeos-storaged",
-		Description: "encrypted volumes, snapshots and backups",
+		Name:        "policyd",
+		Description: "single authority for access decisions and the audit log",
 		Run:         service.Idle,
 	}))
 }

@@ -23,7 +23,7 @@ See `README.md` and `docs/vision.md`.
 | Feature scope (Must/Should/Later/No) | `docs/features.md` |
 | Feature ideas under discussion | `docs/feature-ideas.md` |
 | USP, target groups, messaging | `docs/positioning.md` |
-| Competitors | `docs/market/` |
+| Competitors (overview + detailed analyses) | `docs/market/competitors.md` |
 | Components and data flows | `docs/architecture/overview.md` |
 | Threats and trust boundaries | `docs/architecture/threat-model.md` |
 | Keys and cryptography | `docs/architecture/crypto.md` |

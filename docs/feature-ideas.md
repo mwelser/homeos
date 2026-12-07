@@ -8,7 +8,7 @@
 
 | # | Feature | Value | Pillar | Effort | Claude's recommendation | Decision |
 |---|---|---|---|---|---|---|
-| 1 | **Digital legacy / emergency access** — a trusted person requests access; the owner has X days to veto; then access to released areas only. Optionally backed by key shares held by several friends (Shamir) | Solves "what happens to my photos and documents if something happens to me" — emotionally strong, poorly solved by cloud providers | 1 + 2 | Medium | Should (build together with #2) | |
+| 1 | **Digital legacy / emergency access** _(note: Ente Photos already has a legacy feature for photos — our angle is all data + friend key shares, see `market/competitors.md`)_ — a trusted person requests access; the owner has X days to veto; then access to released areas only. Optionally backed by key shares held by several friends (Shamir) | Solves "what happens to my photos and documents if something happens to me" — emotionally strong, poorly solved by cloud providers | 1 + 2 | Medium | Should (build together with #2) | |
 | 2 | **Friend-assisted recovery** — recovery key split across e.g. 3 of 5 friends; no single friend can use it | No data loss when hardware keys and paper recovery are lost; meaningful use of the network. ADR was already pending | 1 + 2 | Medium | Should | |
 | 3 | **Backup distributed across several friends** — encrypted and erasure-coded so no friend holds a full copy and individual nodes may fail | Replaces cloud backup completely, no subscription; strong network-effect argument | 2 | High | Should | |
 | 4 | **Migration from iCloud, Google Photos, OneDrive** — import incl. albums, metadata, Live Photos | Biggest entry barrier: without easy migration nobody switches | Base | Medium | **Must** | |

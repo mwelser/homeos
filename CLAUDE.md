@@ -21,6 +21,7 @@ See `README.md` and `docs/vision.md`.
 | What we build and why | `docs/vision.md` |
 | Phases and milestones | `docs/roadmap.md` |
 | Feature scope (Must/Should/Later/No) | `docs/features.md` |
+| Feature ideas under discussion | `docs/feature-ideas.md` |
 | USP, target groups, messaging | `docs/positioning.md` |
 | Competitors | `docs/market/` |
 | Components and data flows | `docs/architecture/overview.md` |

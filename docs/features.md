@@ -43,6 +43,8 @@ Legend: **Must** = required for public beta (Phase 7) · **Should** = after core
 | Mobile | iOS + Android app: E2E photo backup in background, file access | 7 |
 | Base | Local by default, no company account, no phone-home | all |
 
+Ideas not yet decided: `docs/feature-ideas.md`.
+
 ## Should
 
 | Area | Feature |

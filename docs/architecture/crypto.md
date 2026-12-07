@@ -51,7 +51,7 @@ Current leaning: **hybrid**. To be decided in an ADR.
 |---|---|---|
 | Primary unlock | Passphrase (Argon2id) or TPM 2.0 + PIN | FIDO2 key + PIN + touch (required, ≥ 2 keys) |
 | Hardware key | Optional | Required |
-| TPM-only auto-unlock | Optional, off by default, with warning | Not available |
+| TPM auto-unlock after reboot | **On by default**, sealed to measured boot (PCR policy); switchable off | Not available |
 
 - Hardware key: FIDO2 `hmac-secret` / WebAuthn PRF; the token output unwraps the ORK in `keyd`; the ORK is never stored on the token. Any compatible FIDO2 token works.
 - Separate FIDO2 credentials for **vault unlock** and for **identification at foreign nodes** (ADR 0005). Foreign nodes never request the unlock `hmac-secret`.

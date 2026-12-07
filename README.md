@@ -12,7 +12,7 @@ Today your photos, documents and private life live on servers owned by others. T
 
 - **Encrypted at rest.** All storage is encrypted with your key. A stolen drive or device reveals nothing.
 - **Your keys, only yours.** Keys are generated and held on your devices. We never see them and cannot recover them.
-- **Your key in your hand, if you want.** Unlock with a passphrase by default, or add a hardware security key. Any standard FIDO2 key works.
+- **Your key in your hand, if you want.** By default HomeOS restarts on its own after a power outage, and drives taken out of the box stay unreadable. Prefer to unlock yourself? Use a passphrase or add a hardware security key. Any standard FIDO2 key works.
 - **Paranoid mode.** Make your hardware key mandatory: no unlock without the key plus PIN, two keys enrolled, no automatic unlock after reboot, new friends only paired in person.
 - **End-to-end encrypted sync.** Photos and documents are encrypted on your phone or laptop before they leave it.
 - **No AI access by default.** No AI assistant, agent, indexing service or third-party app can read your data until you grant access. Every grant is scoped, revocable and logged (see [Agents](#agents-on-your-terms)).
@@ -65,6 +65,7 @@ HomeOS servers connect directly to each other. You and the people you trust form
 - A share link works for whoever holds it until it expires or you revoke it. Recipients decrypt in their browser, which is weaker than sharing between two HomeOS nodes. Files they downloaded cannot be recalled.
 - An agent can only be as trustworthy as the model and code behind it. Data an agent can read, it can misuse. Grant narrowly and review the audit log.
 - Data you send to an external AI service is subject to that provider's terms. HomeOS can show and limit what is sent, but not what happens afterwards.
+- With automatic unlock after reboot (the default), a box stolen as a whole starts up again and is then protected by your HomeOS login, not by encryption. If that matters to you, switch automatic unlock off or use Paranoid mode.
 - If you lose all your hardware keys and your recovery key, your data is gone. That is the price of nobody else being able to read it.
 
 ## What it is not

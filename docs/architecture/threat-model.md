@@ -17,7 +17,7 @@
 
 | Adversary | Capabilities | In scope? |
 |---|---|---|
-| Thief with physical access to a powered-off device | Reads disks | **Yes** — must learn nothing |
+| Thief with physical access to a powered-off device | Reads disks | **Yes** — removed drives reveal nothing. Whole stolen box: protected by encryption only with auto-unlock off or in Paranoid mode (ADR 0004) |
 | Network attacker (ISP, Wi-Fi, relay operator) | Observes/modifies traffic | **Yes** — sees only ciphertext and traffic metadata |
 | Malicious or compromised app | Runs inside HomeOS container | **Yes** — limited to its granted scope |
 | Malicious or manipulated AI agent (incl. prompt injection via documents) | Calls tools with a valid token | **Yes** — limited to scope; destructive/outbound actions need confirmation |
@@ -55,7 +55,7 @@
 ## Known residual risks
 
 - Key loss without recovery = permanent data loss (by design).
-- Normal mode: protection against theft depends on passphrase strength or TPM + PIN. If the owner enables TPM-only auto-unlock, a stolen box unlocks itself (opt-in, warned).
+- Normal mode with default TPM auto-unlock: removed drives stay unreadable, but a box stolen as a whole boots and unlocks; its data is then protected only by HomeOS login and hardening. Owners needing theft protection switch auto-unlock off (passphrase / TPM + PIN at boot) or use Paranoid mode.
 - Data processed on a friend's hardware is visible to that hardware.
 - Prompt injection can make an agent misuse the access it legitimately has.
 - Traffic metadata (who talks to whom, when, how much) is visible to network observers and relays.

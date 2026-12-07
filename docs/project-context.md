@@ -68,6 +68,7 @@ Discussions happen in German; everything in the repo is English.
 - Unlocking the owner's vault on a friend's box — see ADR 0005.
 - Unofficial age forks with own PQ formats — see ADR 0006.
 - Anonymity network / stealth mode (Tor, onion routing, cover traffic) — anonymity is not a goal; too slow for large data; see `feature-ideas.md` §D.
+- Any Tor/darknet/anonymity image in messaging — HomeOS is "secure and private, not anonymous"; see brand guardrails in `positioning.md`.
 - VMs, Bitcoin apps, competing on app count — see `features.md`.
 
 ## 7. Business notes (not decided unless stated)

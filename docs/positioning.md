@@ -25,6 +25,19 @@ Home server platforms (umbrelOS, ZimaOS, Synology, HexOS) solve **"run apps at h
 
 Foundation (expected, not differentiating): photos, documents, backups, apps, multi-user, reproducible open source.
 
+## Brand guardrails: secure and private, not anonymous
+
+HomeOS is **not** an anonymity tool and must never look like one. No Tor/darknet image.
+
+| Use | Avoid |
+|---|---|
+| secure, private, encrypted, your data at home, your key | anonymous, untraceable, hidden, darknet, Tor, "invisible to authorities" |
+| end-to-end encrypted, post-quantum, open source, audited | "NSA-proof", "unhackable", "uncensorable" |
+| trusted friends and family, known people | strangers, anonymous peers, underground |
+| transparent: privacy report, audit log, honest limits | secrecy as a selling point |
+
+Rationale: our target groups (families, professionals with confidential data) buy trust and compliance. An anonymity image would scare them off, attract abuse and invite regulatory suspicion. Technically consistent with the rejected stealth mode (`feature-ideas.md` §D).
+
 ## What we deliberately don't do
 
 - Compete on app count, VMs, media-server features or UI breadth.

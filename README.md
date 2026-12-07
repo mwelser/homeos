@@ -17,12 +17,18 @@ Today your photos, documents and private life live on servers owned by others. T
 - **End-to-end encrypted sync.** Photos and documents are encrypted on your phone or laptop before they leave it.
 - **No AI access by default.** No AI assistant, agent, indexing service or third-party app can read your data until you grant access. Every grant is scoped, revocable and logged (see [Agents](#agents-on-your-terms)).
 - **Isolated apps.** Every app runs in its own sandbox with only the permissions you approve.
-- **Proven cryptography only.** Built on established, audited primitives (age, libsodium, LUKS/ZFS encryption). No custom crypto.
+- **Post-quantum by default.** Wherever public-key cryptography is used (sharing, backups, connections between homes, update signatures), HomeOS combines classical and post-quantum algorithms (X25519 + ML-KEM, Ed25519 + ML-DSA). Your photos stay private not just today, but in 20 years.
+- **Proven cryptography only.** Go's audited standard library, age and Linux disk encryption. No custom crypto.
 
 ## Photos & documents
 
-- **Photo library** with albums, faces and search, all processed locally on your hardware.
-- **Document vault** for contracts, IDs, invoices and records, with local OCR and full-text search.
+- **Automatic photo import** from your iPhone, iPad or Mac (Apple Photos) and Android, configurable per device and album. Works with iCloud Advanced Data Protection, because the import runs on your own devices, not through an iCloud login on the box.
+- **Originals stay untouched.** Photos and documents are stored read-only, byte for byte, verified by checksum. Sort, search, tag and organize them — but the original is never altered.
+- **Photo library** with albums, people, places and search, all processed locally on your hardware.
+- **Document archive** for invoices, contracts, IDs, insurance, tax and home papers: scan with your phone, forward by e-mail or drop from your scanner; local OCR and automatic sorting into categories.
+- **Deadlines that remind you.** Passport expiry, warranty end, contract notice periods, vehicle inspection — HomeOS finds the dates and reminds you. Retention periods per category; nothing is deleted without your confirmation.
+- **Vault for the sensitive part.** IDs, health and estate documents live in a separate area with stricter access; no agent can read it by default.
+- **Emergency folder.** Decide which documents trusted people may access if something happens to you, with a waiting period during which you can object.
 - **Encrypted, versioned backups** to a second disk, a friend's HomeOS or any storage provider. Remote storage only ever sees ciphertext.
 
 ## Agents, on your terms
@@ -66,7 +72,15 @@ HomeOS servers connect directly to each other. You and the people you trust form
 - An agent can only be as trustworthy as the model and code behind it. Data an agent can read, it can misuse. Grant narrowly and review the audit log.
 - Data you send to an external AI service is subject to that provider's terms. HomeOS can show and limit what is sent, but not what happens afterwards.
 - With automatic unlock after reboot (the default), a box stolen as a whole starts up again and is then protected by your HomeOS login, not by encryption. If that matters to you, switch automatic unlock off or use Paranoid mode.
+- Automatic photo import from iPhone and iPad runs in the background as far as iOS allows; occasionally opening the app may be needed. A Mac with Photos imports continuously while it is on.
 - If you lose all your hardware keys and your recovery key, your data is gone. That is the price of nobody else being able to read it.
+
+## Under the hood
+
+- **Linux kernel, and above it only Go.** No general-purpose distribution, no shell, no package manager, no C userland on the device. The kernel starts HomeOS directly; every service is a small, static Go binary.
+- **Immutable system with signed A/B updates.** The system partition is read-only and verified at boot; a failed update rolls back automatically.
+- **Reproducible builds.** Two builds of the same source produce byte-identical binaries, so anyone can verify that what runs on your box is what is published here.
+- **Standard hardware.** Runs on ordinary x86 mini PCs and NAS boxes, and in virtual machines.
 
 ## What it is not
 
@@ -74,7 +88,29 @@ HomeOS is not a SaaS product and does not phone home. If our servers disappeared
 
 ## Status
 
-Early concept. Architecture and roadmap: see [`/docs`](./docs).
+**Early development — not usable yet.** Phase 0 (foundation) is nearly complete: vision, architecture, threat model, crypto design, architecture decisions and a Go code skeleton with CI and reproducible builds. Next: Phase 1, the encrypted vault on a single node.
+
+| Start here | |
+|---|---|
+| Project memory: status, decisions, open items | [`docs/project-context.md`](./docs/project-context.md) |
+| Vision and positioning | [`docs/vision.md`](./docs/vision.md), [`docs/positioning.md`](./docs/positioning.md) |
+| Roadmap and feature scope | [`docs/roadmap.md`](./docs/roadmap.md), [`docs/features.md`](./docs/features.md), [`docs/feature-ideas.md`](./docs/feature-ideas.md) |
+| Architecture, threat model, crypto | [`docs/architecture/`](./docs/architecture) |
+| Architecture decisions (ADRs) | [`docs/adr/`](./docs/adr) |
+
+## Development
+
+Requires the latest stable Go (the exact version is pinned in `go.mod` and downloaded automatically) and, for linting, golangci-lint v2.
+
+```bash
+make build   # static binaries in ./bin (no cgo)
+make test    # tests with race detector
+make lint    # gofmt, go vet, golangci-lint
+make vuln    # govulncheck
+make repro   # two builds must be byte-identical
+```
+
+Layout: `cmd/<service>` (`init`, `keyd`, `policyd`, `storaged`, `appd`, `netd`, `agentd`, `api`) and the `homeos` CLI; shared code in `internal/`. Rules for contributors and AI assistants: [`CONTRIBUTING.md`](./CONTRIBUTING.md), [`CLAUDE.md`](./CLAUDE.md), [`docs/guidelines/`](./docs/guidelines).
 
 ## Contributing
 

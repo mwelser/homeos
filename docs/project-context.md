@@ -62,7 +62,8 @@ Discussions happen in German; everything in the repo is English.
 | 2026-12-07 | Always latest stable Go; `toolchain` pinned in `go.mod`, CI warns when behind | Maintainer preference | `guidelines/coding.md` |
 | 2026-12-07 | Friend network extended to **groups**: owners can be members of many groups (family, clubs, interest groups, neighbours, colleagues) and keep individual friendships in parallel; groups isolated from each other — **approved by Markus**, Should, Phase 3b | Markus' requirement; matches real life, strong network effect | ADR 0010 |
 | 2026-12-07 | **Mission:** "Bring cloud services back into your own four walls. Privacy & security first — my data, my identity." Identity = ownership, not anonymity | Markus | `vision.md`, README |
-| 2026-12-07 | CLI `homeos` is a Must across all phases: feature parity with the web UI, JSON output, same API/permissions/audit log; the expert interface since the device has no shell | Markus | `features.md`, `architecture/overview.md` |
+| 2026-12-07 | CLI `homeos` is a Must across all phases: feature parity with the web UI, JSON output, same API/permissions/audit log | Markus | `features.md`, `architecture/overview.md` |
+| 2026-12-07 | **Usability is top priority** for adoption. Clients = browser + phone app, **no software to install on computers**; CLI runs on the box via optional SSH console (no Linux shell, keys only incl. FIDO2); desktop CLI rejected | Markus | ADR 0011, `vision.md` |
 | 2026-12-07 | Short service names without project prefix (`cmd/keyd`, binary `keyd`); only the CLI is `homeos` | Shorter, readable logs; a project rename touches only CLI and module path | `guidelines/coding.md` |
 
 ## 6. Rejected options (don't re-discuss without new facts)

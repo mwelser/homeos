@@ -62,6 +62,7 @@ Encryption itself does not speed anything up — on modern CPUs (AES instruction
 | Own messenger | Signal exists; a messenger is a huge project of its own |
 | Duress / panic PIN that wipes data | Risk of accidental data loss and liability too high |
 | Own media server, smart home, password manager | Available as apps (Jellyfin, Home Assistant, Vaultwarden) — offer via the store, don't build |
+| Desktop CLI on the laptop | Extra installation, signing/notarisation, version drift; the SSH console covers the expert need (ADR 0011). Revisit only for a concrete need (many boxes, bulk transfers). |
 | **Stealth mode / anonymity network** (onion routing via friends, Tor/I2P transport, cover traffic — inspired by RetroShare, Freenet, Tor, Briar) | Maintainers: anonymity is not a goal; privacy and encryption are. Tor and multi-hop routing would slow transfers considerably (unsuitable for large photo backups). Content stays end-to-end encrypted and friend-to-friend anyway. Open anonymous networks that store strangers' content are excluded (abuse and liability). Metadata (who talks to whom) remains a documented residual risk. |
 
 ## Discussion notes

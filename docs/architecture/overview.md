@@ -46,20 +46,30 @@
 - **Local IPC** between services over Unix sockets with peer credential checks; schema-first (protobuf or Cap'n Proto — see open ADR).
 - **Everything auditable.** Access decisions are logged append-only and are visible in the UI.
 
-## CLI (`homeos`)
+## Clients (ADR 0011)
 
-The device has no shell (ADR 0002). The `homeos` CLI runs on the owner's laptop/desktop and is the expert interface to a box — locally or remotely via the friend mesh.
+| Client | For whom | Notes |
+|---|---|---|
+| **Browser (web UI)** | Everyone | Daily use, setup, settings; vault unlock with a hardware key via WebAuthn |
+| **Phone app (iOS/Android)** | Everyone | Photo import, file access, approvals/confirmations, unlock |
+| **SSH console** | Experts, optional | Lands directly in the HomeOS CLI on the box — no Linux shell |
 
-- **Same API, same rules:** talks to `api` like the web UI; same authentication, permissions, confirmations and audit log. No hidden admin back door.
-- **Feature parity:** everything the web UI can do, the CLI can do; it grows with every phase.
-- **Scriptable:** human-readable output by default, `--json` for scripts; stable exit codes.
-- **Confirmations:** critical actions (unlock, pairing, agent grants, share links, deletions) require the same confirmation as in the UI (e.g. on the owner's phone or hardware key).
+**No software to install on computers.** Usability is the adoption requirement.
+
+### CLI (`homeos`) via SSH console
+
+The `homeos` CLI runs **on the box**. Experts reach it with `ssh owner@homeos.local` (interactive) or `ssh homeos.local homeos <command> --json` (scripts).
+
+- **Same API, same rules:** same permissions, confirmations and audit log as the web UI. No hidden admin back door.
+- **Keys only** (FIDO2-backed `ed25519-sk` supported; required in Paranoid mode); off until an SSH key is added in setup; home network and friend mesh only.
+- **Feature parity** with the web UI, growing with every phase; human-readable output, `--json`, stable exit codes.
+- **Recovery console:** local screen/keyboard, only after unlocking with the recovery key; rollback, reset, log export.
 
 Planned commands:
 
 ```
 homeos status                     box health, storage, updates
-homeos unlock | lock              vault (passphrase, TPM+PIN, hardware key)
+homeos lock                       lock the vault (unlock: browser or phone app)
 homeos apps     list|install|remove|logs
 homeos backup   run|list|restore
 homeos friends  pair|list|remove

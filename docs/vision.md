@@ -35,7 +35,7 @@ A home cloud operating system that:
 1. **Security and privacy** over convenience.
 2. **User control** over automation. Default deny; opt-in for everything that leaves the node.
 3. **Honesty** about limits. We document what we cannot protect against.
-4. **Simplicity** for the everyday user, **openness** for the expert.
+4. **Simplicity** for the everyday user, **openness** for the expert. Usability decides adoption: HomeOS must be as easy as the cloud it replaces — secure by default without the user having to do anything, nothing to install on computers (browser + phone app).
 5. **No lock-in.** Standard formats, standard containers, exportable data.
 
 ## Non-goals

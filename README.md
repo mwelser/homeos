@@ -68,7 +68,8 @@ Family, friends, neighbours, clubs, interest groups and colleagues — people yo
 - **Your identity is yours.** No platform account stands between you and your data. Your family, friends and groups know you by your own keys — not by an Apple, Google or HomeOS account. This is about ownership, not anonymity.
 - **No account, no subscription, no lock-in.** HomeOS works without registration. Apps are standard containers you can inspect, export and move.
 - **Opt-in for everything.** Remote access, cloud backups, external AI services, telemetry and updates are visible and reversible.
-- **Simple on the surface, open underneath.** A clean UI for everyday use, plus full Docker Compose access for those who want it.
+- **Nothing to install.** Use HomeOS in your browser and with the phone app. That's it.
+- **Simple on the surface, open underneath.** A clean UI for everyday use; for experts an optional SSH console that opens the HomeOS command line directly (no Linux shell), plus full Docker Compose access for apps.
 - **Open source.** Reproducible builds and a public security policy.
 
 ## Honest limits

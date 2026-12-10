@@ -52,6 +52,14 @@ jobs:
       - if: steps.mod.outputs.present == 'true'
         run: go run golang.org/x/vuln/cmd/govulncheck@latest ./...
 
+  shell:
+    name: Shell scripts (shellcheck)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      # shellcheck is preinstalled on GitHub's Ubuntu runners.
+      - run: find . -name '*.sh' -not -path './.git/*' -print0 | xargs -0 --no-run-if-empty shellcheck
+
   docs:
     name: Docs (markdown links)
     runs-on: ubuntu-latest

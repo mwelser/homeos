@@ -61,7 +61,7 @@ Phase 0 is **in progress**. Phase 1 starts when every item below is checked or e
 - [ ] Both maintainers reviewed `vision.md`, `threat-model.md`, `crypto.md`, `overview.md`
 - [ ] ADRs relevant for Phase 1 accepted by both: 0002 (Linux base), 0004 (unlock modes), 0006 (post-quantum), 0012 (enforcement boundaries)
 - [ ] Phase 1 ADRs written: storage encryption layer, TPM sealing / PCR policy, C dependencies under the no-cgo rule (libfido2, cryptsetup), image builder
-- [ ] Development VM (QEMU + `swtpm`) available
+- [x] Development VM (QEMU + `swtpm`) available — `dev/vm/`; FIDO2 in the VM still open
 - [ ] GitHub Project board with Phase 1 issues
 
 **Open — required before going public / external contributions (not blocking Phase 1)**

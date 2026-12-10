@@ -55,7 +55,7 @@ Immich (photos), Paperless-ngx (documents), Vaultwarden (passwords), Jellyfin (m
 3. **Ente already offers a legacy feature and E2E photo sharing.** Feature idea #1 (digital legacy) is therefore not unique on its own — our angle is legacy across *all* data (documents, emergency folder) with key shares held by friends.
 4. **BeeStation already imports iCloud Photos.** ADR 0008 must be at least as easy; our advantage is that it works with Advanced Data Protection and without an Apple login on the box.
 5. **Start9** shares our values (open source, sovereignty) but targets a crypto-savvy audience. Our differentiation: households and small professionals, photos/documents first, friend network.
-6. **App bundles are easy to copy** (Homecloud = Immich + Paperless + Vaultwarden). Our moat must be architecture (keys, friend network, agent governance), not the app list.
+6. **App bundles are easy to copy** (Homecloud = Immich + Paperless + Vaultwarden). Our moat must be architecture (keys, friend network), not the app list. Agent governance supports pillar 1 but is not a moat (Umbrel has it too).
 
 ## Sources (2026-12-07)
 

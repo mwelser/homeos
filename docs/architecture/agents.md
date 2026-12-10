@@ -6,6 +6,14 @@
 
 Let users plug in one or more AI agents that work on their data — organizing photos, filing documents, answering questions — without giving up control.
 
+## Scope (decided 2026-12-10, @mwelser; pending @hippohunter)
+
+- **Gatekeeper, not assistant.** HomeOS builds no own agents and no own models. `agentd` governs access for agents that users bring.
+- **Not a pillar of its own.** Agent governance is part of pillar 1 ("every access is yours to grant"), see `positioning.md`.
+- **Phase 2** "smart" features (search, OCR, face grouping) come from the packaged photo and document apps, locally — not through `agentd`.
+- **Phase 4** gateway: **read-only tools first**; write tools (move, tag, delete, share, send) follow later, always behind the confirmation flow.
+- Local models (e.g. Ollama) are ordinary packaged apps under the ADR 0012 sandbox rules that agents may use.
+
 ## Interface
 
 `agentd` exposes HomeOS data and actions to agents as an **MCP server** (Model Context Protocol). Agents can be:
@@ -61,6 +69,6 @@ Every call: timestamp, agent, tool, resource, decision, confirmation (if any). A
 
 ## Open questions
 
-- Sandbox for third-party agent code (WASM? container?).
+- ~~Sandbox for third-party agent code~~ — resolved: HomeOS runs no own agent code; local agents and models are packaged apps under ADR 0012.
 - Rate limits and cost limits for external models.
 - Standard tool catalog (`photos.*`, `documents.*`, `calendar.*`).

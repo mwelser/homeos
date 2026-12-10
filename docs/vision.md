@@ -19,7 +19,7 @@ A home cloud operating system that:
 
 1. **Keeps the most personal data at home** — photos and documents first — encrypted with keys only the owner holds.
 2. **Connects trusted people directly** — friends' HomeOS nodes form a private, distributed cloud for sharing, mutual backup and pooled compute, without a company in between.
-3. **Lets AI work for the owner, not on the owner** — agents can be plugged in, but only with explicit, scoped, revocable and logged access.
+3. **Lets AI work for the owner, not on the owner** — agents can be plugged in, but only with explicit, scoped, revocable and logged access. HomeOS is the gatekeeper, not the assistant: no own agents or models.
 4. **Runs as an appliance** — boots on ordinary x86 hardware, updates atomically, needs no Linux knowledge for daily use.
 
 ## Who it is for

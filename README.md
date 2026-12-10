@@ -4,7 +4,7 @@
 
 A private, distributed home cloud: your data, your key, your people. You are in control.
 
-HomeOS brings the cloud services you rely on back into your own four walls. A small computer at home becomes your personal cloud for what matters most: your photos and your documents. Your data stays at home, encrypted with keys only you hold. You connect directly with family, friends and the groups you belong to — to share, back up and pool computing power. You can bring in AI agents to work for you, on your terms. No company sits in between.
+HomeOS brings the cloud services you rely on back into your own four walls. A small computer at home becomes your personal cloud for what matters most: your photos and your documents. Your data stays at home, encrypted with keys only you hold. You connect directly with family, friends and the groups you belong to — to share, back up and pool computing power. If you want AI to help, you decide exactly what it may see. No company sits in between.
 
 ## Why HomeOS
 
@@ -17,7 +17,7 @@ Today your photos, documents and private life live on servers owned by others. T
 - **Your key in your hand, if you want.** By default HomeOS restarts on its own after a power outage, and drives taken out of the box stay unreadable. Prefer to unlock yourself? Use a passphrase or add a hardware security key. Any standard FIDO2 key works.
 - **Paranoid mode.** Make your hardware key mandatory: no unlock without the key plus PIN, two keys enrolled, no automatic unlock after reboot, new friends only paired in person.
 - **End-to-end encrypted sync.** Photos and documents are encrypted on your phone or laptop before they leave it.
-- **No AI access by default.** No AI assistant, agent, indexing service or third-party app can read your data until you grant access. Every grant is scoped, revocable and logged (see [Agents](#agents-on-your-terms)).
+- **No AI access by default.** No AI assistant, agent, indexing service or third-party app can read your data until you grant access. Every grant is scoped, revocable and logged (see [AI](#ai-only-with-your-permission)).
 - **Isolated apps.** Every app runs in its own sandbox and only sees the folders you approved — enforced by the Linux kernel, not just by the app's good behaviour. Your originals are mounted read-only.
 - **Fast despite strong encryption.** Modern processors encrypt faster than any home network or disk can move data — security costs you practically no speed.
 - **Post-quantum by default.** Wherever public-key cryptography is used (sharing, backups, connections between homes, update signatures), HomeOS combines classical and post-quantum algorithms (X25519 + ML-KEM, Ed25519 + ML-DSA). Your photos stay private not just today, but in 20 years.
@@ -33,18 +33,6 @@ Today your photos, documents and private life live on servers owned by others. T
 - **Vault for the sensitive part.** IDs, health and estate documents live in a separate area with stricter access; no agent can read it by default.
 - **Emergency folder.** Decide which documents trusted people may access if something happens to you, with a waiting period during which you can object.
 - **Encrypted, versioned backups** to a second disk, a friend's HomeOS or any storage provider. Remote storage only ever sees ciphertext.
-
-## Agents, on your terms
-
-HomeOS lets you plug in one or more AI agents to organize photos, file documents, answer questions about your records or automate routine tasks. They work for you, inside boundaries you set.
-
-- **Local first.** Agents and models can run entirely on your own hardware, or on a trusted friend's node. Nothing leaves the house.
-- **Bring your own agent.** Connect agents through an open, documented interface based on the Model Context Protocol (MCP). Use HomeOS agents, community agents or your own.
-- **Scoped permissions.** Each agent gets an explicit grant: which folders, albums or apps it may see, read-only or read-write, and for how long. Grants are capability tokens, not your keys.
-- **Human in the loop.** Agents can read and propose. Actions that change, share, delete or send anything require your confirmation, unless you explicitly allow an agent to act on its own for a defined task.
-- **External models only when you choose.** If you connect a cloud AI service, HomeOS marks it clearly as leaving your home. It shows exactly what will be sent and sends only what you approved.
-- **Sandboxed and observable.** Every agent runs isolated. A full audit log shows what each agent accessed, when and why. One click revokes everything.
-- **Multiple agents, clear roles.** Run several agents side by side, each with its own identity, permissions and log. One agent's access never extends to another.
 
 ## A cloud made of your people
 
@@ -62,6 +50,16 @@ Family, friends, neighbours, clubs, interest groups and colleagues — people yo
 - **Workload policies.** Every job, dataset and agent is tagged `home only`, `trusted friends` or `my network`. Nothing runs or travels beyond what you allow.
 - **Visible and fair.** See who uses your resources and how much, and revoke access at any time.
 - **Fast because it's direct.** At home, your devices talk straight to your HomeOS at full network speed. Between homes, data goes directly from box to box, with no detour through a cloud. A backup spread across several friends comes back from all of them at once, and only changed parts of files are transferred.
+
+## AI, only with your permission
+
+HomeOS does not come with its own AI assistant. It is the gatekeeper: if you want an AI to help with your photos or documents, HomeOS decides what it may see, under the same rules as apps and friends.
+
+- **Smart features stay at home.** Search, text recognition in scans and photos, and grouping by faces run locally on your box, inside your photo and document apps.
+- **Bring your own agent.** Connect AI agents through an open interface based on the Model Context Protocol (MCP). Agents start read-only: they can search and read what you granted and propose changes. Nothing is changed, shared, deleted or sent without your confirmation.
+- **Scoped permissions.** Each agent gets an explicit grant: which folders or albums, and for how long. Grants are capability tokens, not your keys. One agent's access never extends to another.
+- **External AI only when you choose.** If you connect a cloud AI service, HomeOS marks it clearly as leaving your home, shows exactly what will be sent and sends only what you approved.
+- **Every access visible.** A full audit log shows what each agent accessed. One click revokes everything.
 
 ## You are in control
 
@@ -100,7 +98,7 @@ HomeOS is not a SaaS product and does not phone home. It is also not an anonymit
 
 ## Status
 
-**Early development — not usable yet.** Phase 0 (foundation) is **in progress**: drafts of vision, architecture, threat model and crypto design, twelve architecture decision records (one accepted, the rest proposed) and a Go code skeleton with CI and reproducible builds are done. Reviews, ADR acceptance and the development VM are still open — see the exit criteria in [`docs/roadmap.md`](./docs/roadmap.md). Next: Phase 1, the encrypted vault on a single node.
+**Early development — not usable yet.** Phase 0 (foundation) is **in progress**: drafts of vision, architecture, threat model and crypto design, twelve architecture decision records (one accepted, the rest proposed) and a Go code skeleton with CI and reproducible builds are done. The development VM is ready; reviews and ADR acceptance are still open — see the exit criteria in [`docs/roadmap.md`](./docs/roadmap.md). Next: Phase 1, the encrypted vault on a single node.
 
 | Start here | |
 |---|---|

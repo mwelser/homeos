@@ -38,8 +38,8 @@ Legend: **Must** = required for public beta (Phase 7) · **Should** = after core
 | Friends | Key-in at a friend's node, guest sessions, Paranoid mode (**USP**, ADR 0005) | 3 |
 | Sharing | Encrypted share links for people without HomeOS: key in URL fragment, expiry, download limit, optional password, revocable, audit log (ADR 0007) | 3 |
 | Sharing | File request links: recipients upload files, encrypted in their browser (ADR 0007) | 3 |
-| Agents | MCP server for agents; connect external agents (Claude Code, Codex …) | 4 |
-| Agents | Capability tokens with scope + expiry, confirmation for destructive/outbound actions, audit log, "leaves your home" marking (**USP**) | 4 |
+| Agents | MCP gateway for agents users bring (Claude Code, Codex …); **read-only tools first**, write tools later behind confirmation; no own HomeOS agents or models | 4 |
+| Agents | Capability tokens with scope + expiry, confirmation for destructive/outbound actions, audit log, "leaves your home" marking (part of pillar 1, not a USP on its own) | 4 |
 | System | Immutable root, signed A/B system updates (ADR 0002) | 5 |
 | System | Public source, reproducible builds | 5 |
 | Mobile | iOS + Android app: E2E photo backup in background, file access | 7 |
@@ -57,8 +57,7 @@ Ideas not yet decided: `docs/feature-ideas.md`.
 | Compute | Pooled compute across friends with workload policies (**USP**, Phase 6) |
 | Apps | Third-party developers can submit apps |
 | Backups | Mac Time Machine target |
-| AI | Local models one-click (Ollama), GPU-first |
-| AI | Built-in agents that act on the system, steps shown as cards |
+| AI | Local models as a packaged app (e.g. Ollama) that agents may use, GPU-first; sandboxed per ADR 0012 |
 | System | Live usage per app (CPU, RAM, storage, GPU) |
 | Documents | Vault level for ID/health/estate documents, emergency folder for trusted friends (key split), travel mode, household folders (ADR 0009, proposed) |
 
@@ -68,7 +67,7 @@ Edit Word docs / sign PDFs in Files · voice memo transcripts (local model) · m
 
 ## No
 
-VMs (Windows/Linux/Android) · Bitcoin node apps as product feature · markdown notes / music player as built-ins (leave to apps) · competing on app count
+Own HomeOS AI agents or models, built-in agents acting on the system (HomeOS is the gatekeeper, not the assistant) · VMs (Windows/Linux/Android) · Bitcoin node apps as product feature · markdown notes / music player as built-ins (leave to apps) · competing on app count
 
 ## Changelog
 
@@ -78,6 +77,7 @@ VMs (Windows/Linux/Android) · Bitcoin node apps as product feature · markdown 
 - 2026-12-07 — Hardware key optional in normal mode, required in Paranoid mode (ADR 0004 revised).
 - 2026-12-07 — TPM auto-unlock after reboot on by default in normal mode (ADR 0004).
 - 2026-12-07 — Groups/circles added as Should, Phase 3b (ADR 0010, approved by Markus).
+- 2026-12-10 — AI/agents re-scoped (@mwelser, pending @hippohunter): no longer a pillar; gateway read-only first; built-in agents moved to **No**; local models only as packaged app.
 - 2026-12-07 — CLI `homeos` added as Must across all phases (Markus).
 - 2026-12-07 — CLI runs on the box via SSH console; no desktop CLI; clients = browser + phone app (ADR 0011, Markus: usability top priority).
 - 2026-12-07 — Proposed: automatic Apple Photos import + read-only photo library (ADR 0008).

@@ -9,19 +9,32 @@ Home server platforms (umbrelOS, ZimaOS, Synology, HexOS) solve **"run apps at h
 1. **Trust without a third party.** Remote access and node-to-node backup typically depend on an external account (e.g. Tailscale).
 2. **Protection of the running system's data at rest**, tied to something the owner physically holds.
 3. **Connecting different owners.** They are single-household systems. Sharing with friends means links, cloud relays or shared accounts.
-4. **Verifiable AI governance.** Agents are being added everywhere; scoped, expiring, audited access is not the norm.
+4. **Verifiable AI governance.** Agents are being added everywhere; scoped, expiring, audited access is not the norm. Not a differentiator on its own (umbrelOS already offers agents with access control) — for HomeOS it is part of pillar 1.
 
 ## USP (one sentence)
 
 > **HomeOS is the home cloud you unlock with a key in your hand and connect with people you trust — no company, no account, no AI in between unless you allow it.**
 
-## Three pillars
+## Two pillars
+
+> Decided 2026-12-10 by @mwelser, pending @hippohunter: **two pillars**. "AI on your terms" is no longer a pillar of its own; governing AI agents is part of pillar 1. See "AI and agents" below.
 
 | Pillar | What it means | Proof points |
 |---|---|---|
-| **1. Your key in your hand** | Everything encrypted at rest, always; unlock with passphrase by default, or switch to Paranoid mode where only your hardware key + PIN opens it | ADR 0004; in Paranoid mode no unlock without possession |
+| **1. Your key in your hand** | Everything encrypted at rest, always; unlock with passphrase by default, or switch to Paranoid mode where only your hardware key + PIN opens it. **Every access is yours to grant:** apps, friends, groups and AI agents get scoped, revocable, logged access — and the audit log (later the privacy report, feature idea #5) shows what happened | ADR 0004, ADR 0012, `agents.md`; in Paranoid mode no unlock without possession |
 | **2. A cloud made of your people** (family, friends, clubs, interest groups, colleagues; many groups at once) | Pair nodes of different owners directly; share, back up each other, pool compute; key-in at a friend's place; Paranoid mode; encrypted share links for anyone without HomeOS | `p2p.md`, ADR 0005, ADR 0007 |
-| **3. AI on your terms** | Agents get capability tokens: scope, expiry, confirmation for anything destructive or outbound, full audit log, "leaves your home" marking | `agents.md` |
+
+### AI and agents: the gatekeeper, not the assistant
+
+HomeOS does not ship its own AI assistant or models. It decides what an AI may see — under the same rules as apps and friends.
+
+| For whom | What | When |
+|---|---|---|
+| Households and families | Local "smart" features without the word *agent*: search, text recognition, face grouping — provided by the packaged photo and document apps, on the box | Phase 2 |
+| Professionals and technical owners | Governed gateway for external agents (MCP): capability tokens, **read-only first**, confirmation for anything that changes or leaves the home, audit log, "leaves your home" marking | Phase 4 |
+| Nobody | Own HomeOS agents or own models | — |
+
+Why not a pillar: not unique (umbrelOS has agents with access control), good local models need GPUs that cheap home boxes lack, prompt injection is unsolved and an agent incident would hit our core promise of trust, and many privacy-aware users distrust AI — it must not lead the message.
 
 Foundation (expected, not differentiating): photos, documents, backups, apps, multi-user, reproducible open source.
 
@@ -42,6 +55,7 @@ Rationale: our target groups (families, professionals with confidential data) bu
 
 - Compete on app count, VMs, media-server features or UI breadth.
 - Offer a hosted cloud.
+- Build our own AI agents or models, or lead the messaging with AI. HomeOS is the gatekeeper, not the assistant.
 - Lock users to our hardware or keys.
 
 ## Target groups — decision needed
@@ -50,7 +64,7 @@ Rationale: our target groups (families, professionals with confidential data) bu
 |---|---|---|
 | **A. Privacy-aware households & families** (iCloud/Google Photos replacement) | High | Biggest market, needs very good mobile apps |
 | **B. Circles of friends/family with one technical person** | Very high for pillar 2 | Natural growth: every user brings friends (network effect) |
-| **C. Small professionals with confidential data** (doctors, lawyers, tax advisors) in the EU | High for pillars 1+3 | Willing to pay; Umbrel's noncommercial license excludes commercial use, AGPL + commercial license doesn't |
+| **C. Small professionals with confidential data** (doctors, lawyers, tax advisors) in the EU | High for pillar 1 (incl. governed AI) | Willing to pay; Umbrel's noncommercial license excludes commercial use, AGPL + commercial license doesn't |
 | **D. Clubs, interest groups and communities** (sports and music clubs, photo clubs, owners' associations, parent groups) | Very high for pillar 2 (with groups, ADR 0010) | Strong multiplier: one club brings dozens of members; club archives are often in free clouds today |
 | **E. Professional photographers** | Medium — later segment | Mutual offsite backup among colleagues; demanding (RAW, performance, client galleries); validate with interviews first |
 
@@ -71,7 +85,7 @@ Proposal: **B as entry (with A as the broad message), C as the first paying segm
 
 ## Open decisions
 
-- [ ] Confirm the three pillars
+- [ ] Confirm the pillars — **two pillars**, AI governance within pillar 1: confirmed by @mwelser 2026-12-10, pending @hippohunter
 - [ ] Choose primary target group (A/B/C)
 - [x] Confirm feature scope — accepted 2026-12-07, see `docs/features.md`
 - [ ] Verify the encryption-at-rest gap at Umbrel before using it publicly

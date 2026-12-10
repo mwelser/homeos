@@ -2,7 +2,7 @@
 
 > Status: **Proposed, not decided.** Ideas beyond the accepted scope in `docs/features.md`.
 > Maintainers fill in the **Decision** column (Must / Should / Later / No). Decided items move to `features.md` (with changelog entry) and to the decision log in `project-context.md`.
-> Pillars (see `positioning.md`): 1 = Your key in your hand · 2 = A cloud made of your people · 3 = AI on your terms · Base = needed to switch at all.
+> Pillars (see `positioning.md`): 1 = Your key in your hand (incl. control over apps, friends and AI agents) · 2 = A cloud made of your people · Base = needed to switch at all. (Pillar 3 "AI on your terms" was merged into pillar 1 on 2026-12-10.)
 
 ## A. Strongest differentiators
 
@@ -12,14 +12,14 @@
 | 2 | **Friend-assisted recovery** — recovery key split across e.g. 3 of 5 friends; no single friend can use it | No data loss when hardware keys and paper recovery are lost; meaningful use of the network. ADR was already pending | 1 + 2 | Medium | Should | |
 | 3 | **Backup distributed across several friends** — encrypted and erasure-coded so no friend holds a full copy and individual nodes may fail | Replaces cloud backup completely, no subscription; strong network-effect argument | 2 | High | Should | |
 | 4 | **Migration from iCloud, Google Photos, OneDrive** — import incl. albums, metadata, Live Photos | Biggest entry barrier: without easy migration nobody switches | Base | Medium | **Must** | |
-| 5 | **Privacy report** — monthly and on demand: what left the home, who (friend, app, agent, link) accessed what | Makes the core promise visible and verifiable; no competitor offers it | 1 + 3 | Low (audit log exists) | **Must** | |
+| 5 | **Privacy report** — monthly and on demand: what left the home, who (friend, app, agent, link) accessed what | Makes the core promise visible and verifiable; no competitor offers it | 1 | Low (audit log exists) | **Must** | |
 
 ## B. Strong, second priority
 
 | # | Feature | Value | Pillar | Effort | Claude's recommendation | Decision |
 |---|---|---|---|---|---|---|
 | 6 | **Auto-share by person** — all photos showing Anna go to Anna's HomeOS, after her consent | Solves "send me the holiday photos"; brings new users into the network | 2 | Medium | Should | |
-| 7 | **Paperwork assistant (local)** — classify invoices, contracts, insurance; detect deadlines (notice periods, warranty and ID expiry) and remind | Daily value of the document vault; local model only | 3 | Medium | Should | |
+| 7 | **Paperwork assistant (local)** — classify invoices, contracts, insurance; detect deadlines (notice periods, warranty and ID expiry) and remind | Daily value of the document vault; local model only; a feature of the document archive (ADR 0009), not a HomeOS agent | 1 | Medium | Should | |
 | 8 | **Emergency folder** — structured place for IDs, insurance, will, access instructions, with release rules | Complements #1 | 1 | Low | Should | |
 | 9 | **Travel mode** — sensitive folders disappear from the phone before a border crossing and return afterwards | Real protection when travelling (known from 1Password) | 1 | Low–medium | Later | |
 | 10 | **Integrity attestation by friends** — the box reports its measured boot state to friends' nodes; tampering or unexpected reboots are noticed and the owner is warned | Mutual monitoring without a central service; technically unique | 1 + 2 | High | Later | |

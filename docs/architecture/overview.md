@@ -40,7 +40,7 @@
 
 ## Principles
 
-- **One decision point.** Every access goes through `policyd`. Services never decide on their own whether something is allowed.
+- **One decision point, kernel enforcement.** `policyd` decides every *grant* (who may access which collection, ro/rw, how long); services never decide on their own. Enforcement happens at defined enforcement points: per request for API, agents and friends; for container apps and SMB shares via kernel isolation at mount time — inside a granted mount, file operations are confined by the kernel, not authorised one by one (ADR 0012).
 - **Keys stay in `keyd`.** Other services ask `keyd` to encrypt/decrypt/sign; they never receive long-term key material.
 - **Least privilege per service.** Each service runs as its own user with its own seccomp/AppArmor/Landlock profile.
 - **Local IPC** between services over Unix sockets with peer credential checks; schema-first (protobuf or Cap'n Proto — see open ADR).

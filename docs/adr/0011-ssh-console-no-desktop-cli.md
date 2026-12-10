@@ -43,3 +43,4 @@ An earlier draft (`architecture/overview.md`) planned a `homeos` CLI running on 
 - Negative: SSH server is additional attack surface → off by default, keys only, LAN/mesh only, audited; no scripting from machines without SSH (rare).
 - Revisit a desktop CLI only if a concrete need appears that the browser, phone app or SSH console cannot cover (e.g. managing many boxes, bulk file transfer).
 - Changes the CLI section in `architecture/overview.md`; extends ADR 0002 (no shell remains true).
+- **Open conflict with ADR 0008:** ADR 0008 proposes an optional macOS Photos helper for continuous import — that is software on a computer. Proposal: allow it only as an **optional, documented exception** for Mac users (not needed for any core function); decision together with ADR 0008. Deferred beyond Phase 2 in any case (`roadmap.md`).

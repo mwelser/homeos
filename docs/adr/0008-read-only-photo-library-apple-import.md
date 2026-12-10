@@ -80,6 +80,7 @@ Agents get photo access only via capability tokens (ADR 0004 / `agents.md`), rea
   - Metadata corrections live in HomeOS only and are exported as sidecars (XMP) on export, not baked into files.
 - Follow-up work:
   - Evaluate the Phase 2 packaged app (Immich or other) against: E2E upload, editing disabled, read-only originals, local-only ML.
+  - **Conflict with ADR 0011** (no software on computers): the macOS helper needs an explicit optional exception or is dropped; deferred beyond Phase 2 (`roadmap.md`).
   - Design the macOS helper (PhotoKit, signed, notarised) and the iOS client; both are Swift — confirm this is acceptable outside the Go core (ADR 0001 covers core services only).
   - Storage: content-addressed, write-once layout for originals in `storaged` (separate ADR in Phase 1/2).
   - Define the metadata schema and XMP export.

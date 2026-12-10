@@ -65,13 +65,35 @@ MLS requires that all commits of a group (member added/removed, key updates) are
 
 1. **Anchor nodes:** each group designates 2–5 anchor nodes, typically the admins' boxes that are usually online.
 2. **Sequencer:** one anchor orders and distributes the group's control messages (commits). It is elected among the anchors only, using an established consensus library (`hashicorp/raft` or `etcd-io/raft`) — no custom consensus.
-3. **Failover:** if the sequencer goes offline, the remaining anchors elect a new one by majority of anchors (with 3 anchors, 2 suffice). Epoch numbers fence off a former sequencer that comes back (no split brain).
+3. **Failover:** if the sequencer goes offline, the remaining anchors elect a new one by majority of anchors (with 3 anchors, 2 suffice). Raft terms and MLS epoch numbers fence off a former sequencer that comes back — this prevents split brain **among honest anchors after crashes or network partitions**, not against a malicious anchor (see fault and trust model below).
 4. **Members** are ordinary nodes: they pull pending control messages when they come online and verify them.
 
-**The sequencer is not privileged:**
+**The sequencer has no cryptographic privileges:**
 - It cannot decrypt anything beyond what it may read as a member.
-- It cannot add members: membership changes require an admin signature, verified by every node.
-- A malicious sequencer can at most delay or withhold control messages; members detect stalls and anchors elect a new sequencer.
+- It cannot forge commits or add members: every commit is signed by its author, membership changes require an admin signature, and every node verifies them.
+- It **can** misbehave on ordering and delivery: delay or withhold commits, reorder pending commits, and **equivocate** (send different valid commits for the same epoch to different members, forking the group). See the fault and trust model below for detection and recovery.
+
+#### Fault and trust model
+
+Raft (both candidate libraries) is **crash-fault tolerant**: with 2f+1 anchors it tolerates f crashed or unreachable anchors, but it **assumes no anchor lies**. Raft therefore provides availability and ordering among honest anchors — it does **not** protect against a malicious anchor or a malicious majority. Integrity comes from MLS and signatures; equivocation is **detected**, not prevented.
+
+Detection mechanism: members verify commit signatures, epoch numbers and the MLS transcript hash, and cross-check the **epoch authenticator** with other members they are connected to (peer gossip). Diverging authenticators for the same epoch reveal a fork.
+
+| Scenario | Effect | Detection | Recovery | Tolerated? |
+|---|---|---|---|---|
+| ≤ f anchors crash / offline | None on safety; failover elects a new sequencer | Raft | Automatic | **Yes** |
+| Majority of anchors offline | Control plane stalls (no member changes, no key rotation); content keeps working | Members see no new epochs | Wait, or admins designate new anchors | **Yes** (degraded) |
+| One compromised anchor (not sequencer) | Can disrupt elections (repeated elections → liveness attack); cannot forge commits | Election churn visible to admins | Admins revoke its anchor role (signed admin action) | **Partly** — availability only |
+| Compromised sequencer | Delay, withhold, reorder; **equivocation → fork** | Stalls; epoch-authenticator mismatch between members | Members freeze the group on fork detection; admins remove the anchor and re-establish group state with a new epoch and key rotation | **Partly** — detected, not prevented |
+| Compromised majority of anchors | Persistent malicious sequencer: stall and forks; the group cannot heal through Raft | As above | Out-of-band: owners re-create the group without the compromised nodes | **No** |
+| Compromised admin node (often also an anchor) | Can add members (signed, visible to all) → those members read **future** content | Membership change visible to all members | Other admins remove the added members and the admin; key rotation | **No** for future content until noticed |
+
+**What we claim:** no split brain under crash faults and partitions; under malicious anchors, forks and stalls are **detected** and the group can be re-established, but availability and future-content confidentiality are not guaranteed. We do **not** claim Byzantine fault tolerance.
+
+**Recommendations / follow-up:**
+- Anchors on boxes of **different owners**; at least two admins per group.
+- Paranoid-mode groups: membership changes require **two admin signatures** (threshold), so a single compromised admin cannot add members — design follow-up.
+- Byzantine-fault-tolerant consensus (PBFT, HotStuff, Tendermint-style) was considered and **rejected for now**: it needs 3f+1 mostly-online anchors and considerably more complexity. Revisit if the threat model requires tolerating malicious anchors.
 
 **Degradation:** if no anchor is reachable, the group keeps working for content — keys are held locally, photos and documents sync directly between members' nodes. Only membership changes and key rotations wait until an anchor is back.
 
@@ -85,7 +107,8 @@ MLS requires that all commits of a group (member added/removed, key updates) are
 | **Leaderless (CRDT / gossip only)** | Rejected for key management: MLS needs a total order of commits; concurrent commits fork the group key and are hard to merge safely. CRDTs remain a candidate for *content metadata* in shared spaces (e.g. album membership), not for keys. |
 | **Fixed single master (one box forever)** | Rejected: single point of failure; the group stalls permanently if that owner leaves or the box dies. |
 | **Central HomeOS server as delivery service** | Rejected: contradicts "no company in between" and no phone-home. |
-| **Anchors + sequencer elected among anchors** | **Chosen** — consensus where it works (small, mostly-online set), graceful degradation everywhere else. |
+| **Byzantine-fault-tolerant consensus among anchors** (PBFT, HotStuff, Tendermint-style) | Rejected for now: needs 3f+1 mostly-online anchors (≥ 4 to tolerate one malicious anchor), high complexity and message load for home boxes. Malicious behaviour is instead detected via MLS signatures and epoch authenticators. |
+| **Anchors + sequencer elected among anchors** | **Chosen** — crash-fault-tolerant consensus where it works (small, mostly-online set), cryptographic detection of malicious behaviour, graceful degradation everywhere else. |
 
 ### Backup and compute pools
 

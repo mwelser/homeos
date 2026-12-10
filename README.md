@@ -18,7 +18,7 @@ Today your photos, documents and private life live on servers owned by others. T
 - **Paranoid mode.** Make your hardware key mandatory: no unlock without the key plus PIN, two keys enrolled, no automatic unlock after reboot, new friends only paired in person.
 - **End-to-end encrypted sync.** Photos and documents are encrypted on your phone or laptop before they leave it.
 - **No AI access by default.** No AI assistant, agent, indexing service or third-party app can read your data until you grant access. Every grant is scoped, revocable and logged (see [Agents](#agents-on-your-terms)).
-- **Isolated apps.** Every app runs in its own sandbox with only the permissions you approve.
+- **Isolated apps.** Every app runs in its own sandbox and only sees the folders you approved — enforced by the Linux kernel, not just by the app's good behaviour. Your originals are mounted read-only.
 - **Fast despite strong encryption.** Modern processors encrypt faster than any home network or disk can move data — security costs you practically no speed.
 - **Post-quantum by default.** Wherever public-key cryptography is used (sharing, backups, connections between homes, update signatures), HomeOS combines classical and post-quantum algorithms (X25519 + ML-KEM, Ed25519 + ML-DSA). Your photos stay private not just today, but in 20 years.
 - **Proven cryptography only.** Go's audited standard library, age and Linux disk encryption. No custom crypto.
@@ -69,7 +69,7 @@ Family, friends, neighbours, clubs, interest groups and colleagues — people yo
 - **No account, no subscription, no lock-in.** HomeOS works without registration. Apps are standard containers you can inspect, export and move.
 - **Opt-in for everything.** Remote access, cloud backups, external AI services, telemetry and updates are visible and reversible.
 - **Nothing to install.** Use HomeOS in your browser and with the phone app. That's it.
-- **Simple on the surface, open underneath.** A clean UI for everyday use; for experts an optional SSH console that opens the HomeOS command line directly (no Linux shell), plus full Docker Compose access for apps.
+- **Simple on the surface, open underneath.** A clean UI for everyday use; for experts an optional SSH console that opens the HomeOS command line directly (no Linux shell), plus Compose-based apps within the same sandbox rules.
 - **Open source.** Reproducible builds and a public security policy.
 
 ## Honest limits
@@ -82,13 +82,14 @@ Family, friends, neighbours, clubs, interest groups and colleagues — people yo
 - A share link works for whoever holds it until it expires or you revoke it. Recipients decrypt in their browser, which is weaker than sharing between two HomeOS nodes. Files they downloaded cannot be recalled.
 - An agent can only be as trustworthy as the model and code behind it. Data an agent can read, it can misuse. Grant narrowly and review the audit log.
 - Data you send to an external AI service is subject to that provider's terms. HomeOS can show and limit what is sent, but not what happens afterwards.
+- Apps see only the folders you approved, but HomeOS does not log every single file an app reads inside an approved folder by default.
 - With automatic unlock after reboot (the default), a box stolen as a whole starts up again and is then protected by your HomeOS login, not by encryption. If that matters to you, switch automatic unlock off or use Paranoid mode.
 - Automatic photo import from iPhone and iPad runs in the background as far as iOS allows; occasionally opening the app may be needed. A Mac with Photos imports continuously while it is on.
 - If you lose all your hardware keys and your recovery key, your data is gone. That is the price of nobody else being able to read it.
 
 ## Under the hood
 
-- **Linux kernel, and above it only Go.** No general-purpose distribution, no shell, no package manager, no C userland on the device. The kernel starts HomeOS directly; every service is a small, static Go binary.
+- **Linux kernel, and above it only Go — for the HomeOS system itself.** No general-purpose distribution, no shell, no package manager. The kernel starts HomeOS directly; every HomeOS service is a small, static Go binary. A few established components run as separate, pinned helper programs (for example Rosenpass for post-quantum connections), and apps bring their own runtimes inside their containers.
 - **Immutable system with signed A/B updates.** The system partition is read-only and verified at boot; a failed update rolls back automatically.
 - **Reproducible builds.** Two builds of the same source produce byte-identical binaries, so anyone can verify that what runs on your box is what is published here.
 - **Standard hardware.** Runs on ordinary x86 mini PCs and NAS boxes, and in virtual machines.
@@ -99,7 +100,7 @@ HomeOS is not a SaaS product and does not phone home. It is also not an anonymit
 
 ## Status
 
-**Early development — not usable yet.** Phase 0 (foundation) is nearly complete: vision, architecture, threat model, crypto design, architecture decisions and a Go code skeleton with CI and reproducible builds. Next: Phase 1, the encrypted vault on a single node.
+**Early development — not usable yet.** Phase 0 (foundation) is **in progress**: drafts of vision, architecture, threat model and crypto design, twelve architecture decision records (one accepted, the rest proposed) and a Go code skeleton with CI and reproducible builds are done. Reviews, ADR acceptance and the development VM are still open — see the exit criteria in [`docs/roadmap.md`](./docs/roadmap.md). Next: Phase 1, the encrypted vault on a single node.
 
 | Start here | |
 |---|---|

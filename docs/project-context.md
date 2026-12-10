@@ -37,7 +37,7 @@ Discussions happen in German; everything in the repo is English.
 
 ## 4. Current status
 
-- **Phase 0 (Foundation)** nearly complete: vision, positioning, feature scope, threat model, architecture, crypto design, ADRs 0001–0007, guidelines, CI, Go module skeleton (8 placeholder services + CLI, reproducible builds).
+- **Phase 0 (Foundation) in progress.** Done: drafts of all core documents, ADR 0001 accepted, ADRs 0002–0012 proposed, guidelines, CI, Go module skeleton (8 placeholder services + CLI, reproducible builds). Open: maintainer reviews, acceptance of Phase-1-relevant ADRs, Phase 1 ADRs, development VM. Authoritative list: exit criteria in `roadmap.md`.
 - No functional code yet.
 - Repo is **private**. Visibility can be switched to public later — scan the git history for secrets first.
 
@@ -65,6 +65,10 @@ Discussions happen in German; everything in the repo is English.
 | 2026-12-07 | CLI `homeos` is a Must across all phases: feature parity with the web UI, JSON output, same API/permissions/audit log | Markus | `features.md`, `architecture/overview.md` |
 | 2026-12-07 | **Usability is top priority** for adoption. Clients = browser + phone app, **no software to install on computers**; CLI runs on the box via optional SSH console (no Linux shell, keys only incl. FIDO2); desktop CLI rejected | Markus | ADR 0011, `vision.md` |
 | 2026-12-07 | **Logic once, thin clients:** business logic only in the backend behind `api`; web UI, phone app and CLI generated from one API contract; device-side crypto as shared Go code (`gomobile`) | Markus | `architecture/overview.md`, `guidelines/coding.md` |
+| 2026-12-10 | Review fixes: groups use crash-fault-tolerant Raft only among anchors; malicious sequencer/anchors are **detected, not prevented**; BFT not a goal | Review finding P1; Byzantine faults were overstated | ADR 0010, threat model G9 |
+| 2026-12-10 | Phase 2 scope split into **binding / conditional / deferred** with fallbacks (Paperless-ngx and Immich packaged, watched import folder) — proposed for confirmation | Review finding P1; ADRs 0008/0009 still proposed | `roadmap.md` |
+| 2026-12-10 | Enforcement boundary: `policyd` decides grants, kernel enforces mounts for apps and SMB; Compose only within manifest limits; file-level audit not default (proposed) | Review finding P2 | ADR 0012, G3 |
+| 2026-12-10 | Phase 0 status = "in progress" with explicit exit criteria; Phase 1 starts when they are met or waived | Review finding P2 | `roadmap.md` |
 | 2026-12-07 | SSH console / CLI with a modern TUI using Charm libraries (Wish, Bubble Tea, Lip Gloss, Bubbles/Huh; MIT, Go) — candidate, confirm in spike | Markus | ADR 0011, `CLAUDE.md` stack |
 | 2026-12-07 | Short service names without project prefix (`cmd/keyd`, binary `keyd`); only the CLI is `homeos` | Shorter, readable logs; a project rename touches only CLI and module path | `guidelines/coding.md` |
 
@@ -92,19 +96,20 @@ Discussions happen in German; everything in the repo is English.
 
 ## 8. Open items / next steps
 
-1. Brother: confirm ADRs 0001–0007; add his GitHub handle (replace `@<brother>` placeholders).
-2. Confirm the three pillars and the target group (`positioning.md`).
-3. Final project name + domain + GitHub org + trademark check.
-4. Replace placeholders: `<security-email>` (SECURITY.md), `<your-email>` (README), date in `CONTRIBUTORS.md`.
+Phase gate items are tracked as exit criteria in `roadmap.md`; this list adds context and order.
+
+1. Brother: review core docs and confirm ADRs 0002–0012; add his GitHub handle (replace `@<brother>`).
+2. Confirm the **Phase 2 scope** (binding / conditional / deferred) in `roadmap.md`.
+3. Accept the Phase-1-relevant ADRs: 0002, 0004, 0006, 0012.
+4. Write Phase 1 ADRs: storage encryption layer (LUKS vs. hybrid), TPM sealing / PCR policy, C dependencies under the no-cgo rule (libfido2, cryptsetup), image builder (gokrazy-based vs. mkosi vs. own).
 5. Development VM: QEMU + `swtpm` (simulated TPM) for Phase 1 work on LUKS, TPM unlock and FIDO2.
-6a. Before Phase 2: ADR for the client API contract format (OpenAPI vs. Protobuf/Connect) with code generation, aligned with the IPC format.
-6. Phase 1 ADRs: storage encryption layer (LUKS vs. hybrid), TPM sealing / PCR policy, handling of C dependencies (libfido2, cryptsetup) under the no-cgo rule, image builder (gokrazy-based vs. mkosi vs. own).
-7. Verify Umbrel's lack of encryption at rest before using it in public messaging.
-8. Review `docs/market/competitors.md` (14+ solutions; no one has a friend network; Ente has legacy, BeeStation has iCloud import).
-10. ADR 0010 (groups): brother to confirm; evaluate MLS (RFC 9420) libraries for Go incl. PQ ciphersuites before Phase 3b (issue).
-9. Discuss and decide `docs/feature-ideas.md` (17 ideas; Claude recommends migration import, privacy report and direct local path as Must).
-8. Decide ADR 0008 (Apple Photos import, read-only library): confirm defaults (deletions on device ignored, Apple edits imported as second rendition), acceptance of Swift clients outside the Go core, Phase 2 packaged-app check (editing must be off).
-9. Re-evaluate ADR 0009 before Phase 2 planning: documents — own build (preferred by @mwelser) vs. Paperless-ngx; needs effort estimate for an own MVP. Photos: Immich as packaged app long-term (proposal).
+6. Before Phase 2: client API contract ADR (OpenAPI vs. Protobuf/Connect) with code generation, aligned with the IPC format; decide ADR 0008 (incl. macOS helper vs. ADR 0011 conflict) and ADR 0009 (own document MVP needs an effort estimate).
+7. Confirm the three pillars and the target group (`positioning.md`).
+8. Discuss and decide `docs/feature-ideas.md` (19 ideas).
+9. ADR 0010 (groups): evaluate MLS libraries for Go incl. PQ ciphersuites and external sequencer support (issue #5); design two-admin threshold for Paranoid-mode groups.
+10. Final project name + domain + GitHub org + trademark check; CLA legal review.
+11. Replace placeholders: `<security-email>` (SECURITY.md), `<your-email>` (README), date in `CONTRIBUTORS.md`.
+12. Verify Umbrel's lack of encryption at rest before using it in public messaging; review `docs/market/competitors.md`.
 
 ## 9. How to continue with Claude
 

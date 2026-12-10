@@ -27,7 +27,10 @@
 | Holder of a leaked share link | Has URL incl. fragment key | **Partly** — limited by expiry, download count, optional password, revocation (ADR 0007) |
 | Anonymous web recipients / abusers of share and upload links | Unauthenticated access to relay endpoints | **Yes** — rate limiting, size limits, no access beyond the link's scope |
 | Malicious or compromised group member | Reads group spaces they belong to; may copy content | **Partly** — limited to the group's spaces; key rotation on removal protects new content (ADR 0010) |
-| Compromised group admin | Can add members, change roles | **Partly** — new members see only future content; admin actions are signed and visible to all members; multiple admins recommended |
+| Compromised group admin | Can add members, change roles | **Partly** — new members see only future content; admin actions are signed and visible to all members; multiple admins recommended; two-admin threshold for Paranoid-mode groups (follow-up) |
+| Compromised group anchor (not sequencer) | Disrupts sequencer elections | **Partly** — availability only; cannot forge commits; admins revoke anchor role (ADR 0010) |
+| Compromised group sequencer | Delays, withholds, reorders, **equivocates** (forks the group) | **Partly** — forks detected via MLS epoch authenticator cross-checks; group frozen and re-established; not prevented (ADR 0010) |
+| Compromised majority of a group's anchors | Persistent stall and forks | **No** — out of scope; owners re-create the group out-of-band. Raft is crash-fault tolerant only, not Byzantine-fault tolerant (ADR 0010) |
 | HomeOS project / maintainers | Ship updates | **Yes** — signed, reproducible builds; no backdoor capability; no key escrow |
 | Compromised friend's node during key-in | Talks to the owner's plugged-in token; may observe a PIN typed on it; sees displayed content | **Yes** — must not obtain the vault unlock secret or data beyond the approved guest scope (ADR 0005) |
 | Attacker with root on a running, unlocked node | Full control | **No** — out of scope; we aim to limit blast radius and detect |
@@ -46,13 +49,14 @@
 
 - G1: Data at rest is unreadable without the owner's key.
 - G2: No component other than `keyd` handles long-term keys.
-- G3: Every access by an app, agent or peer is authorized by `policyd` and logged.
+- G3: Every grant to an app, agent, user or peer is authorized by `policyd` and logged; every access is confined to granted scopes — per request (API, agents, peers) or by kernel isolation of mounts (apps, SMB, ADR 0012). File-level operations inside a granted mount are not logged by default.
 - G4: Agents cannot perform destructive or outbound actions without confirmation unless explicitly pre-authorized for a bounded task.
 - G5: Relays and backup hosts learn nothing beyond traffic metadata and ciphertext size.
 - G6: Updates are signed; a compromised update server alone cannot push code.
 - G7: Loss of a single device does not lose data if recovery was set up.
 - G7a: In Paranoid mode, a stolen powered-off box plus a known passphrase is not enough to unlock; possession of an enrolled hardware key is required.
 - G8: Plugging the owner's token into a foreign node never exposes the vault unlock secret; the foreign node only gets a scoped, time-limited session approved on the owner's phone.
+- G9: Groups — no split brain under crash faults and partitions; forks caused by a malicious sequencer are detected and the group can be re-established. Byzantine fault tolerance is **not** a goal.
 
 ## Known residual risks
 

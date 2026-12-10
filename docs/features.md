@@ -3,6 +3,8 @@
 > Status: **Accepted** 2026-12-07 (maintainers adopted the proposal in `docs/market/competitor-umbrelos.md`).
 > Changes to this list are decided by both maintainers and noted in the changelog at the bottom.
 
+Phase 2 details (binding / conditional / deferred): `roadmap.md` § Phase 2 scope.
+
 Legend: **Must** = required for public beta (Phase 7) · **Should** = after core · **Later** = nice to have · **No** = out of scope · **USP** = differentiator (see `positioning.md`)
 
 ## Must
@@ -16,17 +18,17 @@ Legend: **Must** = required for public beta (Phase 7) · **Should** = after core
 | Storage | Redundancy across drives (SSD/HDD), replace failed drive while running | 1 |
 | Storage | Snapshots, "view folder at a past date" and restore | 1 |
 | Apps | Curated app store, one-click install, every app with permission manifest | 2 |
-| Apps | App isolation; cross-app file access only with permission | 2 |
+| Apps | App isolation; cross-app file access only with permission; enforcement boundary per ADR 0012 (grant in `policyd`, kernel-enforced mounts, Compose only within manifest limits) | 2 |
 | Apps | Apps reviewed, source available; "update all" | 2 |
 | Users | Multiple users, private folders, selective app/storage access | 2 |
 | Users | 2FA, list of signed-in devices | 2 |
 | Files | Files app with previews (photos, video, PDF, sheets) | 2 |
-| Files | Shared folders as network drive (SMB), scoped per user | 2 |
-| Photos | Photo library: people, albums, map, Live Photos/panoramas — ML local only | 2 (packaged app first, integrated later) |
-| Photos | Automatic, configurable import from Apple Photos (iOS/macOS via PhotoKit, E2E) into a per-user Camera Roll; no iCloud credentials on the box (ADR 0008, proposed) | 2 |
-| Photos | Originals read-only: no editing in HomeOS; sort, search, categorise, albums, tags, trash = metadata only (ADR 0008, proposed) | 2 |
-| Documents | Document archive: inbox (scan/e-mail/SMB), local OCR + classification, categories, read-only originals, deadlines & reminders, retention periods, tax-year export (ADR 0009, proposed; build vs. packaged app open) | 2 |
-| Search | Search incl. text in photos and documents (local OCR, encrypted index) | 2 |
+| Files | Shared folders as network drive (SMB), one share per granted collection and user (ADR 0012) | 2 |
+| Photos | Photo library: people, albums, map, Live Photos/panoramas — ML local only | 2 **binding** via packaged app; own integration later |
+| Photos | Automatic, configurable import from Apple Photos (iOS/macOS via PhotoKit, E2E) into a per-user Camera Roll; no iCloud credentials on the box (ADR 0008, proposed) | 2 **conditional** (fallback: watched import folder); own clients Phase 7 |
+| Photos | Originals read-only: no editing in HomeOS; sort, search, categorise, albums, tags, trash = metadata only (ADR 0008, proposed) | 2 **binding** for read-only originals (mount level); metadata layer **conditional** |
+| Documents | Document archive: inbox (scan/e-mail/SMB), local OCR + classification, categories, read-only originals, deadlines & reminders, retention periods, tax-year export (ADR 0009, proposed; build vs. packaged app open) | 2 **binding**: Paperless-ngx packaged; own MVP **conditional**; deadlines/vault/emergency folder/retention/tax export **deferred** unless own MVP |
+| Search | Search incl. text in photos and documents (local OCR, encrypted index) | 2: per packaged app; unified encrypted index **deferred** |
 | Backups | Hourly encrypted backups to USB/NAS, retention hourly/daily/weekly/monthly | 2 |
 | Backups | Full restore on a new machine during setup | 2 |
 | Friends | Native friend network: pairing by key exchange, no third-party account (**USP**) | 3 |

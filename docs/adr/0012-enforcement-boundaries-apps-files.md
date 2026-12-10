@@ -1,6 +1,6 @@
 # 0012 — Enforcement boundaries for apps, file mounts and SMB
 
-- **Status:** Proposed (2026-12-10, from review; pending @mwelser and @<brother>)
+- **Status:** Proposed (2026-12-10, from review; approved by @mwelser 2026-12-10, pending @<brother>)
 - **Date:** 2026-12-10
 - **Deciders:** @mwelser, @<brother>
 

@@ -16,7 +16,7 @@ Phases are sequential; each ends with a demo and a short retro. Dates are set wh
 
 ## Phase 2 scope — binding vs. conditional vs. deferred
 
-> Status: **proposed for confirmation by the maintainers** (2026-12-10). Until confirmed, only the "binding" column may be planned as committed work. ADRs 0008 and 0009 are still *Proposed*; their features are therefore **conditional** and each has a defined fallback.
+> Status: **confirmed by @mwelser 2026-12-10, pending @<brother>**. Only the "binding" section may be planned as committed work. ADRs 0008 and 0009 are still *Proposed*; their features are therefore **conditional** and each has a defined fallback.
 
 ### Binding for Phase 2 (independent of open ADRs)
 

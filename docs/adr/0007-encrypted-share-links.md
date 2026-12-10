@@ -1,8 +1,8 @@
 # 0007 — Encrypted share links for people without HomeOS
 
-- **Status:** Proposed (approved by @mwelser, pending @<brother>)
+- **Status:** Proposed (approved by @mwelser, pending @hippohunter)
 - **Date:** 2026-12-07
-- **Deciders:** @mwelser, @<brother>
+- **Deciders:** @mwelser, @hippohunter
 
 ## Context
 

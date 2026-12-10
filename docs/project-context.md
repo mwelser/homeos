@@ -19,7 +19,7 @@ Details: `README.md`, `docs/vision.md`, `docs/positioning.md`, `docs/features.md
 | Who | Role |
 |---|---|
 | Markus Welser (@mwelser) | Co-founder, maintainer. Architecture, security (`keyd`, `policyd`, `agentd`), overall decisions. Head of IT in his day job; deep Microsoft/Azure and self-hosting background. |
-| Markus' brother (GitHub handle: **TBD**) | Co-founder, maintainer. Area to be agreed (proposal: `netd`/P2P or `appd` + API/UI). Must confirm ADRs 0001–0007. |
+| Markus' brother (@hippohunter) | Co-founder, maintainer. Area to be agreed (proposal: `netd`/P2P or `appd` + API/UI). Must confirm ADRs 0001–0007. |
 | Claude | Drafts, implements, reviews, documents. Maintainers decide. |
 
 Discussions happen in German; everything in the repo is English.
@@ -29,7 +29,7 @@ Discussions happen in German; everything in the repo is English.
 - **Docs** (`docs/`, README, ADR drafts): Claude may push directly to `main`.
 - **Code:** via pull request. Security-critical components (`keyd`, `policyd`, `agentd`, `netd`, crypto, update signing) need review by **both** maintainers.
 - **Architecture/security/crypto/licensing changes:** ADR first (`docs/adr/`), then code.
-- ADRs approved by Markus are marked "approved by @mwelser, pending @<brother>" until the brother confirms.
+- ADRs approved by Markus are marked "approved by @mwelser, pending @hippohunter" until @hippohunter confirms.
 - Unused branches may be deleted; merged or valuable content is merged first.
 - Always develop on the **latest stable Go** (`toolchain` line in `go.mod`, currently go1.27.4).
 - No real personal data, keys or photos in the repo; test data is synthetic.
@@ -69,8 +69,9 @@ Discussions happen in German; everything in the repo is English.
 | 2026-12-10 | Phase 2 scope split into **binding / conditional / deferred** with fallbacks (Paperless-ngx and Immich packaged, watched import folder) — proposed for confirmation | Review finding P1; ADRs 0008/0009 still proposed | `roadmap.md` |
 | 2026-12-10 | Enforcement boundary: `policyd` decides grants, kernel enforces mounts for apps and SMB; Compose only within manifest limits; file-level audit not default (proposed) | Review finding P2 | ADR 0012, G3 |
 | 2026-12-10 | Phase 0 status = "in progress" with explicit exit criteria; Phase 1 starts when they are met or waived | Review finding P2 | `roadmap.md` |
-| 2026-12-10 | **Phase 2 scope (binding / conditional / deferred) confirmed by @mwelser**, pending @<brother> | Maintainer approval | `roadmap.md` |
-| 2026-12-10 | **ADR 0012 (enforcement boundaries) approved by @mwelser**, pending @<brother> | Maintainer approval | ADR 0012 |
+| 2026-12-10 | **Phase 2 scope (binding / conditional / deferred) confirmed by @mwelser**, pending @hippohunter | Maintainer approval | `roadmap.md` |
+| 2026-12-10 | **ADR 0012 (enforcement boundaries) approved by @mwelser**, pending @hippohunter | Maintainer approval | ADR 0012 |
+| 2026-12-10 | Second maintainer's GitHub handle: **@hippohunter**; `@hippohunter` placeholders replaced | — | all ADRs, `roadmap.md` |
 | 2026-12-07 | SSH console / CLI with a modern TUI using Charm libraries (Wish, Bubble Tea, Lip Gloss, Bubbles/Huh; MIT, Go) — candidate, confirm in spike | Markus | ADR 0011, `CLAUDE.md` stack |
 | 2026-12-07 | Short service names without project prefix (`cmd/keyd`, binary `keyd`); only the CLI is `homeos` | Shorter, readable logs; a project rename touches only CLI and module path | `guidelines/coding.md` |
 
@@ -100,9 +101,9 @@ Discussions happen in German; everything in the repo is English.
 
 Phase gate items are tracked as exit criteria in `roadmap.md`; this list adds context and order.
 
-1. Brother: review core docs and confirm ADRs 0002–0012; add his GitHub handle (replace `@<brother>`).
-2. Brother: confirm the **Phase 2 scope** (binding / conditional / deferred) in `roadmap.md` — confirmed by @mwelser 2026-12-10.
-3. Accept the Phase-1-relevant ADRs: 0002 (pending both), 0004, 0006, 0012 (approved by @mwelser, pending @<brother>).
+1. @hippohunter: review core docs and confirm ADRs 0001–0012.
+2. @hippohunter: confirm the **Phase 2 scope** (binding / conditional / deferred) in `roadmap.md` — confirmed by @mwelser 2026-12-10.
+3. Accept the Phase-1-relevant ADRs: 0002 (pending both), 0004, 0006, 0012 (approved by @mwelser, pending @hippohunter).
 4. Write Phase 1 ADRs: storage encryption layer (LUKS vs. hybrid), TPM sealing / PCR policy, C dependencies under the no-cgo rule (libfido2, cryptsetup), image builder (gokrazy-based vs. mkosi vs. own).
 5. Development VM: QEMU + `swtpm` (simulated TPM) for Phase 1 work on LUKS, TPM unlock and FIDO2.
 6. Before Phase 2: client API contract ADR (OpenAPI vs. Protobuf/Connect) with code generation, aligned with the IPC format; decide ADR 0008 (incl. macOS helper vs. ADR 0011 conflict) and ADR 0009 (own document MVP needs an effort estimate).

@@ -2,7 +2,7 @@
 
 - **Status:** Proposed | Accepted | Rejected | Superseded by NNNN
 - **Date:** YYYY-MM-DD
-- **Deciders:** @mwelser, @<brother>
+- **Deciders:** @mwelser, @hippohunter
 
 ## Context
 

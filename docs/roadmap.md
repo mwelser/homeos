@@ -16,7 +16,7 @@ Phases are sequential; each ends with a demo and a short retro. Dates are set wh
 
 ## Phase 2 scope — binding vs. conditional vs. deferred
 
-> Status: **confirmed by @mwelser 2026-12-10, pending @<brother>**. Only the "binding" section may be planned as committed work. ADRs 0008 and 0009 are still *Proposed*; their features are therefore **conditional** and each has a defined fallback.
+> Status: **confirmed by @mwelser 2026-12-10, pending @hippohunter**. Only the "binding" section may be planned as committed work. ADRs 0008 and 0009 are still *Proposed*; their features are therefore **conditional** and each has a defined fallback.
 
 ### Binding for Phase 2 (independent of open ADRs)
 
@@ -67,7 +67,7 @@ Phase 0 is **in progress**. Phase 1 starts when every item below is checked or e
 **Open — required before going public / external contributions (not blocking Phase 1)**
 - [ ] ADR 0003 (AGPL + CLA) accepted; CLA legally reviewed
 - [ ] Final project name; domain and GitHub org secured; trademark check
-- [ ] Placeholders replaced (`<security-email>`, `<your-email>`, `@<brother>`)
+- [ ] Placeholders replaced (`<security-email>`, `<your-email>`); `@hippohunter` → `@hippohunter` done 2026-12-10
 
 **Decided later (not Phase 0):** ADRs 0005, 0007, 0010, 0011 (Phase 2–3b), 0008/0009 and the client API contract ADR (before Phase 2, see Phase 2 scope).
 

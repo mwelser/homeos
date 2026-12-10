@@ -17,4 +17,4 @@ labels: adr
 
 ## Deciders
 
-@mwelser, @<brother>
+@mwelser, @hippohunter

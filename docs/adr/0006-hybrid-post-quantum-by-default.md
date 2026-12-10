@@ -1,8 +1,8 @@
 # 0006 — Hybrid post-quantum cryptography by default
 
-- **Status:** Proposed (approved by @mwelser, pending @<brother>)
+- **Status:** Proposed (approved by @mwelser, pending @hippohunter)
 - **Date:** 2026-12-07
-- **Deciders:** @mwelser, @<brother>
+- **Deciders:** @mwelser, @hippohunter
 
 ## Context
 

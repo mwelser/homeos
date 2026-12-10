@@ -1,8 +1,8 @@
 # 0008 — Read-only photo library with automatic Apple Photos import
 
-- **Status:** Proposed (requested by @mwelser, pending @mwelser and @<brother>)
+- **Status:** Proposed (requested by @mwelser, pending @mwelser and @hippohunter)
 - **Date:** 2026-12-07
-- **Deciders:** @mwelser, @<brother>
+- **Deciders:** @mwelser, @hippohunter
 
 ## Context
 

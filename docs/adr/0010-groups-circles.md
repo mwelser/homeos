@@ -1,8 +1,8 @@
 # 0010 — Groups ("circles") and membership in many groups
 
-- **Status:** Proposed (approved by @mwelser 2026-12-07, pending @<brother>)
+- **Status:** Proposed (approved by @mwelser 2026-12-07, pending @hippohunter)
 - **Date:** 2026-12-07
-- **Deciders:** @mwelser, @<brother>
+- **Deciders:** @mwelser, @hippohunter
 
 ## Context
 

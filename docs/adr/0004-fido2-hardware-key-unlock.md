@@ -1,8 +1,8 @@
 # 0004 — Unlock methods: passphrase by default, hardware key optional, required in Paranoid mode
 
-- **Status:** Proposed (approved by @mwelser, pending @<brother>)
+- **Status:** Proposed (approved by @mwelser, pending @hippohunter)
 - **Date:** 2026-12-06, revised 2026-12-07
-- **Deciders:** @mwelser, @<brother>
+- **Deciders:** @mwelser, @hippohunter
 
 ## Context
 

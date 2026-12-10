@@ -2,7 +2,7 @@
 
 - **Status:** Proposed (to be re-evaluated; @mwelser leans towards building our own)
 - **Date:** 2026-12-07
-- **Deciders:** @mwelser, @<brother>
+- **Deciders:** @mwelser, @hippohunter
 
 ## Context
 

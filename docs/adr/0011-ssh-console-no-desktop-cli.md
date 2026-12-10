@@ -1,8 +1,8 @@
 # 0011 — Clients: browser and phone app; optional SSH console into the HomeOS CLI; no desktop software
 
-- **Status:** Proposed (approved by @mwelser 2026-12-07, pending @<brother>)
+- **Status:** Proposed (approved by @mwelser 2026-12-07, pending @hippohunter)
 - **Date:** 2026-12-07
-- **Deciders:** @mwelser, @<brother>
+- **Deciders:** @mwelser, @hippohunter
 
 ## Context
 

@@ -1,8 +1,8 @@
 # 0001 — Go as core language
 
-- **Status:** Accepted (2026-12-07, @mwelser; to be confirmed by @<brother>)
+- **Status:** Accepted (2026-12-07, @mwelser; to be confirmed by @hippohunter)
 - **Date:** 2026-12-07
-- **Deciders:** @mwelser, @<brother>
+- **Deciders:** @mwelser, @hippohunter
 
 ## Context
 

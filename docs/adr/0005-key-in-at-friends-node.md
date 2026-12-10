@@ -1,8 +1,8 @@
 # 0005 — Key-in at a friend's node
 
-- **Status:** Proposed (approved by @mwelser, pending @<brother>)
+- **Status:** Proposed (approved by @mwelser, pending @hippohunter)
 - **Date:** 2026-12-06
-- **Deciders:** @mwelser, @<brother>
+- **Deciders:** @mwelser, @hippohunter
 
 ## Context
 

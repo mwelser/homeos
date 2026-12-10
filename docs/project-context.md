@@ -72,6 +72,7 @@ Discussions happen in German; everything in the repo is English.
 | 2026-12-10 | **Phase 2 scope (binding / conditional / deferred) confirmed by @mwelser**, pending @hippohunter | Maintainer approval | `roadmap.md` |
 | 2026-12-10 | **ADR 0012 (enforcement boundaries) approved by @mwelser**, pending @hippohunter | Maintainer approval | ADR 0012 |
 | 2026-12-10 | Second maintainer's GitHub handle: **@hippohunter**; `@hippohunter` placeholders replaced | — | all ADRs, `roadmap.md` |
+| 2026-12-10 | **Development VM:** QEMU (hvf, arm64) + swtpm on macOS, Bash script `dev/vm/vm.sh`, guest **Ubuntu 26.04** (Debian 13 planned, but its arm64 kernel lacks the TPM TIS driver); image swappable for the later HomeOS image; CI runs shellcheck only | Approved plan by @mwelser; Debian→Ubuntu forced by finding | `dev/vm/README.md` |
 | 2026-12-07 | SSH console / CLI with a modern TUI using Charm libraries (Wish, Bubble Tea, Lip Gloss, Bubbles/Huh; MIT, Go) — candidate, confirm in spike | Markus | ADR 0011, `CLAUDE.md` stack |
 | 2026-12-07 | Short service names without project prefix (`cmd/keyd`, binary `keyd`); only the CLI is `homeos` | Shorter, readable logs; a project rename touches only CLI and module path | `guidelines/coding.md` |
 
@@ -105,7 +106,7 @@ Phase gate items are tracked as exit criteria in `roadmap.md`; this list adds co
 2. @hippohunter: confirm the **Phase 2 scope** (binding / conditional / deferred) in `roadmap.md` — confirmed by @mwelser 2026-12-10.
 3. Accept the Phase-1-relevant ADRs: 0002 (pending both), 0004, 0006, 0012 (approved by @mwelser, pending @hippohunter).
 4. Write Phase 1 ADRs: storage encryption layer (LUKS vs. hybrid), TPM sealing / PCR policy, C dependencies under the no-cgo rule (libfido2, cryptsetup), image builder (gokrazy-based vs. mkosi vs. own).
-5. Development VM: QEMU + `swtpm` (simulated TPM) for Phase 1 work on LUKS, TPM unlock and FIDO2.
+5. Development VM: done for LUKS + TPM unlock (`dev/vm/`); open: FIDO2 in the VM (USB passthrough best effort; spike: software authenticator via usbip).
 6. Before Phase 2: client API contract ADR (OpenAPI vs. Protobuf/Connect) with code generation, aligned with the IPC format; decide ADR 0008 (incl. macOS helper vs. ADR 0011 conflict) and ADR 0009 (own document MVP needs an effort estimate).
 7. Confirm the three pillars and the target group (`positioning.md`).
 8. Discuss and decide `docs/feature-ideas.md` (19 ideas).

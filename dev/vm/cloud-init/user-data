@@ -1,0 +1,29 @@
+#cloud-config
+# First-boot setup of the HomeOS development VM (read by cloud-init from the
+# "cidata" seed ISO that vm.sh builds). @SSH_PUBKEY@ and @HOSTNAME@ are
+# filled in by `vm.sh setup`.
+
+hostname: @HOSTNAME@
+
+# One user, SSH key only. No password login at all.
+users:
+  - name: dev
+    groups: [sudo]
+    shell: /bin/bash
+    sudo: "ALL=(ALL) NOPASSWD:ALL"
+    lock_passwd: true
+    ssh_authorized_keys:
+      - @SSH_PUBKEY@
+ssh_pwauth: false
+disable_root: true
+
+# Tools for Phase 1 tests: LUKS2, TPM 2.0, FIDO2.
+package_update: true
+packages:
+  - cryptsetup          # LUKS2 volumes
+  - systemd-cryptsetup  # systemd-cryptenroll + systemd-cryptsetup (TPM2/FIDO2 tokens)
+  - tpm2-tools          # talk to the TPM directly (tpm2_getrandom, tpm2_pcrread, ...)
+  - libtss2-rc0t64      # TPM library that systemd loads at runtime
+  - libfido2-1          # FIDO2 library that systemd loads at runtime
+  - fido2-tools         # fido2-token: list and inspect FIDO2 keys
+  - usbutils            # lsusb: check USB passthrough

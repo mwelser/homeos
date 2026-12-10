@@ -1,3 +1,6 @@
 /bin/
 *.test
 *.out
+
+# Development VM: images, disks, TPM state, VM SSH keys (synthetic, local only)
+/dev/vm/.state/

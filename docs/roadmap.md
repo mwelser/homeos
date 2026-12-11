@@ -5,7 +5,7 @@ Phases are sequential; each ends with a demo and a short retro. Dates are set wh
 | Phase | Goal | Exit criteria |
 |---|---|---|
 | **0 — Foundation** | Shared understanding, no production code | Vision, threat model, architecture, crypto design, first ADRs accepted; guidelines and CI in place |
-| **1 — Vault** | One node stores data encrypted with the owner's key | `keyd` + encrypted storage; passphrase / TPM+PIN unlock, optional hardware key, Paranoid mode, recovery; drive redundancy; snapshots/restore; tests + fuzzing |
+| **1 — Vault** | One node stores data encrypted with the owner's key | `keyd` + encrypted storage (LUKS2 per drive + btrfs RAID1, ADR 0013); passphrase / TPM+PIN unlock, optional hardware key, Paranoid mode, recovery; guided add/replace drive while running; scheduled read-only snapshots + restore; monthly scrub and drive-health warnings; tests + fuzzing |
 | **2 — Apps & daily use** | Usable as a home cloud on one node | `appd` on containerd; curated store with permission manifests; multi-user + 2FA; Files app + SMB shares; photo library (packaged app first); local search incl. OCR; hourly encrypted backups to USB/NAS; full restore |
 | **3 — Friends** | Two nodes of different owners connect directly | `netd`: key-based pairing, WireGuard mesh, relay fallback, remote access without third-party account; E2E sharing; mutual encrypted backup; key-in + guest sessions; Paranoid mode |
 | **3b — Groups** | Many groups per owner, isolated from each other | ADR 0010: group identity, roles, shared spaces, key rotation on leave, group backup pool |
@@ -60,7 +60,7 @@ Phase 0 is **in progress**. Phase 1 starts when every item below is checked or e
 **Open — required before Phase 1**
 - [ ] Both maintainers reviewed `vision.md`, `threat-model.md`, `crypto.md`, `overview.md`
 - [ ] ADRs relevant for Phase 1 accepted by both: 0002 (Linux base), 0004 (unlock modes), 0006 (post-quantum), 0012 (enforcement boundaries)
-- [ ] Phase 1 ADRs written: storage encryption layer, TPM sealing / PCR policy, C dependencies under the no-cgo rule (libfido2, cryptsetup), image builder
+- [ ] Phase 1 ADRs written: storage encryption layer (**drafted: ADR 0013, proposed**), TPM sealing / PCR policy, C dependencies under the no-cgo rule (libfido2, cryptsetup), image builder
 - [x] Development VM (QEMU + `swtpm`) available — `dev/vm/`; FIDO2 in the VM still open
 - [ ] GitHub Project board with Phase 1 issues
 
@@ -74,6 +74,6 @@ Phase 0 is **in progress**. Phase 1 starts when every item below is checked or e
 ## Open questions (to resolve in Phase 0)
 
 - Final name (HomeOS is a working title; name conflicts exist).
-- Storage layer: ZFS native encryption vs. LUKS + filesystem vs. application-level encryption — see `crypto.md`.
+- ~~Storage layer~~ → proposed in ADR 0013 (LUKS2 per drive + btrfs RAID1, age for data leaving the box).
 - Key recovery model: paper key, Shamir shares with friends, hardware key, or a combination.
 - Reference hardware for Phase 5.

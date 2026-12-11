@@ -75,6 +75,7 @@ Discussions happen in German; everything in the repo is English.
 | 2026-12-10 | **Two pillars instead of three:** "AI on your terms" merged into pillar 1 ("every access is yours to grant"). HomeOS is the gatekeeper, not the assistant: no own agents/models; Phase 2 smart features via packaged apps; Phase 4 MCP gateway read-only first. Confirmed by @mwelser, pending @hippohunter | Not unique (Umbrel has agent access control), local AI needs GPUs, prompt-injection risk to trust, AI can deter privacy-aware users | `positioning.md`, `agents.md`, `features.md`, README |
 | 2026-12-10 | **Development VM:** QEMU (hvf, arm64) + swtpm on macOS, Bash script `dev/vm/vm.sh`, guest **Ubuntu 26.04** (Debian 13 planned, but its arm64 kernel lacks the TPM TIS driver); image swappable for the later HomeOS image; CI runs shellcheck only | Approved plan by @mwelser; Debian→Ubuntu forced by finding | `dev/vm/README.md` |
 | 2026-12-11 | **Category: not a NAS OS.** HomeOS is "the private cloud for you and your people", hardware-neutral ("runs on boxes you can buy"); vendor NAS OSes (ZimaOS, UGOS, TOS, MinisCloud) added to the competitor landscape; BYO-friendly hardware recorded as enabler, not competitor. Confirmed by @mwelser, pending @hippohunter | Hardware is commodity, vendor OSes cover storage/apps well; differentiation = owner keys + cross-owner, cross-vendor friend network | `positioning.md`, `market/competitors.md` |
+| 2026-12-11 | **ADR 0013 drafted (Proposed):** LUKS2 per drive + btrfs RAID1, read-only snapshots, monthly scrub; hybrid with age for data leaving the box; no hardware RAID, no ZFS, no btrfs RAID5/6; `cryptsetup`/`btrfs-progs` as helper processes | Mainline kernel only, checksums + self-healing, online drive replace, usability | ADR 0013, `crypto.md`, `roadmap.md` |
 | 2026-12-07 | SSH console / CLI with a modern TUI using Charm libraries (Wish, Bubble Tea, Lip Gloss, Bubbles/Huh; MIT, Go) — candidate, confirm in spike | Markus | ADR 0011, `CLAUDE.md` stack |
 | 2026-12-07 | Short service names without project prefix (`cmd/keyd`, binary `keyd`); only the CLI is `homeos` | Shorter, readable logs; a project rename touches only CLI and module path | `guidelines/coding.md` |
 
@@ -107,7 +108,7 @@ Phase gate items are tracked as exit criteria in `roadmap.md`; this list adds co
 1. @hippohunter: review core docs and confirm ADRs 0001–0012.
 2. @hippohunter: confirm the **Phase 2 scope** (binding / conditional / deferred) in `roadmap.md` — confirmed by @mwelser 2026-12-10.
 3. Accept the Phase-1-relevant ADRs: 0002 (pending both), 0004, 0006, 0012 (approved by @mwelser, pending @hippohunter).
-4. Write Phase 1 ADRs: storage encryption layer (LUKS vs. hybrid), TPM sealing / PCR policy, C dependencies under the no-cgo rule (libfido2, cryptsetup), image builder (gokrazy-based vs. mkosi vs. own).
+4. Write Phase 1 ADRs: ~~storage encryption layer~~ (ADR 0013 drafted), TPM sealing / PCR policy, C dependencies under the no-cgo rule (libfido2, cryptsetup), image builder (gokrazy-based vs. mkosi vs. own).
 5. Development VM: done for LUKS + TPM unlock (`dev/vm/`); open: FIDO2 in the VM (USB passthrough best effort; spike: software authenticator via usbip).
 6. Before Phase 2: client API contract ADR (OpenAPI vs. Protobuf/Connect) with code generation, aligned with the IPC format; decide ADR 0008 (incl. macOS helper vs. ADR 0011 conflict) and ADR 0009 (own document MVP needs an effort estimate).
 7. Confirm the target group (`positioning.md`). Pillars: two pillars confirmed by @mwelser 2026-12-10, pending @hippohunter.
@@ -117,7 +118,7 @@ Phase gate items are tracked as exit criteria in `roadmap.md`; this list adds co
 11. Replace placeholders: `<security-email>` (SECURITY.md), `<your-email>` (README), date in `CONTRIBUTORS.md`.
 12. Verify Umbrel's lack of encryption at rest before using it in public messaging; review `docs/market/competitors.md`.
 13. Hardware ADR (proposed, not yet written): reference hardware in three tiers (small/friend backup node, standard e.g. Beelink ME mini 16 GB / ZimaBoard 2 1664, large e.g. TerraMaster F4-424 Pro / UGREEN DXP4800 Plus); Raspberry Pi only as friend backup node (no TPM, no measured boot → no TPM auto-unlock); per-model test checklist for custom Secure Boot keys, fTPM, PCR 7. Buy one or two dev boxes.
-14. Storage ADR (proposed, not yet written): LUKS2 per drive + btrfs RAID1 (data + metadata), subvolumes and read-only snapshots, monthly scrub; no hardware RAID, no ZFS (out-of-tree module), no btrfs RAID5/6; `cryptsetup`/`btrfs-progs` as helper processes first. Update `crypto.md` and `roadmap.md` accordingly.
+14. Review and accept ADR 0013 (storage layout, drafted 2026-12-11); then test in the dev VM (2 virtual drives, failure, replace, scrub with injected corruption).
 15. Decide whether a minimal friend-backup demo moves ahead of Phase 3 (`positioning.md`).
 
 ## 9. How to continue with Claude

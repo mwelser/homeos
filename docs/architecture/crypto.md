@@ -34,16 +34,14 @@ Owner Root Key (ORK)          never leaves keyd; sealed by unlock secret (+ opti
 | Secret sharing for recovery | Shamir (audited implementation only) | to be evaluated |
 | Memory hygiene | explicit clearing, `mlock`, short lifetime (see limits) | `golang.org/x/sys/unix`; evaluate `memguard` |
 
-## Storage encryption — decision pending (ADR)
+## Storage encryption — hybrid (ADR 0013, proposed)
 
-| Option | Pro | Contra |
+| Where | Mechanism | Notes |
 |---|---|---|
-| LUKS2 full volume | Mature, fast, kernel-level | Single key per volume; coarse sharing |
-| ZFS native encryption | Snapshots/replication of encrypted data | Metadata partly unencrypted; ZFS licensing/kernel module |
-| Application-level (age per blob) | Fine-grained sharing, backups stay encrypted end-to-end | Performance, indexing complexity |
-| **Hybrid** (LUKS for volume + age per collection for sharing/backup) | Defense in depth, fine-grained sharing | More complexity |
+| Data at rest on the box | **LUKS2 per drive** (dm-crypt, AES-256-XTS), btrfs RAID1 on top | One volume key per drive, released by `keyd` per unlock mode (ADR 0004); keys passed to `cryptsetup` via stdin only |
+| Data leaving the box (USB/NAS backups, friends' backups, share links) | **age** hybrid PQ recipients per collection (ADR 0006, 0007) | Friends store ciphertext only (ADR 0005) |
 
-Current leaning: **hybrid**. To be decided in an ADR.
+Rejected: ZFS native encryption (out-of-tree module, partly unencrypted metadata), application-level encryption as the only layer (performance, every app would need to handle it). Details and trade-offs (TRIM, helper processes): ADR 0013.
 
 ## Unlock (ADR 0004)
 

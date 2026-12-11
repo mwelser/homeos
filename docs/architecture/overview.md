@@ -32,7 +32,7 @@
 | `init` | Boot, mount, start services in order, A/B fallback | all | yes |
 | `keyd` | Generate, seal, unseal, rotate keys; perform crypto ops on request | `policyd`, `storaged`, `netd` | **yes** |
 | `policyd` | Evaluate every access request (user, app, agent, peer) against grants; write audit log | all | **yes** |
-| `storaged` | Encrypted volumes, snapshots, versioned and remote backups | `keyd`, `policyd` | yes |
+| `storaged` | Encrypted volumes (LUKS2 per drive + btrfs RAID1, ADR 0013), snapshots, scrub, drive health, versioned and remote backups | `keyd`, `policyd` | yes |
 | `appd` | Install/run apps as containers; enforce manifest permissions | `policyd`, containerd | yes |
 | `netd` | Pairing via key exchange, WireGuard mesh, relay fallback, sharing | `keyd`, `policyd` | **yes** |
 | `agentd` | Expose data/tools to agents via MCP; issue capability tokens; confirmation flow | `policyd`, `appd` | **yes** |

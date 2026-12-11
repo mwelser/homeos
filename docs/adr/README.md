@@ -25,3 +25,4 @@ Every significant decision — architecture, security, crypto, protocols, public
 | 0010 | [Groups ("circles") and membership in many groups](./0010-groups-circles.md) | Proposed |
 | 0011 | [Clients: browser and phone app; optional SSH console into the HomeOS CLI; no desktop software](./0011-ssh-console-no-desktop-cli.md) | Proposed |
 | 0012 | [Enforcement boundaries for apps, file mounts and SMB](./0012-enforcement-boundaries-apps-files.md) | Proposed |
+| 0013 | [Storage layout: LUKS2 per drive + btrfs RAID1](./0013-storage-layout-luks2-btrfs-raid1.md) | Proposed |

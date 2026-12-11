@@ -24,6 +24,7 @@ See `README.md` and `docs/vision.md`.
 | Feature ideas under discussion | `docs/feature-ideas.md` |
 | USP, target groups, messaging | `docs/positioning.md` |
 | Competitors (overview + detailed analyses) | `docs/market/competitors.md` |
+| Competitor feature matrix, scoring, ranking | `docs/market/competitor-feature-matrix.md` |
 | Components and data flows | `docs/architecture/overview.md` |
 | Threats and trust boundaries | `docs/architecture/threat-model.md` |
 | Keys and cryptography | `docs/architecture/crypto.md` |

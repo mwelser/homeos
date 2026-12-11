@@ -77,6 +77,7 @@ Discussions happen in German; everything in the repo is English.
 | 2026-12-11 | **Category: not a NAS OS.** HomeOS is "the private cloud for you and your people", hardware-neutral ("runs on boxes you can buy"); vendor NAS OSes (ZimaOS, UGOS, TOS, MinisCloud) added to the competitor landscape; BYO-friendly hardware recorded as enabler, not competitor. Confirmed by @mwelser, pending @hippohunter | Hardware is commodity, vendor OSes cover storage/apps well; differentiation = owner keys + cross-owner, cross-vendor friend network | `positioning.md`, `market/competitors.md` |
 | 2026-12-11 | **ADR 0013 drafted (Proposed):** LUKS2 per drive + btrfs RAID1, read-only snapshots, monthly scrub; hybrid with age for data leaving the box; no hardware RAID, no ZFS, no btrfs RAID5/6; `cryptsetup`/`btrfs-progs` as helper processes | Mainline kernel only, checksums + self-healing, online drive replace, usability | ADR 0013, `crypto.md`, `roadmap.md` |
 | 2026-12-11 | **ADR 0014 drafted (Proposed):** hardware-neutral amd64 with tiers S (friend backup node, incl. Raspberry Pi), M (standard: 16 GB, ≥ 2 drives, fTPM, custom Secure Boot keys) and L (photographers/small offices); TPM auto-unlock only on devices passing the certification checklist; arm64 buildable; dev boxes: Beelink ME mini 16 GB + ZimaBoard 2 1664 | Cheap BYO-friendly hardware available; Pi has no measured boot; firmware quality varies | ADR 0014 |
+| 2026-12-11 | **Competitor feature matrix, scoring and ranking** of 22 systems (`market/competitor-feature-matrix.md`). Result: no system combines owner-held keys and a friend network without third parties; ZimaOS threat raised to rising/high; gaps to decide: encrypted cloud/S3 backup (opt-in), desktop sync client, parity RAID for tier L | Markus' request | `market/competitor-feature-matrix.md`, `competitors.md` |
 | 2026-12-07 | SSH console / CLI with a modern TUI using Charm libraries (Wish, Bubble Tea, Lip Gloss, Bubbles/Huh; MIT, Go) — candidate, confirm in spike | Markus | ADR 0011, `CLAUDE.md` stack |
 | 2026-12-07 | Short service names without project prefix (`cmd/keyd`, binary `keyd`); only the CLI is `homeos` | Shorter, readable logs; a project rename touches only CLI and module path | `guidelines/coding.md` |
 
@@ -121,6 +122,7 @@ Phase gate items are tracked as exit criteria in `roadmap.md`; this list adds co
 13. Review and accept ADR 0014 (reference hardware tiers); buy dev boxes (Beelink ME mini 16 GB, ZimaBoard 2 1664) and run certification checklist items 1, 2, 4; create `docs/hardware/`.
 14. Review and accept ADR 0013 (storage layout, drafted 2026-12-11); then test in the dev VM (2 virtual drives, failure, replace, scrub with injected corruption).
 15. Decide whether a minimal friend-backup demo moves ahead of Phase 3 (`positioning.md`).
+16. Decide gaps from `market/competitor-feature-matrix.md` §3: (a) encrypted backup to commercial cloud/S3 as opt-in Should (cold start of the friend network), (b) re-test "no desktop sync client" (ADR 0011) with users, (c) parity RAID for tier L (follow-up to ADR 0013). Verify ZimaOS remote-access architecture and encryption.
 
 ## 9. How to continue with Claude
 

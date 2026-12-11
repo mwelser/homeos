@@ -1,6 +1,7 @@
 # Competitor Landscape
 
-> Status: snapshot 2026-12-07, updated 2026-12-11 (vendor NAS OS, BYO-friendly hardware). Internal document. Detailed analyses: `competitor-umbrelos.md`, `competitor-homecloud.md`.
+> Status: snapshot 2026-12-07, updated 2026-12-11 (vendor NAS OS, BYO-friendly hardware).
+> **Feature matrix, scoring and ranking of all systems:** `competitor-feature-matrix.md`. Internal document. Detailed analyses: `competitor-umbrelos.md`, `competitor-homecloud.md`.
 > Rating from HomeOS' perspective: **Threat** = how directly it competes for our target groups (high / medium / low).
 > Facts marked _(verify)_ come from general knowledge and still need a source check before external use.
 
@@ -12,7 +13,7 @@
 | **Homecloud** (Libernest) | ARM cube with Immich, Paperless-ngx, Vaultwarden, Jellyfin, Duplicati, Tailscale | Clear one-time-purchase offer; right app bundle; targets families and small offices | 4 GB RAM ARM; backup to Google Drive/OneDrive; Tailscale; OS and own software undisclosed; small non-EU vendor | Medium |
 | **Start9 / StartOS** | Open-source Linux distribution for personal servers + Server One hardware; strong "sovereign computing" positioning | Privacy-first and open source (MIT); StartOS 0.4 rewrite with LXC, own reverse tunnel (StartTunnel), WireGuard, Tor; good support | Bitcoin/crypto-community focus; addresses technically inclined users; few household features (photos, documents) out of the box | **High** (closest in values) |
 | **Synology BeeStation / BeeStation Plus** | Consumer "personal cloud" box with fixed drive, Synology apps | Very simple setup; phone photo backup; iCloud Photos import; Time Machine; Synology brand and support; 3-year warranty | Single non-replaceable drive, no redundancy; closed source; cloud backup via Synology's BeeProtect; lock-in into Synology ecosystem | **High** (mass market) |
-| **ZimaOS / CasaOS** (IceWhale) | Home server OS / dashboard sold with own hardware: ZimaBoard 2 (N150, 2× SATA, PCIe 3.0 x4, fanless), ZimaCube / ZimaCube Pro (6 SATA bays + 4 M.2, up to i5-1235U, 10 GbE, Thunderbolt 4) | Easy entry, Docker app store; hardware + OS from one vendor; hardware also runs other OSes | Less mature user and permission model than Umbrel; no encryption focus _(verify)_; no friend network | Medium |
+| **ZimaOS / CasaOS** (IceWhale) | Home server OS / dashboard sold with own hardware: ZimaBoard 2 (N150, 2× SATA, PCIe 3.0 x4, fanless), ZimaCube / ZimaCube Pro (6 SATA bays + 4 M.2, up to i5-1235U, 10 GbE, Thunderbolt 4) | Free on any x86 (≤ 4 disks), account-free device ID, P2P remote access "without a third-party server" (vendor claim), Photos app with phone backup (1.8, Oct 2026), 3-2-1 backup; hardware + OS from one vendor | Less mature user and permission model than Umbrel; no encryption focus _(verify)_; 2FA missing (1.6 review); no friend network | **Rising → high** (closest hardware-neutral UX competitor) |
 | **HexOS** | Simplified UI on top of TrueNAS | ZFS base, simpler than TrueNAS | Requires external account and paid licence (~199–299 USD); depends on cloud account — contradicts self-hosting | Low |
 
 ## B. NAS platforms — indirect competitors (storage first, apps second)

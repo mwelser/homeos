@@ -1,6 +1,6 @@
 # Competitor Landscape
 
-> Status: snapshot 2026-12-07. Internal document. Detailed analyses: `competitor-umbrelos.md`, `competitor-homecloud.md`.
+> Status: snapshot 2026-12-07, updated 2026-12-11 (vendor NAS OS, BYO-friendly hardware). Internal document. Detailed analyses: `competitor-umbrelos.md`, `competitor-homecloud.md`.
 > Rating from HomeOS' perspective: **Threat** = how directly it competes for our target groups (high / medium / low).
 > Facts marked _(verify)_ come from general knowledge and still need a source check before external use.
 
@@ -12,7 +12,7 @@
 | **Homecloud** (Libernest) | ARM cube with Immich, Paperless-ngx, Vaultwarden, Jellyfin, Duplicati, Tailscale | Clear one-time-purchase offer; right app bundle; targets families and small offices | 4 GB RAM ARM; backup to Google Drive/OneDrive; Tailscale; OS and own software undisclosed; small non-EU vendor | Medium |
 | **Start9 / StartOS** | Open-source Linux distribution for personal servers + Server One hardware; strong "sovereign computing" positioning | Privacy-first and open source (MIT); StartOS 0.4 rewrite with LXC, own reverse tunnel (StartTunnel), WireGuard, Tor; good support | Bitcoin/crypto-community focus; addresses technically inclined users; few household features (photos, documents) out of the box | **High** (closest in values) |
 | **Synology BeeStation / BeeStation Plus** | Consumer "personal cloud" box with fixed drive, Synology apps | Very simple setup; phone photo backup; iCloud Photos import; Time Machine; Synology brand and support; 3-year warranty | Single non-replaceable drive, no redundancy; closed source; cloud backup via Synology's BeeProtect; lock-in into Synology ecosystem | **High** (mass market) |
-| **ZimaOS / CasaOS** (IceWhale) | Home server OS / dashboard + Zima hardware | Easy entry, Docker app store, cheap hardware | Less mature user and permission model than Umbrel; no encryption focus | Medium |
+| **ZimaOS / CasaOS** (IceWhale) | Home server OS / dashboard sold with own hardware: ZimaBoard 2 (N150, 2× SATA, PCIe 3.0 x4, fanless), ZimaCube / ZimaCube Pro (6 SATA bays + 4 M.2, up to i5-1235U, 10 GbE, Thunderbolt 4) | Easy entry, Docker app store; hardware + OS from one vendor; hardware also runs other OSes | Less mature user and permission model than Umbrel; no encryption focus _(verify)_; no friend network | Medium |
 | **HexOS** | Simplified UI on top of TrueNAS | ZFS base, simpler than TrueNAS | Requires external account and paid licence (~199–299 USD); depends on cloud account — contradicts self-hosting | Low |
 
 ## B. NAS platforms — indirect competitors (storage first, apps second)
@@ -20,7 +20,9 @@
 | Solution | Pro | Contra | Threat |
 |---|---|---|---|
 | **Synology DSM** (DiskStation) | Most mature NAS OS; Synology Photos, Drive, backups | Closed source; weak CPUs for the price; no friend network; history of drive restrictions | Medium |
-| **UGREEN NASync (UGOS Pro)** | Strong hardware for the price; third-party OS allowed | Young OS; less polish; privacy/telemetry questions to verify _(verify)_ | Low–medium |
+| **UGREEN NASync (UGOS Pro)** | Strong hardware for the price (e.g. DXP4800 Plus: 4 bays, 10 GbE); third-party OS allowed; 2-year warranty; fast feature pace | Young OS; less polish; privacy/telemetry questions to verify _(verify)_ | Low–medium (rising) |
+| **TerraMaster TOS 7** | Btrfs snapshots, flexible RAID (TRAID), photo app, Docker; good hardware per price (F4-424 Pro: i3-N305, 32 GB); third-party OS allowed | Reliability complaints in forums _(verify)_; no friend network, no owner-held keys | Low |
+| **Minisforum MinisCloud OS** | Ships with N5 / N5 Pro NAS hardware (up to Ryzen AI 9 HX PRO 370, ECC) | Very young OS; many buyers replace it with TrueNAS/Unraid | Low |
 | **QNAP QTS/QuTS** | Feature-rich, strong hardware | Security incident history (ransomware campaigns) _(verify)_; complex UI | Low |
 | **TrueNAS Community Edition** | ZFS, snapshots, replication; free; Docker apps | Expert tool; no consumer UX; no photo/document focus | Low (but potential base for tech users) |
 | **Unraid** | Mixed drive sizes; large app community | Paid licence; no encryption/privacy focus; homelab audience | Low |
@@ -44,7 +46,19 @@
 | **Proton Drive** | E2E, Swiss, broad suite (mail, pass, VPN) | Cloud subscription; data not at home; no local apps/agents _(verify details)_ | Medium |
 | **iCloud with Advanced Data Protection** | E2E for most data, seamless on Apple devices | Apple-only; subscription; Apple controls the platform | Medium (status quo we replace) |
 
-## E. Building blocks — not competitors, but used by competitors and possibly by us
+## E. BYO-friendly NAS and mini-PC hardware — platform, not competitor
+
+Since 2025 many vendors sell x86 boxes that explicitly allow a third-party OS. This is an **enabler** for HomeOS: we do not need own hardware to start (own appliance stays optional, Phase 5).
+
+| Class | Examples (US list prices, late 2026, volatile because of the DRAM shortage) | Fit for HomeOS |
+|---|---|---|
+| Small / friend backup node | ZimaBoard 2 832 (8 GB, soldered), Raspberry Pi 5 | Backup target only; Pi lacks TPM and measured boot |
+| Standard (reference candidates) | Beelink ME mini (N150, 6× M.2, 2× 2.5 GbE, from ~$209), ZimaBoard 2 1664 (16 GB, 2× SATA + PCIe x4), Beelink EQ14, GMKtec G9 | Main household box |
+| Large / photographers, small offices | TerraMaster F4-424 Pro (~$450–550), UGREEN DXP4800 Plus (~$620), ZimaCube Pro, Minisforum N5 Pro (ECC, $899 without RAM), Aoostar WTR Pro / WTR Max | Many TB on HDDs, 10 GbE; ECC models for integrity-sensitive users |
+
+Not suitable: Synology and QNAP (third-party OS not intended). For every model: custom Secure Boot keys, firmware TPM (Intel PTT / AMD fTPM) and PCR 7 measurement must be tested before official support (cheap firmware may ship test platform keys — "PKfail" class of issues).
+
+## F. Building blocks — not competitors, but used by competitors and possibly by us
 
 Immich (photos), Paperless-ngx (documents), Vaultwarden (passwords), Jellyfin (media), Tailscale/Headscale (mesh networking), Syncthing (file sync), gokrazy (Go appliance base).
 
@@ -56,6 +70,7 @@ Immich (photos), Paperless-ngx (documents), Vaultwarden (passwords), Jellyfin (m
 4. **BeeStation already imports iCloud Photos.** ADR 0008 must be at least as easy; our advantage is that it works with Advanced Data Protection and without an Apple login on the box.
 5. **Start9** shares our values (open source, sovereignty) but targets a crypto-savvy audience. Our differentiation: households and small professionals, photos/documents first, friend network.
 6. **App bundles are easy to copy** (Homecloud = Immich + Paperless + Vaultwarden). Our moat must be architecture (keys, friend network), not the app list. Agent governance supports pillar 1 but is not a moat (Umbrel has it too).
+7. **Hardware is a commodity and vendor NAS OSes are getting better fast** (UGOS, TOS, ZimaOS, MinisCloud). Anyone who only wants a "Synology replacement" does not need HomeOS. → HomeOS must not be perceived as "another NAS OS". Our category is the private cloud for you and your people; hardware is only "runs on boxes you can buy". A vendor has no interest in letting its box back up to a competitor's box — the cross-owner, cross-vendor friend network is where we differ.
 
 ## Sources (2026-12-07)
 
@@ -66,3 +81,11 @@ Immich (photos), Paperless-ngx (documents), Vaultwarden (passwords), Jellyfin (m
 - Cosmos / Runtipi / YunoHost / StartOS overview: https://cloudzy.com/blog/self-hosted-cloud-platforms-with-a-web-ui, https://openalternative.co/compare/cosmos-server/vs/yunohost
 - Ente: https://ente.com/, https://alternativeto.net/software/ente/about/, https://alternativeto.net/news/2026/9/ente-photos-introduces-encrypted-library-sharing-and-faster-on-device-machine-learning/
 - HexOS: https://nascompares.com/2026/07/22/is-hexos-still-ok-checking-in-with-hexos-in-mid-2026/amp/
+
+## Sources (2026-12-11, vendor NAS OS and hardware)
+
+- ZimaCube: https://www.zimaspace.com/de/products/cube-personal-cloud
+- ZimaBoard 2: https://www.cnx-software.com/2025/04/23/zimaboard-2-intel-n150-micro-server-mini-pc-minidp-dual-sata-dual-2-5gbe-pcie-slot/, https://www.techradar.com/computing/icewhale-zimaboard-2-mini-nas-review
+- Beelink ME mini: https://www.techradar.com/computing/beelink-me-mini-nas-mini-pc-review
+- NAS shortlist (TerraMaster, UGREEN, Minisforum, Aoostar): https://laoujin.github.io/Atlas/research/2026-04-28-replacing-a-synology-nas-in-2026-hardware-os-migration-and-remote-access/hardware-platform-shortlist-for-an-always-on-box-in-2026/, https://www.starryhope.com/nas/synology-alternatives/, https://www.starryhope.com/nas/nas-comparison-chart/
+- Raspberry Pi 5 prices: https://www.tomshardware.com/raspberry-pi/16gb-raspberry-pi-5-hiked-to-usd385-more-than-triple-its-launch-price-makers-are-already-shifting-to-pico-esp32-for-small-projects-mini-pcs-for-more-ambitious-tasks, https://www.bitdoze.com/raspberry-pi-5-vs-mini-pc/

@@ -74,6 +74,7 @@ Discussions happen in German; everything in the repo is English.
 | 2026-12-10 | Second maintainer's GitHub handle: **@hippohunter**; `@hippohunter` placeholders replaced | — | all ADRs, `roadmap.md` |
 | 2026-12-10 | **Two pillars instead of three:** "AI on your terms" merged into pillar 1 ("every access is yours to grant"). HomeOS is the gatekeeper, not the assistant: no own agents/models; Phase 2 smart features via packaged apps; Phase 4 MCP gateway read-only first. Confirmed by @mwelser, pending @hippohunter | Not unique (Umbrel has agent access control), local AI needs GPUs, prompt-injection risk to trust, AI can deter privacy-aware users | `positioning.md`, `agents.md`, `features.md`, README |
 | 2026-12-10 | **Development VM:** QEMU (hvf, arm64) + swtpm on macOS, Bash script `dev/vm/vm.sh`, guest **Ubuntu 26.04** (Debian 13 planned, but its arm64 kernel lacks the TPM TIS driver); image swappable for the later HomeOS image; CI runs shellcheck only | Approved plan by @mwelser; Debian→Ubuntu forced by finding | `dev/vm/README.md` |
+| 2026-12-11 | **Category: not a NAS OS.** HomeOS is "the private cloud for you and your people", hardware-neutral ("runs on boxes you can buy"); vendor NAS OSes (ZimaOS, UGOS, TOS, MinisCloud) added to the competitor landscape; BYO-friendly hardware recorded as enabler, not competitor. Confirmed by @mwelser, pending @hippohunter | Hardware is commodity, vendor OSes cover storage/apps well; differentiation = owner keys + cross-owner, cross-vendor friend network | `positioning.md`, `market/competitors.md` |
 | 2026-12-07 | SSH console / CLI with a modern TUI using Charm libraries (Wish, Bubble Tea, Lip Gloss, Bubbles/Huh; MIT, Go) — candidate, confirm in spike | Markus | ADR 0011, `CLAUDE.md` stack |
 | 2026-12-07 | Short service names without project prefix (`cmd/keyd`, binary `keyd`); only the CLI is `homeos` | Shorter, readable logs; a project rename touches only CLI and module path | `guidelines/coding.md` |
 
@@ -115,6 +116,9 @@ Phase gate items are tracked as exit criteria in `roadmap.md`; this list adds co
 10. Final project name + domain + GitHub org + trademark check; CLA legal review.
 11. Replace placeholders: `<security-email>` (SECURITY.md), `<your-email>` (README), date in `CONTRIBUTORS.md`.
 12. Verify Umbrel's lack of encryption at rest before using it in public messaging; review `docs/market/competitors.md`.
+13. Hardware ADR (proposed, not yet written): reference hardware in three tiers (small/friend backup node, standard e.g. Beelink ME mini 16 GB / ZimaBoard 2 1664, large e.g. TerraMaster F4-424 Pro / UGREEN DXP4800 Plus); Raspberry Pi only as friend backup node (no TPM, no measured boot → no TPM auto-unlock); per-model test checklist for custom Secure Boot keys, fTPM, PCR 7. Buy one or two dev boxes.
+14. Storage ADR (proposed, not yet written): LUKS2 per drive + btrfs RAID1 (data + metadata), subvolumes and read-only snapshots, monthly scrub; no hardware RAID, no ZFS (out-of-tree module), no btrfs RAID5/6; `cryptsetup`/`btrfs-progs` as helper processes first. Update `crypto.md` and `roadmap.md` accordingly.
+15. Decide whether a minimal friend-backup demo moves ahead of Phase 3 (`positioning.md`).
 
 ## 9. How to continue with Claude
 

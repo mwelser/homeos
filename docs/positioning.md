@@ -4,12 +4,30 @@
 
 ## The gap
 
-Home server platforms (umbrelOS, ZimaOS, Synology, HexOS) solve **"run apps at home easily"**. They do not solve:
+Home server platforms and vendor NAS OSes (umbrelOS, ZimaOS, UGOS, TOS, MinisCloud, Synology, HexOS) solve **"run apps at home easily"**. They do not solve:
 
 1. **Trust without a third party.** Remote access and node-to-node backup typically depend on an external account (e.g. Tailscale).
 2. **Protection of the running system's data at rest**, tied to something the owner physically holds.
 3. **Connecting different owners.** They are single-household systems. Sharing with friends means links, cloud relays or shared accounts.
 4. **Verifiable AI governance.** Agents are being added everywhere; scoped, expiring, audited access is not the norm. Not a differentiator on its own (umbrelOS already offers agents with access control) — for HomeOS it is part of pillar 1.
+
+## Category: not a NAS OS
+
+> Proposed 2026-12-11 by Claude, confirmed by @mwelser, pending @hippohunter.
+
+Hardware is a commodity: many vendors sell x86 boxes that allow a third-party OS (see `market/competitors.md` §E). Their own OSes cover storage, Docker apps, media and backup well, and are improving fast. HomeOS does **not** compete in that category.
+
+| We are | We are not |
+|---|---|
+| The private cloud for you and your people | Another NAS operating system / "Synology replacement" |
+| Hardware-neutral: "runs on boxes you can buy" (and later an optional own appliance) | A hardware brand that competes on bays, CPUs or transcoding |
+| Defined by keys in the owner's hand and a cross-owner, cross-vendor friend network | Defined by storage features, app count or RAID options |
+
+Consequences:
+
+- **Lead with the people, not the box.** Messaging and website never open with drives, bays or RAID. Storage redundancy is expected, not advertised.
+- **The difference must be felt in the first 15 minutes:** boot from USB, pair the phone, unlock with your key, connect one friend's box. Setup on third-party hardware must be at least as easy as a vendor NAS out of the box — otherwise the security advantage does not count.
+- **Show the friend network early.** A minimal "back up to my brother's box" demo is worth more than any storage feature (timing proposal in open decisions below).
 
 ## USP (one sentence)
 
@@ -81,6 +99,7 @@ Proposal: **B as entry (with A as the broad message), C as the first paying segm
 
 - Competitors can add encryption at rest and native remote access (Umbrel announced built-in remote access). Pillar 1 alone is not durable — **pillar 2 (friend network) is the hardest to copy** because it requires a different architecture, not a feature.
 - The friend network only has value if friends also run HomeOS → onboarding of the *second* node must be trivial (key-in, QR) and cheap hardware must work.
+- **Vendor NAS OSes evolve quickly** (UGREEN in particular) and may add single features such as "backup to a friend". A consistent model of owner-held keys + friend network + kernel enforcement is hard to retrofit because it is architecture, not a feature — but only if we ship it visibly and early.
 - Hardware keys add friction. Setup must make it feel like a feature, not a hurdle.
 
 ## Open decisions
@@ -89,3 +108,5 @@ Proposal: **B as entry (with A as the broad message), C as the first paying segm
 - [ ] Choose primary target group (A/B/C)
 - [x] Confirm feature scope — accepted 2026-12-07, see `docs/features.md`
 - [ ] Verify the encryption-at-rest gap at Umbrel before using it publicly
+- [ ] Category "not a NAS OS" — confirmed by @mwelser 2026-12-11, pending @hippohunter
+- [ ] Decide whether a minimal friend-backup demo (two nodes, encrypted backup, no groups) moves ahead of Phase 3 in `roadmap.md`

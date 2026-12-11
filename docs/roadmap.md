@@ -10,7 +10,7 @@ Phases are sequential; each ends with a demo and a short retro. Dates are set wh
 | **3 — Friends** | Two nodes of different owners connect directly | `netd`: key-based pairing, WireGuard mesh, relay fallback, remote access without third-party account; E2E sharing; mutual encrypted backup; key-in + guest sessions; Paranoid mode |
 | **3b — Groups** | Many groups per owner, isolated from each other | ADR 0010: group identity, roles, shared spaces, key rotation on leave, group backup pool |
 | **4 — Agents** | Agents users bring work with scoped, audited access | `agentd`: MCP gateway, read-only tools first, capability tokens with expiry, confirmation flow for anything that changes or leaves the home, audit log, "leaves your home" marking; no own agents or models |
-| **5 — Bootable** | HomeOS installs and updates as an appliance | Immutable signed image, A/B updates, installer from USB on reference hardware |
+| **5 — Bootable** | HomeOS installs and updates as an appliance | Immutable signed image, A/B updates, installer from USB on certified hardware (ADR 0014) |
 | **6 — Compute pool** | Friends lend compute under workload policies | Scheduler across trusted nodes; `home only` / `trusted friends` / `my network` enforced |
 | **7 — Public beta** | Outsiders can use it | External security audit, docs, mobile clients for photo sync |
 
@@ -76,4 +76,4 @@ Phase 0 is **in progress**. Phase 1 starts when every item below is checked or e
 - Final name (HomeOS is a working title; name conflicts exist).
 - ~~Storage layer~~ → proposed in ADR 0013 (LUKS2 per drive + btrfs RAID1, age for data leaving the box).
 - Key recovery model: paper key, Shamir shares with friends, hardware key, or a combination.
-- Reference hardware for Phase 5.
+- ~~Reference hardware~~ → proposed in ADR 0014 (tiers S/M/L, amd64 primary, certification checklist).
